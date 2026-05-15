@@ -17,6 +17,48 @@
 
 <body>
 
+    <!-- ══════════════════════════════════════
+         PREMIUM LOADER
+    ══════════════════════════════════════ -->
+    <div id="ethereal-loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <svg class="loader-f-svg" viewBox="0 0 110 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Gradient for the sweeping color loading fill -->
+                        <linearGradient id="f-color-fill" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="#FF00FF" />
+                            <stop offset="100%" stop-color="#00FFFF" />
+                        </linearGradient>
+
+                        <!-- Cleaned up F Path -->
+                        <path id="bold-f-path" d="M 25 10 L 85 10 L 85 30 L 50 30 L 50 45 L 75 45 L 75 65 L 50 65 L 50 90 L 25 90 Z" />
+
+                        <!-- Clip Path for the smooth loading wipe -->
+                        <clipPath id="f-fill-clip">
+                            <!-- Rotated/Translates up via CSS animation to reveal color diagonally -->
+                            <rect x="-100" y="100" width="300" height="300" class="sweeper-rect" />
+                        </clipPath>
+                    </defs>
+                    
+                    <g>
+                        <!-- Solid 3D Box Extrusion (NO BLUR/SHADOWS for extreme performance) -->
+                        <use href="#bold-f-path" x="8" y="10" class="f-extrusion-white" fill="#0A0A0A" />
+                        <use href="#bold-f-path" x="6" y="8"  class="f-extrusion-white" fill="#111" />
+                        <use href="#bold-f-path" x="4" y="6"  class="f-extrusion-white" fill="#18181A" />
+                        <use href="#bold-f-path" x="2" y="4"  class="f-extrusion-white" fill="#222" />
+                        
+                        <!-- Front Face Layer (Solid White Base) -->
+                        <use href="#bold-f-path" class="f-front-white" fill="#FFFFFF" />
+
+                        <!-- Animated Color Filling Layer (Clipped sweeping gradient) -->
+                        <use href="#bold-f-path" class="f-color-sweep" fill="url(#f-color-fill)" clip-path="url(#f-fill-clip)" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
     <!-- Canvas backgrounds -->
     <!-- Hero canvas is calculated at low resolution but CSS-scaled to 100% for extreme FPS gains -->
     <canvas id="hero-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;"></canvas>
