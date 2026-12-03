@@ -131,7 +131,7 @@ export default function App() {
           <div className="flex flex-col items-center p-2 text-center sm:p-4 lg:p-6">
             <div className="relative my-2 flex w-full items-start justify-center pt-4">
               {/* Giant Headline Behind the Person */}
-              <h1 className="pointer-events-none absolute inset-x-0 top-0 z-0 flex w-full origin-top scale-y-[1.45] select-none items-start justify-center font-display text-[18vw] font-bold leading-[0.85] tracking-tight text-[#2A0E00]/90">
+              <h1 className="pointer-events-none absolute inset-x-0 top-0 z-0 flex w-full origin-top scale-x-[1.15] scale-y-[1.45] select-none items-start justify-center font-display text-[20vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
                 DEVELOPER
               </h1>
 
