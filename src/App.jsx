@@ -279,9 +279,8 @@ export default function App() {
           </a>
 
           <ul
-            className={`hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex ${
-              fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
-            }`}
+            className={`hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
+              }`}
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.label;
@@ -305,9 +304,8 @@ export default function App() {
           </ul>
 
           <div
-            className={`hidden md:block ${
-              fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
-            }`}
+            className={`hidden md:block ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
+              }`}
           >
             <a
               href="#contact"
@@ -362,9 +360,8 @@ export default function App() {
             >
               {/* Giant Headline rising from the bottom line */}
               <h1
-                className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${
-                  fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
-                }`}
+                className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                  }`}
               >
                 DEVELOPER
               </h1>
@@ -454,9 +451,8 @@ export default function App() {
                 </div>
                 <div className="mt-4 overflow-hidden py-2">
                   <div
-                    className={`gap-3 hover:[animation-play-state:paused] ${
-                      groupIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
-                    }`}
+                    className={`gap-3 hover:[animation-play-state:paused] ${groupIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
+                      }`}
                   >
                     {[...group.items, ...group.items].map((item, idx) => {
                       const skillMeta = SKILL_ICONS[item] || { icon: Code2, color: '#FF6A00' };
@@ -464,9 +460,9 @@ export default function App() {
                       return (
                         <div
                           key={`${item}-${idx}`}
-                          className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-2.5 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-28 sm:w-28"
+                          className="flex h-36 w-32 shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-3 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-44 sm:w-36 sm:text-sm"
                         >
-                          <SkillIcon className="h-7 w-7 shrink-0" style={{ color: skillMeta.color }} />
+                          <SkillIcon className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" style={{ color: skillMeta.color }} />
                           <span className="leading-tight">{item}</span>
                         </div>
                       );
