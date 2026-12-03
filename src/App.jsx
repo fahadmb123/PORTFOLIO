@@ -445,9 +445,9 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-8">
             {STACK.map((group, groupIdx) => (
-              <div key={group.name} className={`overflow-hidden p-6 sm:p-7 ${GLASS_CARD}`}>
+              <div key={group.name} className="overflow-hidden">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#2A0E00]">
                   <Code2 className="h-4 w-4 text-[#FF6A00]" />
                   {group.name}
