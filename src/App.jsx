@@ -460,9 +460,9 @@ export default function App() {
                       return (
                         <div
                           key={`${item}-${idx}`}
-                          className="flex h-36 w-32 shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-3 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-44 sm:w-36 sm:text-sm"
+                          className="flex h-40 w-36 shrink-0 flex-col items-center justify-center gap-3.5 rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-4 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-52 sm:w-44 sm:text-sm"
                         >
-                          <SkillIcon className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" style={{ color: skillMeta.color }} />
+                          <SkillIcon className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" style={{ color: skillMeta.color }} />
                           <span className="leading-tight">{item}</span>
                         </div>
                       );
