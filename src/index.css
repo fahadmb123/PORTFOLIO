@@ -9,6 +9,9 @@
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    font-family: 'Anton', 'Oswald', system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.96;
   }
 }
