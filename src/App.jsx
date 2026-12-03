@@ -165,11 +165,11 @@ export default function App() {
             </div>
 
             <div className="relative flex justify-center lg:col-span-5">
-              <div className="pointer-events-none absolute inset-0 m-auto h-64 w-64 rounded-full bg-[#FF6A00]/20 blur-3xl" />
+              <div className="pointer-events-none absolute inset-0 m-auto h-80 w-80 rounded-full bg-[#FF6A00]/20 blur-3xl" />
               <img
                 src={avatarImg}
                 alt="Fahad — Software Architect & Digital Designer"
-                className="relative z-10 max-h-[440px] w-auto object-contain drop-shadow-[0_20px_35px_rgba(42,14,0,0.22)]"
+                className="relative z-10 max-h-[560px] w-full max-w-[520px] object-contain drop-shadow-[0_20px_35px_rgba(42,14,0,0.22)] lg:max-h-[620px]"
               />
             </div>
           </div>
