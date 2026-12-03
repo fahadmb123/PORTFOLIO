@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import fahadLogo from './assets/fahad-logo.png';
 import {
   ArrowUpRight,
   Code2,
@@ -78,6 +77,30 @@ const NAV_ITEMS = [
 const GLASS_CARD =
   'rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/55 backdrop-blur-2xl shadow-[0_10px_36px_rgba(90,31,0,0.08)] transition duration-300 hover:border-[#FF6A00]/60 hover:bg-[#FFB36B]/30';
 
+function FahadSignature({ className = '', animated = false, svgRef = null, style = undefined }) {
+  return (
+    <svg
+      ref={svgRef}
+      viewBox="0 0 420 180"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      style={style}
+      aria-label="Fahad signature"
+    >
+      <path
+        pathLength="1"
+        d="M35 105 C55 105, 85 45, 92 24 C97 10, 82 10, 74 34 C62 72, 48 138, 42 162 C38 175, 50 172, 62 146 C74 120, 86 96, 102 96 C115 96, 118 112, 114 122 C110 130, 124 128, 134 114 C144 100, 152 94, 162 96 C172 98, 166 122, 154 124 C144 126, 146 102, 162 98 C174 96, 174 122, 184 122 C194 122, 212 84, 224 46 C230 26, 218 22, 210 42 C200 68, 192 104, 190 122 C194 108, 208 94, 222 96 C232 98, 230 120, 240 122 C250 124, 264 106, 274 98 C286 92, 294 106, 286 118 C278 128, 266 120, 272 104 C278 92, 296 96, 296 114 C296 126, 308 124, 322 106 C336 88, 354 44, 364 26 C370 16, 356 16, 348 38 C338 66, 330 104, 332 120 C334 132, 348 126, 364 106"
+        stroke="#C8102E"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={animated ? 'animate-signature-draw' : ''}
+      />
+    </svg>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('Home');
@@ -95,7 +118,7 @@ export default function App() {
         const loaderRect = loaderLogoRef.current.getBoundingClientRect();
         const dx = navRect.left + navRect.width / 2 - (loaderRect.left + loaderRect.width / 2);
         const dy = navRect.top + navRect.height / 2 - (loaderRect.top + loaderRect.height / 2);
-        const scale = (navRect.height / loaderRect.height) * 0.65;
+        const scale = navRect.height / loaderRect.height;
         setGlideTransform(`translate(${dx}px, ${dy}px) scale(${scale})`);
       }
       setGliding(true);
@@ -118,27 +141,14 @@ export default function App() {
           className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#FFE2C2] transition-opacity duration-500 ${fadeOut ? 'pointer-events-none opacity-0' : 'opacity-100'
             }`}
         >
-          <svg
-            ref={loaderLogoRef}
-            viewBox="0 0 420 180"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+          <FahadSignature
+            svgRef={loaderLogoRef}
+            animated={true}
             className="h-44 w-auto transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-60"
             style={{
               transform: gliding ? glideTransform : 'translate(0px, 0px) scale(1)',
             }}
-            aria-label="Fahad signature"
-          >
-            <path
-              pathLength="1"
-              d="M35 105 C55 105, 85 45, 92 24 C97 10, 82 10, 74 34 C62 72, 48 138, 42 162 C38 175, 50 172, 62 146 C74 120, 86 96, 102 96 C115 96, 118 112, 114 122 C110 130, 124 128, 134 114 C144 100, 152 94, 162 96 C172 98, 166 122, 154 124 C144 126, 146 102, 162 98 C174 96, 174 122, 184 122 C194 122, 212 84, 224 46 C230 26, 218 22, 210 42 C200 68, 192 104, 190 122 C194 108, 208 94, 222 96 C232 98, 230 120, 240 122 C250 124, 264 106, 274 98 C286 92, 294 106, 286 118 C278 128, 266 120, 272 104 C278 92, 296 96, 296 114 C296 126, 308 124, 322 106 C336 88, 354 44, 364 26 C370 16, 356 16, 348 38 C338 66, 330 104, 332 120 C334 132, 348 126, 364 106"
-              stroke="#C8102E"
-              strokeWidth="9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="animate-signature-draw"
-            />
-          </svg>
+          />
         </div>
       )}
       {/* Subtle warm ambient glows over the light cream canvas */}
@@ -157,11 +167,7 @@ export default function App() {
             className={`inline-flex items-center transition-opacity duration-300 ${loading && !fadeOut ? 'opacity-0' : 'opacity-100'
               }`}
           >
-            <img
-              src={fahadLogo}
-              alt="Fahad"
-              className="h-28 w-auto object-contain sm:h-36"
-            />
+            <FahadSignature className="h-16 w-auto sm:h-20" />
           </a>
 
           <ul className="hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex">
