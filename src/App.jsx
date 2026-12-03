@@ -152,6 +152,8 @@ export default function App() {
                 alt="Fahad — Software Architect & Digital Designer"
                 className="relative z-10 h-auto max-h-[85vh] w-full max-w-4xl object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)]"
               />
+              {/* Soft Blurry Bottom Fade */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 bg-gradient-to-t from-[#FFE2C2] via-[#FFE2C2]/80 to-transparent backdrop-blur-[2px]" />
             </div>
 
             <p className="max-w-2xl text-base leading-relaxed text-[#5A1F00] sm:text-lg">
