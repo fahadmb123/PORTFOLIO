@@ -79,14 +79,14 @@ export default function App() {
         <div className="absolute -bottom-32 left-1/3 h-[460px] w-[720px] rounded-full bg-[#FFB36B]/40 blur-[130px]" />
       </div>
 
-      {/* Full-width Glassy Navbar */}
-      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-[#FFE2C2]/70 backdrop-blur-2xl">
-        <nav className="flex w-full items-center justify-between px-6 py-4 sm:px-10 lg:px-16">
-          <a href="#hero" className="font-display text-xl font-bold tracking-wider text-[#2A0E00]">
+      {/* Full-width Transparent Navbar */}
+      <header className="fixed top-0 left-0 right-0 z-50 w-full">
+        <nav className="flex w-full items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
+          <a href="#hero" className="font-display text-2xl font-bold tracking-wider text-[#2A0E00] sm:text-3xl">
             FAHAD<span className="text-[#FF6A00]">.</span>
           </a>
 
-          <ul className="hidden items-center gap-10 text-sm font-medium text-[#5A1F00] md:flex">
+          <ul className="hidden items-center gap-10 text-base font-semibold text-[#5A1F00] sm:text-lg md:flex">
             <li><a href="#work" className="transition hover:text-[#FF6A00]">Work</a></li>
             <li><a href="#stack" className="transition hover:text-[#FF6A00]">Stack</a></li>
             <li><a href="#systems" className="transition hover:text-[#FF6A00]">Systems</a></li>
@@ -96,7 +96,7 @@ export default function App() {
           <div className="hidden md:block">
             <a
               href="#contact"
-              className="rounded-full border border-[#A63A00]/25 bg-[#FFB36B]/35 px-5 py-2 text-sm font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
+              className="rounded-full border border-[#A63A00]/25 bg-[#FFB36B]/35 px-6 py-2.5 text-base font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
             >
               Resume
             </a>
