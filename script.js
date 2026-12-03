@@ -10,15 +10,35 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 /* ══════════════════════════════════════════════════════
-   1. NAVBAR — scroll + active link
-══════════════════════════════════════════════════════ */
+   1. PREMIUM SCROLL ENGINE (Lenis)
+   ══════════════════════════════════════════════════════ */
+const lenis = typeof Lenis !== 'undefined' ? new Lenis({
+    duration: 2.2, // Significantly longer duration for a "heavy", luxurious feel
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    orientation: 'vertical',
+    gestureOrientation: 'vertical',
+    smoothWheel: true,
+    wheelMultiplier: 0.9, // Slightly reduced to encourage slow, cinematic exploration
+    smoothTouch: false,
+    touchMultiplier: 1.5,
+    infinite: false,
+}) : null;
+
+function scrollUpdate(time) {
+    if (lenis) lenis.raf(time);
+    requestAnimationFrame(scrollUpdate);
+}
+requestAnimationFrame(scrollUpdate);
+
 const navbar = $('#navbar');
 const navLinks = $$('.nav-link');
 const sections = $$('section[id]');
 
-window.addEventListener('scroll', () => {
+function updateScrollProgress(scroll) {
+    if (!navbar) return;
+    
     // Frosted glass effect on scroll
-    if (window.scrollY > 40) {
+    if (scroll > 40) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
@@ -28,19 +48,26 @@ window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(sec => {
         const top = sec.offsetTop - 120;
-        if (window.scrollY >= top) current = sec.id;
+        if (scroll >= top) current = sec.id;
     });
 
     navLinks.forEach(link => {
         link.classList.remove('active');
-        // Map nav link data-page to section IDs
         const page = link.dataset.page;
         const map = { work: 'hero', stack: 'stack', systems: 'systems', contact: 'contact' };
         if (map[page] === current || page === current) {
             link.classList.add('active');
         }
     });
-}, { passive: true });
+    
+    targetScrollY = scroll;
+}
+
+if (lenis) {
+    lenis.on('scroll', ({ scroll }) => updateScrollProgress(scroll));
+} else {
+    window.addEventListener('scroll', () => updateScrollProgress(window.scrollY), { passive: true });
+}
 
 // Hamburger menu (mobile)
 const hamburger = $('#nav-hamburger');
@@ -165,29 +192,33 @@ const widgetData = $$('.glass-widget').map(el => {
     return {
         el,
         animType: el.dataset.anim || 'default',
-        // High-performance cached geometry measurements
         offsetTop: 0, height: 0, width: 0, left: 0,
         cX: 0, cY: 0, cRotX: 0, cRotY: 0, cScale: 1, cOpacity: 0,
         hX: 0, hY: 0,
-        isHovered: false
+        isHovered: false,
+        isVisible: false // TRACK VISIBILITY
     };
 });
 
+// Use IntersectionObserver to cull off-screen physics
+const widgetObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        const data = widgetData.find(d => d.el === entry.target);
+        if (data) data.isVisible = entry.isIntersecting;
+    });
+}, { threshold: 0, rootMargin: '100px' }); // Margin to start physics slightly before element enters
+
 function calculateWidgetBounds() {
-    // Pure math layout measurements, decoupling reads and writes
-    widgetData.forEach(d => d.el.style.transform = 'none');
     widgetData.forEach(d => {
+        d.el.style.transform = 'none';
         const rect = d.el.getBoundingClientRect();
         d.offsetTop = rect.top + window.scrollY;
-
-        // Priority Hardware Acceleration: Preemptively inform GPU of incoming layout mutations
-        d.el.style.willChange = 'transform, opacity';
-        d.el.style.transition = 'border-color 0.3s ease, box-shadow 0.35s ease';
-
         d.height = rect.height;
         d.width = rect.width;
         d.left = rect.left;
-        d.isBento = d.el.closest('#work') !== null;
+        
+        // Start observing for culling
+        widgetObserver.observe(d.el);
     });
 }
 window.addEventListener('resize', calculateWidgetBounds, { passive: true });
@@ -202,17 +233,16 @@ widgetData.forEach(data => {
         data.hY = 0;
     });
 
-    // Spotlight hover gradient and local tilt tracking
     data.el.addEventListener('mousemove', (e) => {
-        const rect = data.el.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        // GPU-Optimized: Use cached bounds to avoid layout thrashing (no getBoundingClientRect!)
+        const x = e.clientX - data.left;
+        const y = e.clientY - (data.offsetTop - currentScrollY);
+        
+        data.hX = (x / data.width) * 2 - 1;
+        data.hY = (y / data.height) * 2 - 1;
+        
         data.el.style.setProperty('--mouse-x', `${x}px`);
         data.el.style.setProperty('--mouse-y', `${y}px`);
-
-        // Normalized coordinates from center of widget (-1 to 1) for precise 3D tilt
-        data.hX = (x / rect.width) * 2 - 1;
-        data.hY = (y / rect.height) * 2 - 1;
     }, { passive: true });
 });
 
@@ -224,156 +254,149 @@ const screenEdgeGradient = $('#screen-edge-gradient');
 const screenShadeGradient = $('#screen-shade-gradient');
 const screenEdgeContainer = $('#screen-edge-container');
 
+let lastScrollVelocity = 0;
+let scrollInertia = 0;
+
 function renderPremiumPhysics() {
     const cx = window.innerWidth / 2;
     const cy = window.innerHeight / 2;
     const winH = window.innerHeight;
 
     // Ultra smooth scroll lerp
-    currentScrollY += (targetScrollY - currentScrollY) * 0.12;
+    currentScrollY += (targetScrollY - currentScrollY) * 0.08; // Slower lerp for more "mass"
+    
+    // Calculate scroll velocity and inertia (acceleration)
+    scrollVelocity = currentScrollY - lastScrollY;
+    scrollInertia = scrollVelocity - lastScrollVelocity;
+    lastScrollY = currentScrollY;
+    lastScrollVelocity = scrollVelocity;
 
     if (screenEdgeGradient) {
-        // Rotate BOTH the sharp tracer border and the massive ambient screen shade
-        screenEdgeGradient.style.transform = `rotate(${currentScrollY * 0.4}deg)`;
+        screenEdgeGradient.style.transform = `rotate(${currentScrollY * 0.35}deg)`;
         if (screenShadeGradient) {
-            screenShadeGradient.style.transform = `rotate(${currentScrollY * 0.4}deg)`;
+            screenShadeGradient.style.transform = `rotate(${currentScrollY * 0.35}deg)`;
         }
     }
 
     if (heroFahad && heroPortfolio) {
-        // Phase 1: 0 to 450px (Intro sliding)
-        const phase1Progress = Math.min(Math.max(currentScrollY / 450, 0), 1);
-        const easePhase1 = 1 - Math.pow(1 - phase1Progress, 3); // Cubic ease out
+        const phase1Progress = Math.min(Math.max(currentScrollY / 500, 0), 1);
+        const easePhase1 = 1 - Math.pow(1 - phase1Progress, 4); // Smoother quartic ease
 
-        // Phase 2: 450 to 900px (In-your-face explosion)
-        const phase2Progress = Math.min(Math.max((currentScrollY - 450) / 450, 0), 1);
-        const easePhase2 = Math.pow(phase2Progress, 3); // Cubic ease in for acceleration
+        const phase2Progress = Math.min(Math.max((currentScrollY - 500) / 500, 0), 1);
+        const easePhase2 = Math.pow(phase2Progress, 4);
 
-        // FAHAD MB (Phase 1 only)
-        const fX = easePhase1 * -40;
-        const fOpacity = 1 - (easePhase1 * 1.8);
-        heroFahad.style.transform = `translate3d(${fX}vw, 0, 0) scale(${1 - easePhase1 * 0.1})`;
+        const vImpact = Math.abs(scrollVelocity) * 0.0008;
+
+        // FAHAD MB
+        const fX = easePhase1 * -45;
+        const fOpacity = 1 - (easePhase1 * 1.5);
+        heroFahad.style.transform = `translate3d(${fX}vw, 0, 0) scale(${1 - easePhase1 * 0.1 - vImpact}) skewX(${scrollVelocity * -0.05}deg)`;
         heroFahad.style.opacity = Math.max(0, fOpacity);
 
-        // It's My PORTFOLIO (Phases 1 and 2)
-        const pX = (1 - easePhase1) * 30;
-
-        // Scale physics: enter gently in phase 1, explode massively in phase 2
+        // It's My PORTFOLIO
+        const pX = (1 - easePhase1) * 35;
         let pScale = 0.8 + (easePhase1 * 0.2);
-        pScale += easePhase2 * 12;
+        pScale += easePhase2 * 14;
+        pScale += vImpact * 1.5;
 
-        // Opacity physics: fade in during phase 1, fade out sharply during explosion
-        let pOpacity = (easePhase1 - 0.2) * 2;
-        if (easePhase2 > 0.4) {
-            pOpacity = 1 - ((easePhase2 - 0.4) * 2.5);
+        let pOpacity = (easePhase1 - 0.1) * 1.5;
+        if (easePhase2 > 0.3) {
+            pOpacity = 1 - ((easePhase2 - 0.3) * 2);
         }
 
-        // ── Oryzo-Style Neon Frame Glow (Phase 2 Only) ──
         if (screenEdgeContainer) {
             if (phase2Progress > 0 && phase2Progress < 1) {
-                // Math.sin creates a perfect 0 -> 1 -> 0 arc during the explosion phase
                 const virusIntensity = Math.sin(phase2Progress * Math.PI);
-
-                // Keep the glowing border incredibly vibrant exactly when the title hits your face
-                // No creeping mask, just a beautiful pure neon frame fading in and out exactly as requested
-                screenEdgeContainer.style.opacity = virusIntensity * 1.5;
+                screenEdgeContainer.style.opacity = virusIntensity * 1.2;
             } else {
                 screenEdgeContainer.style.opacity = 0;
             }
         }
 
-        heroPortfolio.style.transform = `translate3d(${pX}vw, 0, 0) scale(${pScale})`;
+        heroPortfolio.style.transform = `translate3d(${pX}vw, 0, 0) scale(${pScale}) skewX(${scrollVelocity * 0.05}deg)`;
         heroPortfolio.style.opacity = Math.min(1, Math.max(0, pOpacity));
 
-        // Manage mouse interaction dynamically for text scatter canvas
-        if (fOpacity > 0.05) heroFahad.style.pointerEvents = 'auto';
-        else heroFahad.style.pointerEvents = 'none';
-
-        if (pOpacity > 0.05) heroPortfolio.style.pointerEvents = 'auto';
-        else heroPortfolio.style.pointerEvents = 'none';
-
-        // Let the surrounding sub-text elegantly fade out in phase 1
+        // Let the surrounding sub-text elegantly fade out
         heroExtras.forEach(el => {
             el.style.opacity = Math.max(0, fOpacity);
-            el.style.transform = `translate3d(0, ${easePhase1 * -20}px, 0)`;
+            el.style.transform = `translate3d(0, ${easePhase1 * -40}px, 0)`;
         });
 
-        // Dark Overlay logic (Phases 2 and 3)
         if (darkOverlay) {
             let overlayOpacity = 0;
-            if (currentScrollY > 450 && currentScrollY <= 900) {
-                // Ramp up darkness heavily as text scales out
-                overlayOpacity = Math.pow(phase2Progress, 1.5) * 0.95;
-            } else if (currentScrollY > 900) {
-                // Phase 3: Slowly recover to normal flow over the next 450px of bento scrolling
-                const phase3Progress = Math.min((currentScrollY - 900) / 450, 1);
-                overlayOpacity = 0.95 * (1 - phase3Progress);
+            if (currentScrollY > 500 && currentScrollY <= 1000) {
+                overlayOpacity = Math.pow(phase2Progress, 1.2) * 0.98;
+            } else if (currentScrollY > 1000) {
+                const phase3Progress = Math.min((currentScrollY - 1000) / 500, 1);
+                overlayOpacity = 0.98 * (1 - phase3Progress);
             }
             darkOverlay.style.opacity = overlayOpacity;
         }
     }
 
     widgetData.forEach((data, index) => {
-        if (!data.height) return; // wait for geometry initialization
+        if (!data.height || !data.isVisible) return;
 
-        // ── CONTINUOUS SCROLL SCRUB PHYSICS ──
         const widgetCenterY = (data.offsetTop - currentScrollY) + (data.height / 2);
         const distFromCenter = widgetCenterY - cy;
-        // normalized value: 0 is center of screen, -1 is top edge, 1 is bottom edge
-        const normalized = distFromCenter / (winH * 0.7);
+        const normalized = distFromCenter / (winH * 0.8);
         const clamped = Math.max(-1.5, Math.min(1.5, normalized));
 
         let sParallaxY = 0, sRotateX = 0, sRotateY = 0, sScale = 1, sTranslateX = 0;
         const absClamped = Math.abs(clamped);
-        let sOpacity = 1 - (absClamped * absClamped * absClamped * Math.sqrt(absClamped));
+        let sOpacity = 1 - (absClamped * absClamped * absClamped);
+
+        // Individualized "Mass" and "Depth" based on bento index
+        const itemMass = 1 + (index % 4) * 0.25;
+        const velocityTilt = scrollVelocity * 0.015 * itemMass;
+        const inertiaTilt = scrollInertia * 0.05 * itemMass;
 
         if (data.animType === 'slide-right') {
-            sTranslateX = clamped * 120;
-            sRotateX = clamped * -10;
-            sScale = 1 - Math.abs(clamped) * 0.15;
-            sParallaxY = clamped * 40;
+            sTranslateX = clamped * 150;
+            sRotateX = clamped * -15 + velocityTilt;
+            sScale = 1 - Math.abs(clamped) * 0.2;
+            sParallaxY = clamped * 50;
         } else if (data.animType === 'slide-left') {
-            sTranslateX = clamped * -120;
-            sRotateX = clamped * -10;
-            sScale = 1 - Math.abs(clamped) * 0.15;
-            sParallaxY = clamped * 40;
+            sTranslateX = clamped * -150;
+            sRotateX = clamped * -15 - velocityTilt;
+            sScale = 1 - Math.abs(clamped) * 0.2;
+            sParallaxY = clamped * 50;
         } else if (data.animType === 'zoom-out') {
-            sScale = 1 + Math.abs(clamped) * 0.4;
-            sParallaxY = clamped * 80;
+            sScale = 1 + Math.abs(clamped) * 0.5 + Math.abs(scrollVelocity) * 0.0015;
+            sParallaxY = clamped * 100;
         } else {
-            // fade-up / default elegant vertical parallax
-            sParallaxY = clamped * 120;
-            sRotateX = clamped * -10;
-            sScale = 1 - Math.abs(clamped) * 0.1;
+            sParallaxY = clamped * 150;
+            sRotateX = clamped * -12 + velocityTilt + inertiaTilt;
+            sScale = 1 - Math.abs(clamped) * 0.15;
         }
 
-        // ── AMBIENT MOUSE PARALLAX & TILT ──
-        const depth = 1 + (index % 3) * 0.3;
-        let mX = ((globalMouseX - cx) / cx) * -15 * depth;
-        let mY = ((globalMouseY - cy) / cy) * -15 * depth;
-        let mRotX = ((globalMouseY - cy) / cy) * 3;
-        let mRotY = ((globalMouseX - cx) / cx) * 3;
+        const depth = 1 + (index % 5) * 0.4;
+        let mX = ((globalMouseX - cx) / cx) * -20 * depth;
+        let mY = ((globalMouseY - cy) / cy) * -20 * depth;
+        let mRotX = ((globalMouseY - cy) / cy) * 4;
+        let mRotY = ((globalMouseX - cx) / cx) * 4;
         let mTScale = 1;
 
         if (data.isHovered) {
-            // Intense precision tilt and "pop" on active hover
-            mRotX = data.hY * -10;
-            mRotY = data.hX * 10;
-            mY -= 12;
-            mTScale = 1.025;
-            data.el.style.zIndex = '20';
+            mRotX = data.hY * -15;
+            mRotY = data.hX * 15;
+            mY -= 20;
+            mTScale = 1.05;
+            data.el.style.zIndex = '30';
         } else {
             data.el.style.zIndex = '1';
         }
 
-        // ── COMBINE & LERP PHYSICS ENGINE ──
+        // LERP PHYSICS with individualized ease (heavier elements lerp slower)
         const targetX = sTranslateX + mX;
         const targetY = sParallaxY + mY;
         const targetRotX = sRotateX + mRotX;
         const targetRotY = sRotateY + mRotY;
         const targetScale = sScale * mTScale;
 
-        const ease = data.isHovered ? 0.15 : 0.08;
+        const baseEase = data.isHovered ? 0.15 : 0.06;
+        const ease = baseEase / itemMass; 
+
         const dX = targetX - data.cX;
         const dY = targetY - data.cY;
         const dRotX = targetRotX - data.cRotX;
@@ -382,17 +405,16 @@ function renderPremiumPhysics() {
         const targetOpacity = Math.max(0, sOpacity);
         const dOpacity = targetOpacity - data.cOpacity;
 
-        // Apply pure 3D hardware accelerated transform safely, checking delta threshold (Massive FPS saver)
-        if (Math.abs(dX) > 0.01 || Math.abs(dY) > 0.01 || Math.abs(dRotX) > 0.01 || Math.abs(dRotY) > 0.01 || Math.abs(dScale) > 0.001 || Math.abs(dOpacity) > 0.005) {
+        if (Math.abs(dX) > 0.01 || Math.abs(dY) > 0.01 || Math.abs(dRotX) > 0.01 || Math.abs(dRotY) > 0.01 || Math.abs(dScale) > 0.0005 || Math.abs(dOpacity) > 0.002) {
             data.cX += dX * ease;
             data.cY += dY * ease;
             data.cRotX += dRotX * ease;
             data.cRotY += dRotY * ease;
             data.cScale += dScale * ease;
-            data.cOpacity += dOpacity * 0.12;
+            data.cOpacity += dOpacity * 0.05;
 
-            data.el.style.opacity = data.cOpacity.toFixed(3);
-            data.el.style.transform = `perspective(1200px) translate3d(${data.cX.toFixed(2)}px, ${data.cY.toFixed(2)}px, 0) rotateX(${data.cRotX.toFixed(2)}deg) rotateY(${data.cRotY.toFixed(2)}deg) scale(${data.cScale.toFixed(3)})`;
+            data.el.style.opacity = data.cOpacity.toFixed(4);
+            data.el.style.transform = `perspective(2000px) translate3d(${data.cX.toFixed(3)}px, ${data.cY.toFixed(3)}px, 0) rotateX(${data.cRotX.toFixed(3)}deg) rotateY(${data.cRotY.toFixed(3)}deg) scale(${data.cScale.toFixed(4)})`;
         }
     });
 
@@ -646,12 +668,12 @@ class Particle {
             const dy = mouse.y - this.y;
             const distSq = dx * dx + dy * dy;
             const rSq = mouse.r * mouse.r;
-            
+
             if (distSq < rSq) {
                 const dist = Math.sqrt(distSq);
                 // Vector math instead of trigonometric (Math.atan2, sin, cos) functions for massive FPS gain
                 const normDist = (mouse.r - dist) / mouse.r;
-                const force = normDist * Math.sqrt(normDist); 
+                const force = normDist * Math.sqrt(normDist);
                 const nx = dx / dist;
                 const ny = dy / dist;
 
@@ -705,11 +727,16 @@ function animateParticles() {
     // Magnetic constellation network
     if (mouse.x !== undefined) {
         const rSq = mouse.r * mouse.r;
-        for (let i = 0; i < particles.length; i++) {
+        const isMobile = window.innerWidth < 768;
+        const connectionDist = isMobile ? 70 : 120;
+        const connectionDistSq = connectionDist * connectionDist;
+        const step = isMobile ? 3 : 1; // Process fewer particles on mobile
+
+        for (let i = 0; i < particles.length; i += step) {
             const p1 = particles[i];
-            const dxMouse = mouse.x - p1.x;
-            const dyMouse = mouse.y - p1.y;
-            const distMouseSq = dxMouse * dxMouse + dyMouse * dyMouse;
+            const dxM = mouse.x - p1.x;
+            const dyM = mouse.y - p1.y;
+            const distMouseSq = dxM * dxM + dyM * dyM;
 
             if (distMouseSq < rSq) {
                 const distMouse = Math.sqrt(distMouseSq);
@@ -717,33 +744,28 @@ function animateParticles() {
                 pCtx.moveTo(p1.x, p1.y);
                 pCtx.lineTo(mouse.x, mouse.y);
                 const alphaMouse = (1 - (distMouse / mouse.r)) * 0.35;
-                // Magenta for primary mouse constellation lines
                 pCtx.strokeStyle = `rgba(255, 0, 255, ${alphaMouse})`;
                 pCtx.lineWidth = 1.5;
                 pCtx.stroke();
 
-                for (let j = i + 1; j < particles.length; j++) {
+                for (let j = i + step; j < particles.length; j += step) {
                     const p2 = particles[j];
-                    
-                    // Hardware-level optimization: skip Math.pow completely
                     const dxM2 = mouse.x - p2.x;
                     const dyM2 = mouse.y - p2.y;
                     const distMouse2Sq = dxM2 * dxM2 + dyM2 * dyM2;
-                    
-                    // First bypass check: Ensure particle 2 is even in range of mouse!
+
                     if (distMouse2Sq < rSq) {
                         const dx = p1.x - p2.x;
                         const dy = p1.y - p2.y;
                         const distSq = dx * dx + dy * dy;
 
-                        if (distSq < 14400) { // 120 * 120
+                        if (distSq < connectionDistSq) {
                             const dist = Math.sqrt(distSq);
                             const distMouse2 = Math.sqrt(distMouse2Sq);
                             pCtx.beginPath();
                             pCtx.moveTo(p1.x, p1.y);
                             pCtx.lineTo(p2.x, p2.y);
-                            const alpha = (1 - (dist / 120)) * (1 - (distMouse2 / mouse.r)) * 0.45;
-                            // Pink / Silver for internode web
+                            const alpha = (1 - (dist / connectionDist)) * (1 - (distMouse2 / mouse.r)) * 0.45;
                             pCtx.strokeStyle = `rgba(255, 20, 147, ${alpha})`;
                             pCtx.stroke();
                         }
@@ -943,7 +965,11 @@ class TextScatterCanvas {
         this.ctx.clearRect(0, 0, w, h);
 
         this.particles = [];
-        const stride = 5; // Aggressive throttling to cut processing overhead during initialization and animation
+        
+        // PERFORMANCE OPTIMIZATION: Dynamic stride based on device capability
+        const isMobile = window.innerWidth < 768;
+        const stride = isMobile ? 8 : 5; // Higher stride = fewer particles = better mobile FPS
+        
         for (let y = 0; y < h; y += stride) {
             for (let x = 0; x < w; x += stride) {
                 const index = (y * w + x) * 4;
@@ -1049,6 +1075,10 @@ class TextScatterCanvas {
                 p.vy -= 1.2;
             }
 
+            // Scroll Velocity Impact: Particles blow away based on scroll speed
+            p.vy += scrollVelocity * 0.05;
+            p.vx += (Math.random() - 0.5) * Math.abs(scrollVelocity) * 0.02;
+
             p.vx *= 0.88; // Lowered friction provides an airy, frictionless spread
             p.vy *= 0.88;
 
@@ -1062,21 +1092,16 @@ class TextScatterCanvas {
         }
 
         // 2. Seamlessly erase only the EXACT origin pixels of the flying sand
-        // This universally destroys the "ghost" text shadow effect!
         if (movingParticles.length > 0) {
             this.ctx.globalCompositeOperation = 'destination-out';
             this.ctx.fillStyle = 'rgba(0,0,0,1)';
             this.ctx.beginPath();
             for (let i = 0; i < movingParticles.length; i++) {
-                // Match the new stride spacing for precise cutouts
                 this.ctx.rect(movingParticles[i].bx - 0.5, movingParticles[i].by - 0.5, 6, 6);
             }
             this.ctx.fill();
 
-            // 3. Draw the flying sand grains over the cleanly punched out holes!
-            // PERFORMANCE PARADIGM SHIFT: Eliminated O(N) canvas state changes inside the loop.
-            // All particles are batched into a single hardware geometry path and colored 
-            // dynamically by the gradient of the space they fly through!
+            // 3. Draw the flying sand grains
             this.ctx.globalCompositeOperation = 'source-over';
             this.ctx.fillStyle = this.grad;
             this.ctx.beginPath();
@@ -1090,25 +1115,91 @@ class TextScatterCanvas {
 }
 
 /* ══════════════════════════════════════════════════════
-   11. PREMIUM LOADER ENGINE
-══════════════════════════════════════════════════════ */
+   11. PREMIUM LOADER & REVEAL ENGINE
+   ══════════════════════════════════════════════════════ */
 const loader = $('#ethereal-loader');
 
-if (loader) {
-    // Sync with true window load and font engine initialization
-    window.addEventListener('load', () => {
-        document.fonts.ready.then(() => {
-            // Keep the loading screen active for 5.5 seconds total 
-            // to seamlessly sync with sweeping CSS color animation
-            setTimeout(() => {
-                loader.classList.add('loader-hidden');
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 1200); // Overlay CSS transition phase
-            }, 5500);
-        });
+function hideLoader() {
+    if (!loader || loader.classList.contains('loader-hidden')) return;
+    
+    loader.classList.add('loader-hidden');
+    
+    // Trigger staggered reveal of all animatable elements
+    const anims = $$('[data-anim]');
+    anims.forEach((el, i) => {
+        setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        }, 400 + (i * 100));
     });
+
+    setTimeout(() => {
+        loader.style.display = 'none';
+    }, 1200);
 }
+
+if (loader) {
+    const startLoader = () => {
+        // Fallback timeout to ensure loader ALWAYS disappears after 8 seconds max
+        const fallback = setTimeout(hideLoader, 8000);
+        
+        document.fonts.ready.then(() => {
+            // Wait for a minimum time for the cinematic sweep animation
+            setTimeout(() => {
+                clearTimeout(fallback);
+                hideLoader();
+            }, 5500);
+        }).catch(() => {
+            clearTimeout(fallback);
+            hideLoader();
+        });
+    };
+
+    if (document.readyState === 'complete') {
+        startLoader();
+    } else {
+        window.addEventListener('load', startLoader);
+    }
+}
+
+/* ── Magnetic Interaction ─────────────────────────── */
+class MagneticButton {
+    constructor(el) {
+        this.el = el;
+        this.strength = 40;
+        this.pos = { x: 0, y: 0 };
+        this.targetPos = { x: 0, y: 0 };
+        this.init();
+    }
+    
+    init() {
+        this.el.addEventListener('mousemove', (e) => {
+            const rect = this.el.getBoundingClientRect();
+            const x = e.clientX - (rect.left + rect.width / 2);
+            const y = e.clientY - (rect.top + rect.height / 2);
+            this.targetPos.x = x * 0.4;
+            this.targetPos.y = y * 0.4;
+        });
+        
+        this.el.addEventListener('mouseleave', () => {
+            this.targetPos.x = 0;
+            this.targetPos.y = 0;
+        });
+        
+        this.animate();
+    }
+    
+    animate() {
+        this.pos.x += (this.targetPos.x - this.pos.x) * 0.15;
+        this.pos.y += (this.targetPos.y - this.pos.y) * 0.15;
+        
+        this.el.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0)`;
+        requestAnimationFrame(this.animate.bind(this));
+    }
+}
+
+// Apply magnetic effect to primary buttons
+$$('.btn-primary, .btn-ghost, .nav-resume-btn, .bento-fab').forEach(btn => new MagneticButton(btn));
 
 /* ══════════════════════════════════════════════════════
    12. BOOT
@@ -1122,13 +1213,94 @@ animateWarp();
 if (heroFahad) new TextScatterCanvas(heroFahad);
 if (heroPortfolio) new TextScatterCanvas(heroPortfolio);
 
-// Smooth anchor scroll with navbar offset compensation
+// Smooth anchor scroll with Lenis optimization
 $$('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
         const target = $(a.getAttribute('href'));
         if (!target) return;
         e.preventDefault();
-        const offset = target.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: offset, behavior: 'smooth' });
+        lenis.scrollTo(target, {
+            offset: -80,
+            duration: 1.5,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+    });
+});
+
+/* ── Cinematic Cursor ────────────────────────────────── */
+class CinematicCursor {
+    constructor() {
+        this.cursor = document.createElement('div');
+        this.cursor.className = 'cinematic-cursor';
+        document.body.appendChild(this.cursor);
+        
+        this.cursorOuter = document.createElement('div');
+        this.cursorOuter.className = 'cinematic-cursor-outer';
+        document.body.appendChild(this.cursorOuter);
+        
+        this.pos = { x: 0, y: 0 };
+        this.outerPos = { x: 0, y: 0 };
+        this.targetPos = { x: 0, y: 0 };
+        this.velocity = { x: 0, y: 0 };
+        
+        this.init();
+    }
+    
+    init() {
+        window.addEventListener('mousemove', (e) => {
+            this.targetPos.x = e.clientX;
+            this.targetPos.y = e.clientY;
+        });
+        
+        this.animate();
+        this.addInteractions();
+    }
+    
+    animate() {
+        // Precise dot follows immediately
+        this.pos.x = this.targetPos.x;
+        this.pos.y = this.targetPos.y;
+        
+        // Outer ring follows with fluid spring lag + stretch
+        const lastX = this.outerPos.x;
+        const lastY = this.outerPos.y;
+        
+        const speed = 0.12;
+        this.outerPos.x += (this.targetPos.x - this.outerPos.x) * speed;
+        this.outerPos.y += (this.targetPos.y - this.outerPos.y) * speed;
+        
+        const dx = this.outerPos.x - lastX;
+        const dy = this.outerPos.y - lastY;
+        const stretch = Math.sqrt(dx * dx + dy * dy) * 0.05;
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+        
+        this.cursor.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0)`;
+        this.cursorOuter.style.transform = `translate3d(${this.outerPos.x}px, ${this.outerPos.y}px, 0) rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * 0.5})`;
+        
+        requestAnimationFrame(this.animate.bind(this));
+    }
+    
+    addInteractions() {
+        const interactables = $$('a, button, .glass-widget, .proj-card, .magnetic-link');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => this.cursorOuter.classList.add('active'));
+            el.addEventListener('mouseleave', () => this.cursorOuter.classList.remove('active'));
+        });
+    }
+}
+
+// ── INITIALIZE ──────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+    new CinematicCursor();
+
+    const placeholders = {
+        'card-ethereal-os': 'C:/Users/FAHAD MB123/.gemini/antigravity/brain/08de3b6f-99bd-481f-a40a-2c0ef2075dca/cinematic_hero_bg_1778835441076.png',
+        'proj-nebula': 'C:/Users/FAHAD MB123/.gemini/antigravity/brain/08de3b6f-99bd-481f-a40a-2c0ef2075dca/project_thumbnail_1_1778835552210.png',
+        'proj-lumina': 'C:/Users/FAHAD MB123/.gemini/antigravity/brain/08de3b6f-99bd-481f-a40a-2c0ef2075dca/project_thumbnail_2_1778835578612.png'
+    };
+
+    Object.entries(placeholders).forEach(([id, url]) => {
+        const el = document.getElementById(id);
+        if (el) el.style.backgroundImage = `url("${url}")`;
     });
 });
