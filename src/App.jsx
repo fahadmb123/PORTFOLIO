@@ -128,49 +128,47 @@ export default function App() {
       <main className="w-full px-6 pt-16 sm:px-10 lg:px-16">
         {/* Hero */}
         <section id="hero" className="py-16 md:py-20">
-          <div className={`${GLASS_CARD} grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:p-16`}>
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/35 bg-[#FFB36B]/35 px-4 py-1.5 text-xs font-semibold text-[#5A1F00]">
-                <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
-                Available for select architecture &amp; design engagements
-              </div>
-
-              <h1 className="mt-8 max-w-4xl font-display text-4xl font-bold tracking-tight text-[#2A0E00] sm:text-6xl lg:text-7xl">
-                Software Architect &amp;{' '}
-                <span className="bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
-                  Digital Designer
-                </span>
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#5A1F00] sm:text-lg">
-                Crafting ethereal digital experiences through precision engineering, resilient
-                systems architecture, and minimalist interface design.
-              </p>
-
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a
-                  href="#work"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#2A0E00] px-6 py-3 text-sm font-semibold text-[#FFE2C2] transition hover:bg-[#FF6A00]"
-                >
-                  Explore Work
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#A63A00]/30 bg-[#FFB36B]/30 px-6 py-3 text-sm font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FFB36B]/55"
-                >
-                  Get in Touch
-                </a>
-              </div>
+          <div className={`${GLASS_CARD} flex flex-col items-center p-8 text-center sm:p-12 lg:p-16`}>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/35 bg-[#FFB36B]/35 px-4 py-1.5 text-xs font-semibold text-[#5A1F00]">
+              <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
+              Available for select architecture &amp; design engagements
             </div>
 
-            <div className="relative flex items-center justify-center">
+            <h1 className="mt-8 max-w-4xl font-display text-4xl font-bold tracking-tight text-[#2A0E00] sm:text-6xl lg:text-7xl">
+              Software Architect &amp;{' '}
+              <span className="bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
+                Digital Designer
+              </span>
+            </h1>
+
+            <div className="relative my-8 flex w-full max-w-2xl items-center justify-center">
               <div className="pointer-events-none absolute inset-0 m-auto h-96 w-96 rounded-full bg-[#FF6A00]/20 blur-3xl" />
               <img
                 src={avatarImg}
                 alt="Fahad — Software Architect & Digital Designer"
-                className="relative z-10 h-auto max-h-[75vh] w-full object-contain drop-shadow-[0_20px_35px_rgba(42,14,0,0.22)]"
+                className="relative z-10 h-auto max-h-[65vh] w-full object-contain drop-shadow-[0_20px_35px_rgba(42,14,0,0.22)]"
               />
+            </div>
+
+            <p className="max-w-2xl text-base leading-relaxed text-[#5A1F00] sm:text-lg">
+              Crafting ethereal digital experiences through precision engineering, resilient
+              systems architecture, and minimalist interface design.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-full bg-[#2A0E00] px-6 py-3 text-sm font-semibold text-[#FFE2C2] transition hover:bg-[#FF6A00]"
+              >
+                Explore Work
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-[#A63A00]/30 bg-[#FFB36B]/30 px-6 py-3 text-sm font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FFB36B]/55"
+              >
+                Get in Touch
+              </a>
             </div>
           </div>
         </section>
