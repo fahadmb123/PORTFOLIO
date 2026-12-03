@@ -370,11 +370,6 @@ export default function App() {
               </h1>
             </div>
 
-            <p className="max-w-2xl text-base leading-relaxed text-[#5A1F00] sm:text-lg">
-              Crafting ethereal digital experiences through precision engineering, resilient
-              systems architecture, and minimalist interface design.
-            </p>
-
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="#work"
