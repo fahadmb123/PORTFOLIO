@@ -31,7 +31,7 @@
   display: inline-block;
   opacity: 0;
   will-change: transform, opacity;
-  animation: letterRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: letterRise 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes personRise {
@@ -45,7 +45,7 @@
 
 .animate-person-rise {
   will-change: transform;
-  animation: personRise 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: personRise 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes navFall {
@@ -62,5 +62,5 @@
 .animate-nav-fall {
   opacity: 0;
   will-change: transform, opacity;
-  animation: navFall 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: navFall 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
