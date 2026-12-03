@@ -129,9 +129,9 @@ export default function App() {
 
       <main className="w-full px-6 pt-12 sm:px-10 lg:px-16">
         {/* Hero */}
-        <section id="hero" className="py-4 md:py-6">
-          <div className="flex flex-col items-center p-2 text-center sm:p-4 lg:p-6">
-            <div className="relative my-2 flex w-full items-center justify-center py-12">
+        <section id="hero" className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center py-8">
+          <div className="flex w-full flex-col items-center p-2 text-center sm:p-4 lg:p-6">
+            <div className="relative my-4 flex w-full items-center justify-center py-10">
               {/* Giant Headline */}
               <h1 className="animate-letter-rise pointer-events-none flex w-full origin-center scale-x-[1.15] scale-y-[1.45] select-none items-center justify-center font-display text-[20vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
                 DEVELOPER
