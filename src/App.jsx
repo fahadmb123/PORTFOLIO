@@ -85,8 +85,8 @@ export default function App() {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setFadeOut(true), 3400);
-    const doneTimer = setTimeout(() => setLoading(false), 4000);
+    const fadeTimer = setTimeout(() => setFadeOut(true), 3600);
+    const doneTimer = setTimeout(() => setLoading(false), 4100);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
@@ -106,7 +106,7 @@ export default function App() {
             viewBox="0 0 420 180"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-44 w-auto sm:h-60"
+            className="animate-signature-to-nav h-44 w-auto sm:h-60"
             aria-label="Fahad signature"
           >
             <path
