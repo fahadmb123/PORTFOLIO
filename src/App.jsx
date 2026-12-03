@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import fahadLogo from './assets/fahad-logo.png';
 import {
   ArrowUpRight,
   Code2,
@@ -95,9 +96,13 @@ export default function App() {
         <nav className="animate-nav-fall flex w-full items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
           <a
             href="#hero"
-            className="font-display text-2xl font-bold tracking-wider text-[#2A0E00] sm:text-3xl"
+            className="inline-flex items-center"
           >
-            FAHAD<span className="text-[#FF6A00]">.</span>
+            <img
+              src={fahadLogo}
+              alt="Fahad"
+              className="h-10 w-auto object-contain sm:h-12"
+            />
           </a>
 
           <ul className="hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex">
