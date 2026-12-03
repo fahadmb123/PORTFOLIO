@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import {
   ArrowUpRight,
   Code2,
@@ -110,6 +111,15 @@ export default function App() {
   const [glideTransform, setGlideTransform] = useState('translate(0px, 0px) scale(1)');
   const navLogoRef = useRef(null);
   const loaderLogoRef = useRef(null);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.08,
+      smoothWheel: true,
+    });
+    return () => lenis.destroy();
+  }, []);
 
   useEffect(() => {
     const glideTimer = setTimeout(() => {

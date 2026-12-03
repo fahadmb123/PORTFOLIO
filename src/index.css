@@ -2,7 +2,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #FFE2C2;
     color: #2A0E00;
