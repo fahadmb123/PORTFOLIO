@@ -93,7 +93,7 @@ export default function App() {
 
       {/* Full-width Transparent Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full">
-        <nav className="animate-nav-fall flex w-full items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
+        <nav className="animate-nav-fall flex w-full items-center justify-between px-6 py-2 sm:px-10 lg:px-16">
           <a
             href="#hero"
             className="inline-flex items-center"
@@ -101,7 +101,7 @@ export default function App() {
             <img
               src={fahadLogo}
               alt="Fahad"
-              className="h-14 w-auto object-contain sm:h-16"
+              className="h-28 w-auto object-contain sm:h-36"
             />
           </a>
 
