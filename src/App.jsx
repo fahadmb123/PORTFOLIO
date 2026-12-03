@@ -82,31 +82,22 @@ export default function App() {
 
       {/* Full-width Transparent Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full">
-        <nav className="flex w-full items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
+        <nav className="animate-nav-fall flex w-full items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
           <a
             href="#hero"
-            className="animate-nav-fall font-display text-2xl font-bold tracking-wider text-[#2A0E00] sm:text-3xl"
-            style={{ animationDelay: '0ms' }}
+            className="font-display text-2xl font-bold tracking-wider text-[#2A0E00] sm:text-3xl"
           >
             FAHAD<span className="text-[#FF6A00]">.</span>
           </a>
 
           <ul className="hidden items-center gap-10 text-base font-semibold text-[#5A1F00] sm:text-lg md:flex">
-            <li className="animate-nav-fall" style={{ animationDelay: '80ms' }}>
-              <a href="#work" className="transition hover:text-[#FF6A00]">Work</a>
-            </li>
-            <li className="animate-nav-fall" style={{ animationDelay: '160ms' }}>
-              <a href="#stack" className="transition hover:text-[#FF6A00]">Stack</a>
-            </li>
-            <li className="animate-nav-fall" style={{ animationDelay: '240ms' }}>
-              <a href="#systems" className="transition hover:text-[#FF6A00]">Systems</a>
-            </li>
-            <li className="animate-nav-fall" style={{ animationDelay: '320ms' }}>
-              <a href="#contact" className="transition hover:text-[#FF6A00]">Contact</a>
-            </li>
+            <li><a href="#work" className="transition hover:text-[#FF6A00]">Work</a></li>
+            <li><a href="#stack" className="transition hover:text-[#FF6A00]">Stack</a></li>
+            <li><a href="#systems" className="transition hover:text-[#FF6A00]">Systems</a></li>
+            <li><a href="#contact" className="transition hover:text-[#FF6A00]">Contact</a></li>
           </ul>
 
-          <div className="animate-nav-fall hidden md:block" style={{ animationDelay: '400ms' }}>
+          <div className="hidden md:block">
             <a
               href="#contact"
               className="rounded-full border border-[#A63A00]/25 bg-[#FFB36B]/35 px-6 py-2.5 text-base font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
