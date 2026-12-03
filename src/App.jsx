@@ -131,8 +131,8 @@ export default function App() {
         {/* Hero */}
         <section id="hero" className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center py-8">
           <div className="flex w-full flex-col items-center p-2 text-center sm:p-4 lg:p-6">
-            <div className="relative my-4 flex w-full items-center justify-center py-10">
-              {/* Giant Headline */}
+            <div className="relative my-4 flex w-full items-center justify-center overflow-hidden py-10">
+              {/* Giant Headline rising from the bottom line */}
               <h1 className="animate-letter-rise pointer-events-none flex w-full origin-center scale-x-[1.15] scale-y-[1.45] select-none items-center justify-center font-display text-[20vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
                 DEVELOPER
               </h1>

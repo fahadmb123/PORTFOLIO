@@ -18,8 +18,8 @@
 
 @keyframes letterRise {
   0% {
-    opacity: 0;
-    transform: translateY(55%);
+    opacity: 1;
+    transform: translateY(105%);
   }
   100% {
     opacity: 1;
