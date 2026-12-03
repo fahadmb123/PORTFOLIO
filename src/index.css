@@ -4,8 +4,8 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #2A0E00;
-    color: #FFE2C2;
+    background-color: #FFE2C2;
+    color: #2A0E00;
   }
 
   h1, h2, h3, h4, .font-display {
