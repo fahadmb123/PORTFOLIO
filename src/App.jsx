@@ -134,19 +134,19 @@ export default function App() {
               Available for select architecture &amp; design engagements
             </div>
 
-            <h1 className="mt-8 max-w-4xl font-display text-4xl font-bold tracking-tight text-[#2A0E00] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-8 max-w-6xl font-display text-5xl font-bold leading-[0.9] tracking-tight text-[#2A0E00] sm:text-7xl lg:text-8xl xl:text-9xl">
               Software Architect &amp;{' '}
               <span className="bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
                 Digital Designer
               </span>
             </h1>
 
-            <div className="relative my-8 flex w-full max-w-2xl items-center justify-center">
-              <div className="pointer-events-none absolute inset-0 m-auto h-96 w-96 rounded-full bg-[#FF6A00]/20 blur-3xl" />
+            <div className="relative my-10 flex w-full max-w-4xl items-center justify-center">
+              <div className="pointer-events-none absolute inset-0 m-auto h-[420px] w-[420px] rounded-full bg-[#FF6A00]/20 blur-3xl" />
               <img
                 src={avatarImg}
                 alt="Fahad — Software Architect & Digital Designer"
-                className="relative z-10 h-auto max-h-[65vh] w-full object-contain drop-shadow-[0_20px_35px_rgba(42,14,0,0.22)]"
+                className="relative z-10 h-auto max-h-[85vh] w-full object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.25)]"
               />
             </div>
 
