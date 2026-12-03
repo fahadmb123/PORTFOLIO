@@ -47,3 +47,20 @@
   will-change: transform;
   animation: personRise 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes navFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nav-fall {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: navFall 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
