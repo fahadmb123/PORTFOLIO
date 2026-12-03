@@ -131,12 +131,13 @@ export default function App() {
           <div className="flex flex-col items-center p-2 text-center sm:p-4 lg:p-6">
             <div className="relative my-2 flex w-full items-start justify-center pt-4">
               {/* Giant Headline Behind the Person */}
-              <h1 className="pointer-events-none absolute inset-x-0 top-0 z-0 flex select-none items-start justify-start text-left font-display text-6xl font-bold leading-[0.85] tracking-tight text-[#2A0E00]/90 sm:text-8xl md:text-[9rem] lg:text-[11.5rem] xl:text-[13.5rem]">
-                <span>
-                  Software Architect &amp;{' '}
-                  <span className="bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
-                    Digital Designer
-                  </span>
+              <h1 className="pointer-events-none absolute inset-x-0 top-0 z-0 flex w-full select-none flex-col font-display text-6xl font-bold leading-[0.85] tracking-tight text-[#2A0E00]/90 sm:text-8xl md:text-[9rem] lg:text-[11.5rem] xl:text-[13.5rem]">
+                <span className="flex w-full justify-between">
+                  <span>Software</span>
+                  <span>Architect</span>
+                </span>
+                <span className="text-left bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
+                  &amp; Digital Designer
                 </span>
               </h1>
 
