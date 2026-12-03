@@ -54,22 +54,22 @@ const PROJECTS = [
 ];
 
 const SKILL_ICONS = {
-  React: Atom,
-  'Next.js': Zap,
-  TypeScript: FileCode2,
-  'Tailwind CSS': Wind,
-  'Node.js': Server,
-  Go: Cpu,
-  PostgreSQL: Database,
-  Redis: HardDrive,
-  Docker: Box,
-  Kubernetes: Boxes,
-  Cloudflare: Cloud,
-  AWS: Cloud,
-  Figma: PenTool,
-  Motion: Sparkles,
-  'Design Tokens': Palette,
-  Accessibility: ShieldCheck,
+  React: { icon: Atom, color: '#00D8FF' },
+  'Next.js': { icon: Zap, color: '#18181B' },
+  TypeScript: { icon: FileCode2, color: '#3178C6' },
+  'Tailwind CSS': { icon: Wind, color: '#06B6D4' },
+  'Node.js': { icon: Server, color: '#339933' },
+  Go: { icon: Cpu, color: '#00ADD8' },
+  PostgreSQL: { icon: Database, color: '#4169E1' },
+  Redis: { icon: HardDrive, color: '#DC382D' },
+  Docker: { icon: Box, color: '#2496ED' },
+  Kubernetes: { icon: Boxes, color: '#326CE5' },
+  Cloudflare: { icon: Cloud, color: '#F38020' },
+  AWS: { icon: Cloud, color: '#FF9900' },
+  Figma: { icon: PenTool, color: '#F24E1E' },
+  Motion: { icon: Sparkles, color: '#A855F7' },
+  'Design Tokens': { icon: Palette, color: '#EC4899' },
+  Accessibility: { icon: ShieldCheck, color: '#10B981' },
 };
 
 const STACK = [
@@ -393,13 +393,14 @@ export default function App() {
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   {group.items.map((item) => {
-                    const SkillIcon = SKILL_ICONS[item] || Code2;
+                    const skillMeta = SKILL_ICONS[item] || { icon: Code2, color: '#FF6A00' };
+                    const SkillIcon = skillMeta.icon;
                     return (
                       <div
                         key={item}
                         className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-3 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:text-sm"
                       >
-                        <SkillIcon className="h-6 w-6 text-[#FF6A00]" />
+                        <SkillIcon className="h-7 w-7" style={{ color: skillMeta.color }} />
                         <span>{item}</span>
                       </div>
                     );
