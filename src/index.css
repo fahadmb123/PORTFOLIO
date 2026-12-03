@@ -36,17 +36,14 @@
 
 @keyframes personRise {
   0% {
-    opacity: 0;
-    transform: translateY(64px);
+    transform: translateY(72px);
   }
   100% {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 .animate-person-rise {
-  opacity: 0;
-  will-change: transform, opacity;
+  will-change: transform;
   animation: personRise 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
