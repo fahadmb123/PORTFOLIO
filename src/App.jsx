@@ -95,7 +95,7 @@ export default function App() {
         const loaderRect = loaderLogoRef.current.getBoundingClientRect();
         const dx = navRect.left + navRect.width / 2 - (loaderRect.left + loaderRect.width / 2);
         const dy = navRect.top + navRect.height / 2 - (loaderRect.top + loaderRect.height / 2);
-        const scale = navRect.height / loaderRect.height;
+        const scale = (navRect.height / loaderRect.height) * 0.65;
         setGlideTransform(`translate(${dx}px, ${dy}px) scale(${scale})`);
       }
       setGliding(true);
@@ -115,9 +115,8 @@ export default function App() {
       {/* Signature Loading Screen */}
       {loading && (
         <div
-          className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#FFE2C2] transition-opacity duration-500 ${
-            fadeOut ? 'pointer-events-none opacity-0' : 'opacity-100'
-          }`}
+          className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#FFE2C2] transition-opacity duration-500 ${fadeOut ? 'pointer-events-none opacity-0' : 'opacity-100'
+            }`}
         >
           <svg
             ref={loaderLogoRef}
