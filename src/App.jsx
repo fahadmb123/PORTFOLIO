@@ -446,26 +446,32 @@ export default function App() {
           </div>
 
           <div className="flex flex-col gap-6">
-            {STACK.map((group) => (
-              <div key={group.name} className={`p-6 sm:p-7 ${GLASS_CARD}`}>
+            {STACK.map((group, groupIdx) => (
+              <div key={group.name} className={`overflow-hidden p-6 sm:p-7 ${GLASS_CARD}`}>
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#2A0E00]">
                   <Code2 className="h-4 w-4 text-[#FF6A00]" />
                   {group.name}
                 </div>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {group.items.map((item) => {
-                    const skillMeta = SKILL_ICONS[item] || { icon: Code2, color: '#FF6A00' };
-                    const SkillIcon = skillMeta.icon;
-                    return (
-                      <div
-                        key={item}
-                        className="flex h-24 w-24 flex-col items-center justify-center gap-2 rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-2.5 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-28 sm:w-28"
-                      >
-                        <SkillIcon className="h-7 w-7 shrink-0" style={{ color: skillMeta.color }} />
-                        <span className="leading-tight">{item}</span>
-                      </div>
-                    );
-                  })}
+                <div className="mt-5 overflow-hidden">
+                  <div
+                    className={`gap-3 hover:[animation-play-state:paused] ${
+                      groupIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
+                    }`}
+                  >
+                    {[...group.items, ...group.items].map((item, idx) => {
+                      const skillMeta = SKILL_ICONS[item] || { icon: Code2, color: '#FF6A00' };
+                      const SkillIcon = skillMeta.icon;
+                      return (
+                        <div
+                          key={`${item}-${idx}`}
+                          className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-2.5 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-28 sm:w-28"
+                        >
+                          <SkillIcon className="h-7 w-7 shrink-0" style={{ color: skillMeta.color }} />
+                          <span className="leading-tight">{item}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             ))}
