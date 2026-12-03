@@ -175,7 +175,7 @@ export default function App() {
               style={{ clipPath: 'inset(-100% 0 0 0)' }}
             >
               {/* Giant Headline rising from the bottom line */}
-              <h1 className="animate-letter-rise pointer-events-none flex w-full origin-center scale-x-[1.05] scale-y-[1.45] select-none items-center justify-center font-display text-[18.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
+              <h1 className="animate-letter-rise pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
                 DEVELOPER
               </h1>
             </div>
