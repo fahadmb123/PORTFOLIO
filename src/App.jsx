@@ -450,24 +450,24 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-col gap-6">
             {STACK.map((group) => (
-              <div key={group.name} className={`p-7 ${GLASS_CARD}`}>
+              <div key={group.name} className={`p-6 sm:p-7 ${GLASS_CARD}`}>
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#2A0E00]">
                   <Code2 className="h-4 w-4 text-[#FF6A00]" />
                   {group.name}
                 </div>
-                <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="mt-5 flex flex-wrap gap-3">
                   {group.items.map((item) => {
                     const skillMeta = SKILL_ICONS[item] || { icon: Code2, color: '#FF6A00' };
                     const SkillIcon = skillMeta.icon;
                     return (
                       <div
                         key={item}
-                        className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-3 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:text-sm"
+                        className="flex h-24 w-24 flex-col items-center justify-center gap-2 rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-2.5 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-28 sm:w-28"
                       >
-                        <SkillIcon className="h-7 w-7" style={{ color: skillMeta.color }} />
-                        <span>{item}</span>
+                        <SkillIcon className="h-7 w-7 shrink-0" style={{ color: skillMeta.color }} />
+                        <span className="leading-tight">{item}</span>
                       </div>
                     );
                   })}
