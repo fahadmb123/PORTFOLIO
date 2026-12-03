@@ -160,11 +160,7 @@ export default function App() {
 
       {/* Full-width Transparent Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full">
-        <nav
-          className={`flex w-full items-center justify-between px-6 py-2 sm:px-10 lg:px-16 ${
-            fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
-          }`}
-        >
+        <nav className="flex w-full items-center justify-between px-6 py-2 sm:px-10 lg:px-16">
           <a
             ref={navLogoRef}
             href="#hero"
@@ -174,7 +170,11 @@ export default function App() {
             <FahadSignature className="h-16 w-auto sm:h-20" />
           </a>
 
-          <ul className="hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex">
+          <ul
+            className={`hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex ${
+              fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
+            }`}
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.label;
               return (
@@ -196,7 +196,11 @@ export default function App() {
             })}
           </ul>
 
-          <div className="hidden md:block">
+          <div
+            className={`hidden md:block ${
+              fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
+            }`}
+          >
             <a
               href="#contact"
               className="rounded-full border border-[#A63A00]/25 bg-[#FFB36B]/35 px-7 py-3 text-lg font-bold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
