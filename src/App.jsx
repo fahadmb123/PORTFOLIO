@@ -149,6 +149,10 @@ export default function App() {
                 src={avatarImg}
                 alt="Fahad — Software Architect & Digital Designer"
                 className="animate-person-rise relative z-20 h-auto max-h-[85vh] w-full max-w-4xl object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)]"
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                }}
               />
             </div>
 
