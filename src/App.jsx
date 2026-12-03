@@ -129,11 +129,6 @@ export default function App() {
         {/* Hero */}
         <section id="hero" className="py-4 md:py-6">
           <div className="flex flex-col items-center p-2 text-center sm:p-4 lg:p-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/35 bg-[#FFB36B]/35 px-4 py-1.5 text-xs font-semibold text-[#5A1F00]">
-              <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
-              Available for select architecture &amp; design engagements
-            </div>
-
             <div className="relative my-2 flex w-full items-start justify-center pt-4">
               {/* Giant Headline Behind the Person */}
               <h1 className="pointer-events-none absolute inset-x-0 top-0 z-0 flex select-none items-start justify-start text-left font-display text-6xl font-bold leading-[0.85] tracking-tight text-[#2A0E00]/90 sm:text-8xl md:text-[9rem] lg:text-[11.5rem] xl:text-[13.5rem]">
