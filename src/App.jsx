@@ -80,7 +80,7 @@ export default function App() {
       </div>
 
       {/* Full-width Glassy Navbar */}
-      <header className="sticky top-0 z-50 w-full bg-[#FFE2C2]/70 backdrop-blur-2xl">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-[#FFE2C2]/70 backdrop-blur-2xl">
         <nav className="flex w-full items-center justify-between px-6 py-4 sm:px-10 lg:px-16">
           <a href="#hero" className="font-display text-xl font-bold tracking-wider text-[#2A0E00]">
             FAHAD<span className="text-[#FF6A00]">.</span>
@@ -124,7 +124,7 @@ export default function App() {
         )}
       </header>
 
-      <main className="w-full px-6 sm:px-10 lg:px-16">
+      <main className="w-full px-6 pt-16 sm:px-10 lg:px-16">
         {/* Hero */}
         <section id="hero" className="py-20 md:py-28">
           <div className={`${GLASS_CARD} p-8 sm:p-12 lg:p-16`}>
