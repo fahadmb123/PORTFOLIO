@@ -136,8 +136,9 @@ export default function App() {
                   <span>Software</span>
                   <span>Architect</span>
                 </span>
-                <span className="text-left bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
-                  &amp; Digital Designer
+                <span className="flex w-full justify-between bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
+                  <span>Digital</span>
+                  <span>&amp; Designer</span>
                 </span>
               </h1>
 
