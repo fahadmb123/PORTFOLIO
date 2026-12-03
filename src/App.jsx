@@ -101,7 +101,7 @@ export default function App() {
             <img
               src={fahadLogo}
               alt="Fahad"
-              className="h-10 w-auto object-contain sm:h-12"
+              className="h-14 w-auto object-contain sm:h-16"
             />
           </a>
 
