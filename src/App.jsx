@@ -128,7 +128,7 @@ export default function App() {
       <main className="w-full px-6 pt-16 sm:px-10 lg:px-16">
         {/* Hero */}
         <section id="hero" className="py-16 md:py-20">
-          <div className={`${GLASS_CARD} flex flex-col items-center p-8 text-center sm:p-12 lg:p-16`}>
+          <div className="flex flex-col items-center p-4 text-center sm:p-8 lg:p-12">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/35 bg-[#FFB36B]/35 px-4 py-1.5 text-xs font-semibold text-[#5A1F00]">
               <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
               Available for select architecture &amp; design engagements
