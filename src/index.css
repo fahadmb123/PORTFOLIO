@@ -67,7 +67,7 @@
 
 @keyframes signatureDraw {
   0% {
-    stroke-dashoffset: 1200;
+    stroke-dashoffset: 1;
   }
   100% {
     stroke-dashoffset: 0;
@@ -75,8 +75,8 @@
 }
 
 .animate-signature-draw {
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   will-change: stroke-dashoffset;
-  animation: signatureDraw 3.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  animation: signatureDraw 2.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
