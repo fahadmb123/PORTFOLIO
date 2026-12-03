@@ -160,7 +160,11 @@ export default function App() {
 
       {/* Full-width Transparent Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full">
-        <nav className="animate-nav-fall flex w-full items-center justify-between px-6 py-2 sm:px-10 lg:px-16">
+        <nav
+          className={`flex w-full items-center justify-between px-6 py-2 sm:px-10 lg:px-16 ${
+            fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
+          }`}
+        >
           <a
             ref={navLogoRef}
             href="#hero"
@@ -245,7 +249,11 @@ export default function App() {
               style={{ clipPath: 'inset(-100% 0 0 0)' }}
             >
               {/* Giant Headline rising from the bottom line */}
-              <h1 className="animate-letter-rise pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
+              <h1
+                className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${
+                  fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                }`}
+              >
                 DEVELOPER
               </h1>
             </div>
