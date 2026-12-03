@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import avatarImg from './assets/avatar.png';
 import {
   ArrowUpRight,
   Code2,
@@ -132,23 +131,11 @@ export default function App() {
         {/* Hero */}
         <section id="hero" className="py-4 md:py-6">
           <div className="flex flex-col items-center p-2 text-center sm:p-4 lg:p-6">
-            <div className="relative my-2 flex w-full items-start justify-center pt-4">
-              {/* Giant Headline Behind the Person */}
-              <h1 className="animate-letter-rise pointer-events-none absolute inset-x-0 top-0 z-0 flex w-full origin-top scale-x-[1.15] scale-y-[1.45] select-none items-start justify-center font-display text-[20vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
+            <div className="relative my-2 flex w-full items-center justify-center py-12">
+              {/* Giant Headline */}
+              <h1 className="animate-letter-rise pointer-events-none flex w-full origin-center scale-x-[1.15] scale-y-[1.45] select-none items-center justify-center font-display text-[20vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90">
                 DEVELOPER
               </h1>
-
-              {/* Warm Glow + Person in Front */}
-              <div className="pointer-events-none absolute inset-0 m-auto h-[460px] w-[460px] rounded-full bg-[#FF6A00]/20 blur-3xl" />
-              <img
-                src={avatarImg}
-                alt="Fahad — Software Architect & Digital Designer"
-                className="animate-person-rise relative z-20 h-auto max-h-[85vh] w-full max-w-4xl object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)]"
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                }}
-              />
             </div>
 
             <p className="max-w-2xl text-base leading-relaxed text-[#5A1F00] sm:text-lg">
