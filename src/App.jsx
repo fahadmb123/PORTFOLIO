@@ -2,15 +2,28 @@ import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import {
   ArrowUpRight,
+  Atom,
+  Box,
+  Boxes,
+  Cloud,
   Code2,
   Cpu,
+  Database,
+  FileCode2,
   Globe,
+  HardDrive,
   Layers,
   Mail,
   Menu,
+  Palette,
+  PenTool,
+  Server,
+  ShieldCheck,
   Sparkles,
   Terminal,
+  Wind,
   X,
+  Zap,
 } from 'lucide-react';
 
 const PROJECTS = [
@@ -39,6 +52,25 @@ const PROJECTS = [
     link: '#work',
   },
 ];
+
+const SKILL_ICONS = {
+  React: Atom,
+  'Next.js': Zap,
+  TypeScript: FileCode2,
+  'Tailwind CSS': Wind,
+  'Node.js': Server,
+  Go: Cpu,
+  PostgreSQL: Database,
+  Redis: HardDrive,
+  Docker: Box,
+  Kubernetes: Boxes,
+  Cloudflare: Cloud,
+  AWS: Cloud,
+  Figma: PenTool,
+  Motion: Sparkles,
+  'Design Tokens': Palette,
+  Accessibility: ShieldCheck,
+};
 
 const STACK = [
   { name: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
@@ -360,14 +392,18 @@ export default function App() {
                   {group.name}
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  {group.items.map((item) => (
-                    <div
-                      key={item}
-                      className="flex aspect-square items-center justify-center rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-3 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:text-sm"
-                    >
-                      {item}
-                    </div>
-                  ))}
+                  {group.items.map((item) => {
+                    const SkillIcon = SKILL_ICONS[item] || Code2;
+                    return (
+                      <div
+                        key={item}
+                        className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-3 text-center text-xs font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:text-sm"
+                      >
+                        <SkillIcon className="h-6 w-6 text-[#FF6A00]" />
+                        <span>{item}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             ))}
