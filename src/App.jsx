@@ -64,11 +64,22 @@ const SYSTEMS = [
   },
 ];
 
+const NAV_ITEMS = [
+  { label: 'Home', href: '#hero' },
+  { label: 'Experience', href: '#systems' },
+  { label: 'Skills', href: '#stack' },
+  { label: 'Education', href: '#systems' },
+  { label: 'Projects', href: '#work' },
+  { label: 'Articles', href: '#work' },
+  { label: 'Contact', href: '#contact' },
+];
+
 const GLASS_CARD =
   'rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/55 backdrop-blur-2xl shadow-[0_10px_36px_rgba(90,31,0,0.08)] transition duration-300 hover:border-[#FF6A00]/60 hover:bg-[#FFB36B]/30';
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState('Home');
 
   return (
     <div className="min-h-screen w-full bg-[#FFE2C2] text-[#2A0E00] relative overflow-x-hidden">
@@ -89,11 +100,26 @@ export default function App() {
             FAHAD<span className="text-[#FF6A00]">.</span>
           </a>
 
-          <ul className="hidden items-center gap-10 text-lg font-bold text-[#5A1F00] sm:text-xl md:flex">
-            <li><a href="#work" className="transition hover:text-[#FF6A00]">Work</a></li>
-            <li><a href="#stack" className="transition hover:text-[#FF6A00]">Stack</a></li>
-            <li><a href="#systems" className="transition hover:text-[#FF6A00]">Systems</a></li>
-            <li><a href="#contact" className="transition hover:text-[#FF6A00]">Contact</a></li>
+          <ul className="hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeNav === item.label;
+              return (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={() => setActiveNav(item.label)}
+                    className={
+                      isActive
+                        ? 'inline-flex items-center gap-2 rounded-full border border-[#2A0E00]/25 bg-[#2A0E00] px-5 py-2 text-[#FFE2C2] transition'
+                        : 'inline-flex items-center px-3 py-2 text-[#5A1F00] transition hover:text-[#FF6A00]'
+                    }
+                  >
+                    {isActive && <span className="h-2 w-2 rounded-full bg-[#FFE2C2]" />}
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="hidden md:block">
@@ -117,11 +143,24 @@ export default function App() {
 
         {menuOpen && (
           <div className="border-t border-[#A63A00]/15 bg-[#FFE2C2]/90 px-6 py-4 backdrop-blur-2xl md:hidden">
-            <ul className="flex flex-col gap-4 text-sm font-medium text-[#2A0E00]">
-              <li><a href="#work" onClick={() => setMenuOpen(false)}>Work</a></li>
-              <li><a href="#stack" onClick={() => setMenuOpen(false)}>Stack</a></li>
-              <li><a href="#systems" onClick={() => setMenuOpen(false)}>Systems</a></li>
-              <li><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
+            <ul className="flex flex-col gap-3 text-base font-bold text-[#2A0E00]">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={() => {
+                      setActiveNav(item.label);
+                      setMenuOpen(false);
+                    }}
+                    className="inline-flex items-center gap-2"
+                  >
+                    {activeNav === item.label && (
+                      <span className="h-2 w-2 rounded-full bg-[#FF6A00]" />
+                    )}
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         )}
