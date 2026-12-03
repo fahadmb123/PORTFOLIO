@@ -154,9 +154,8 @@ export default function App() {
           <a
             ref={navLogoRef}
             href="#hero"
-            className={`inline-flex items-center transition-opacity duration-300 ${
-              loading && !fadeOut ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`inline-flex items-center transition-opacity duration-300 ${loading && !fadeOut ? 'opacity-0' : 'opacity-100'
+              }`}
           >
             <img
               src={fahadLogo}
