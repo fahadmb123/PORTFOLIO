@@ -64,3 +64,17 @@
   will-change: transform, opacity;
   animation: navFall 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes signatureWrite {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.animate-signature-write {
+  will-change: clip-path;
+  animation: signatureWrite 1.8s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}

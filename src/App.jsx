@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import fahadLogo from './assets/fahad-logo.png';
 import {
   ArrowUpRight,
@@ -81,9 +81,34 @@ const GLASS_CARD =
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('Home');
+  const [loading, setLoading] = useState(true);
+  const [fadeOut, setFadeOut] = useState(false);
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setFadeOut(true), 2000);
+    const doneTimer = setTimeout(() => setLoading(false), 2600);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(doneTimer);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen w-full bg-[#FFE2C2] text-[#2A0E00] relative overflow-x-hidden">
+      {/* Signature Loading Screen */}
+      {loading && (
+        <div
+          className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#FFE2C2] transition-opacity duration-500 ${
+            fadeOut ? 'pointer-events-none opacity-0' : 'opacity-100'
+          }`}
+        >
+          <img
+            src={fahadLogo}
+            alt="Fahad"
+            className="animate-signature-write h-40 w-auto object-contain sm:h-56"
+          />
+        </div>
+      )}
       {/* Subtle warm ambient glows over the light cream canvas */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute -top-32 left-1/4 h-[520px] w-[780px] rounded-full bg-[#FFB36B]/45 blur-[130px]" />
