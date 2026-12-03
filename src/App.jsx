@@ -134,19 +134,23 @@ export default function App() {
               Available for select architecture &amp; design engagements
             </div>
 
-            <h1 className="mt-8 max-w-6xl font-display text-5xl font-bold leading-[0.9] tracking-tight text-[#2A0E00] sm:text-7xl lg:text-8xl xl:text-9xl">
-              Software Architect &amp;{' '}
-              <span className="bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
-                Digital Designer
-              </span>
-            </h1>
+            <div className="relative my-6 flex w-full items-center justify-center py-8">
+              {/* Giant Headline Behind the Person */}
+              <h1 className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center font-display text-6xl font-bold leading-[0.85] tracking-tight text-[#2A0E00]/90 sm:text-8xl md:text-[9rem] lg:text-[11.5rem] xl:text-[13.5rem]">
+                <span>
+                  Software Architect &amp;{' '}
+                  <span className="bg-gradient-to-r from-[#FF6A00] via-[#A63A00] to-[#5A1F00] bg-clip-text text-transparent">
+                    Digital Designer
+                  </span>
+                </span>
+              </h1>
 
-            <div className="relative my-10 flex w-full max-w-4xl items-center justify-center">
-              <div className="pointer-events-none absolute inset-0 m-auto h-[420px] w-[420px] rounded-full bg-[#FF6A00]/20 blur-3xl" />
+              {/* Warm Glow + Person in Front */}
+              <div className="pointer-events-none absolute inset-0 m-auto h-[460px] w-[460px] rounded-full bg-[#FF6A00]/20 blur-3xl" />
               <img
                 src={avatarImg}
                 alt="Fahad — Software Architect & Digital Designer"
-                className="relative z-10 h-auto max-h-[85vh] w-full object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.25)]"
+                className="relative z-10 h-auto max-h-[85vh] w-full max-w-4xl object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)]"
               />
             </div>
 
