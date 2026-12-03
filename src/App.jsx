@@ -80,7 +80,7 @@ export default function App() {
       </div>
 
       {/* Full-width Glassy Navbar */}
-      <header className="sticky top-0 z-50 w-full border-b border-[#A63A00]/15 bg-[#FFE2C2]/70 backdrop-blur-2xl">
+      <header className="sticky top-0 z-50 w-full bg-[#FFE2C2]/70 backdrop-blur-2xl">
         <nav className="flex w-full items-center justify-between px-6 py-4 sm:px-10 lg:px-16">
           <a href="#hero" className="font-display text-xl font-bold tracking-wider text-[#2A0E00]">
             FAHAD<span className="text-[#FF6A00]">.</span>
