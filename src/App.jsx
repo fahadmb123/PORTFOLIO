@@ -754,18 +754,8 @@ export default function App() {
                   className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                     }`}
                 >
-                  {'DEVELOPER'.split('').map((char, idx) => (
-                    <span
-                      key={idx}
-                      className={`relative ${idx % 2 === 1 ? 'z-30' : 'z-10'}`}
-                    >
-                      {char}
-                    </span>
-                  ))}
+                  DEVELOPER
                 </h1>
-                <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 -translate-y-1/2">
-                  <RibbonType />
-                </div>
               </div>
               <div className="mt-20 flex w-full justify-end pr-2 sm:mt-28 sm:pr-8 lg:mt-32">
                 <div ref={heroFahadRef} className="relative z-30 will-change-transform">
