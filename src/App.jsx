@@ -702,24 +702,28 @@ export default function App() {
         currentProgress = targetProgress;
       }
 
+      const landed = currentProgress >= 0.98;
       const heroEl = heroFahadRef.current;
       const aboutEl = aboutFahadRef.current;
       if (heroEl) {
-        heroEl.style.transform = `translate3d(0px, ${-32 * currentProgress}px, 0)`;
-        heroEl.style.opacity = `${Math.max(0, 1 - currentProgress * 1.6)}`;
+        heroEl.style.transformOrigin = 'center center';
+        heroEl.style.transform = `translate3d(${cachedDx * currentProgress}px, ${cachedDy * currentProgress}px, 0)`;
+        heroEl.style.opacity = landed ? '0' : '1';
       }
       if (aboutEl) {
-        aboutEl.style.opacity = `${Math.min(1, currentProgress * 1.4)}`;
+        aboutEl.style.opacity = landed ? '1' : '0';
       }
 
       const heroAv = heroAvatarRef.current;
       const aboutAv = aboutAvatarRef.current;
       if (heroAv) {
-        heroAv.style.transform = `translate3d(0px, ${-40 * currentProgress}px, 0) scale(${1 - 0.08 * currentProgress})`;
-        heroAv.style.opacity = `${Math.max(0, 1 - currentProgress * 1.6)}`;
+        const s = 1 + (cachedAvatarScale - 1) * currentProgress;
+        heroAv.style.transformOrigin = 'center center';
+        heroAv.style.transform = `translate3d(${cachedAvatarDx * currentProgress}px, ${cachedAvatarDy * currentProgress}px, 0) scale(${s})`;
+        heroAv.style.opacity = landed ? '0' : '1';
       }
       if (aboutAv) {
-        aboutAv.style.opacity = `${Math.min(1, currentProgress * 1.4)}`;
+        aboutAv.style.opacity = landed ? '1' : '0';
       }
 
       fahadRafId = requestAnimationFrame(tickFahad);
