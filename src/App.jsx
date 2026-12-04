@@ -597,10 +597,22 @@ export default function App() {
                       return (
                         <div
                           key={`${item}-${idx}`}
-                          className="flex h-48 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-5 text-center text-sm font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-60 sm:w-52 sm:text-base"
+                          className="group relative flex h-48 w-40 shrink-0 cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-5 text-center text-sm font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.06] hover:border-[#FF6A00] hover:bg-[#FFE2C2]/90 hover:shadow-[0_18px_36px_rgba(255,106,0,0.22)] sm:h-60 sm:w-52 sm:text-base"
                         >
-                          <SkillIcon className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" style={{ color: skillMeta.color }} />
-                          <span className="leading-tight">{item}</span>
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-20"
+                            style={{
+                              background: `radial-gradient(circle at 50% 40%, ${skillMeta.color}, transparent 70%)`,
+                            }}
+                          />
+                          <SkillIcon
+                            className="relative z-10 h-14 w-14 shrink-0 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 sm:h-16 sm:w-16"
+                            style={{ color: skillMeta.color }}
+                          />
+                          <span className="relative z-10 leading-tight transition-transform duration-300 group-hover:translate-y-0.5">
+                            {item}
+                          </span>
                         </div>
                       );
                     })}
