@@ -635,7 +635,7 @@ export default function App() {
         cachedDx = aboutRect.left - heroRect.left;
         cachedDy = aboutRect.top - heroRect.top;
         const aboutDocTop = aboutRect.top + window.scrollY;
-        cachedEndScroll = Math.max(200, aboutDocTop - window.innerHeight * 0.35);
+        cachedEndScroll = Math.max(200, aboutDocTop - 96);
       }
 
       const heroAv = heroAvatarRef.current;
@@ -668,9 +668,15 @@ export default function App() {
         currentProgress = targetProgress;
       }
 
+      const landed = currentProgress >= 0.98;
       const heroEl = heroFahadRef.current;
+      const aboutEl = aboutFahadRef.current;
       if (heroEl) {
         heroEl.style.transform = `translate3d(${cachedDx * currentProgress}px, ${cachedDy * currentProgress}px, 0)`;
+        heroEl.style.opacity = landed ? '0' : '1';
+      }
+      if (aboutEl) {
+        aboutEl.style.opacity = landed ? '1' : '0';
       }
 
       const heroAv = heroAvatarRef.current;
@@ -678,7 +684,6 @@ export default function App() {
       if (heroAv) {
         const s = 1 + (cachedAvatarScale - 1) * currentProgress;
         heroAv.style.transform = `translate3d(${cachedAvatarDx * currentProgress}px, ${cachedAvatarDy * currentProgress}px, 0) scale(${s})`;
-        const landed = currentProgress >= 0.98;
         heroAv.style.opacity = landed ? '0' : '1';
         if (aboutAv) {
           aboutAv.style.opacity = landed ? '1' : '0';
@@ -891,7 +896,7 @@ export default function App() {
         <section id="about" ref={aboutPinRef} className="relative min-h-[200vh] pt-6 pb-16">
           <div className="sticky top-24">
             <div className="mb-8">
-            <div ref={aboutFahadRef} className="invisible inline-block font-script text-2xl sm:text-3xl" aria-hidden="true">
+            <div ref={aboutFahadRef} className="inline-block font-script text-2xl text-[#C8102E] opacity-0 sm:text-3xl">
               Hi, I&apos;m Fahad
             </div>
             <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
