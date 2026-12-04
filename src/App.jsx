@@ -789,8 +789,8 @@ export default function App() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Main Story Card */}
-            <div className={`flex flex-col justify-between p-8 sm:p-10 lg:col-span-7 ${GLASS_CARD}`}>
+            {/* Main Story */}
+            <div className="flex flex-col justify-between py-2 lg:col-span-7">
               <div>
                 <p className="inline-flex items-center gap-2 font-display text-lg tracking-wide text-[#FF6A00] sm:text-xl">
                   <Sparkles className="h-4 w-4 shrink-0 text-[#FF6A00]" />
