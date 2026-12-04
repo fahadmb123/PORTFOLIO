@@ -1437,14 +1437,18 @@ export default function App() {
 
           {/* Main Big Projects (Full-Bleed Sliding Row + Hover Marquee Style) */}
           <div className="-mx-6 mt-12 border-t border-[#A63A00]/20 sm:-mx-10 lg:-mx-16">
-            {MAIN_PROJECTS.map((project) => (
-              <a
+            {MAIN_PROJECTS.map((project, idx) => (
+              <HoverPreview
                 key={project.title}
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                className="group relative block overflow-hidden border-b border-[#A63A00]/20 px-6 py-8 transition-colors sm:px-10 sm:py-10 lg:px-16"
+                image={idx % 2 === 0 ? heroImg : avatarImg}
+                alt={project.title}
               >
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative block w-full overflow-hidden border-b border-[#A63A00]/20 px-6 py-8 transition-colors sm:px-10 sm:py-10 lg:px-16"
+                >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
                     <h3 className="font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
@@ -1470,6 +1474,7 @@ export default function App() {
                   </div>
                 </div>
               </a>
+              </HoverPreview>
             ))}
           </div>
 
