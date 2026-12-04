@@ -430,8 +430,8 @@ export default function App() {
         </section>
 
         {/* Stack */}
-        <section id="stack" className="py-16">
-          <div className="mb-10">
+        <section id="stack" className="-mx-6 py-16 sm:-mx-10 lg:-mx-16">
+          <div className="mb-10 px-6 sm:px-10 lg:px-16">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
               Capabilities
             </p>
