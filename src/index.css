@@ -136,7 +136,7 @@
 .animate-ribbon-sway {
   transform-origin: center center;
   will-change: transform, clip-path;
-  animation: ribbonSway 9s linear infinite;
+  animation: ribbonSway 5.5s linear infinite;
 }
 
 @keyframes signatureDraw {
