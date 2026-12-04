@@ -465,7 +465,7 @@ export default function App() {
                     className={`gap-3 hover:[animation-play-state:paused] ${groupIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
                       }`}
                   >
-                    {[...group.items, ...group.items].map((item, idx) => {
+                    {[...group.items, ...group.items, ...group.items, ...group.items].map((item, idx) => {
                       const skillMeta = SKILL_ICONS[item] || { icon: Code2, color: '#FF6A00' };
                       const SkillIcon = skillMeta.icon;
                       return (
