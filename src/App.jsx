@@ -824,8 +824,21 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Bento Column */}
-            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            {/* Right Bento Column with Avatar */}
+            <div className="grid gap-6 lg:col-span-5">
+              <div className={`relative flex items-end justify-center overflow-hidden px-6 pt-6 ${GLASS_CARD}`}>
+                <div className="pointer-events-none absolute inset-0 m-auto h-56 w-56 rounded-full bg-[#FF6A00]/20 blur-3xl" />
+                <img
+                  src={avatarImg}
+                  alt="Fahad — Full Stack Developer"
+                  className="relative z-10 h-64 w-auto object-contain drop-shadow-[0_18px_32px_rgba(42,14,0,0.22)] sm:h-72"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  }}
+                />
+              </div>
+
               <div className={`grid grid-cols-3 gap-4 p-7 text-center ${GLASS_CARD}`}>
                 <div>
                   <p className="font-display text-3xl text-[#FF6A00] sm:text-4xl">57+</p>
