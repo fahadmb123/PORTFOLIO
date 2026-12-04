@@ -791,13 +791,24 @@ export default function App() {
           <div className="flex w-full flex-col items-center p-2 text-center sm:p-4 lg:p-6">
             <div className="relative mt-6 mb-2 flex w-full flex-col items-center justify-center pt-10 pb-6 sm:mt-10">
               {/* Giant Headline rising from the bottom line */}
-              <div className="relative w-full pb-16" style={{ clipPath: 'inset(-100% 0 0 0)' }}>
+              <div className="relative flex w-full items-center justify-center pb-16" style={{ clipPath: 'inset(-100% 0 0 0)' }}>
                 <h1
                   className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                     }`}
                 >
                   DEVELOPER
                 </h1>
+                <img
+                  src={avatarImg}
+                  alt="Fahad — Full Stack Developer"
+                  className={`pointer-events-none absolute bottom-0 z-20 h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] ${
+                    fadeOut || !loading ? 'animate-person-rise' : 'opacity-0'
+                  }`}
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  }}
+                />
               </div>
               <div className="mt-20 flex w-full justify-end pr-2 sm:mt-28 sm:pr-8 lg:mt-32">
                 <div ref={heroFahadRef} className="relative z-30 will-change-transform">
