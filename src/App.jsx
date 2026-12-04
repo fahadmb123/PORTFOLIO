@@ -1570,11 +1570,11 @@ export default function App() {
             </div>
           </div>
           {/* Big Project Image Showcase (FramePeel SVG Scribble Reveal) */}
-          <div className="mt-14">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+          <div className="-mx-4 mt-14 sm:-mx-8 lg:-mx-14">
+            <p className="mb-5 px-2 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
               Visual Showcase
             </p>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
                 const maskId = `frame-peel-mask-${idx}`;
                 return (
