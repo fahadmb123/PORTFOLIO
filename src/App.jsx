@@ -721,7 +721,32 @@ export default function App() {
 
           <div className="flex flex-col gap-4">
             {STACK.map((group, groupIdx) => (
-              <div key={group.name} className="relative overflow-hidden">
+              <div
+                key={group.name}
+                className="relative overflow-hidden"
+                onMouseMove={(e) => {
+                  const spot = e.currentTarget.querySelector('[data-row-spotlight]');
+                  if (!spot) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  spot.style.opacity = '1';
+                  spot.style.left = `${e.clientX - rect.left}px`;
+                  spot.style.top = `${e.clientY - rect.top}px`;
+                }}
+                onMouseLeave={(e) => {
+                  const spot = e.currentTarget.querySelector('[data-row-spotlight]');
+                  if (spot) spot.style.opacity = '0';
+                }}
+              >
+                {/* Big Square Yellow/Red Gradient Spreading Across Neighboring Cards */}
+                <div
+                  data-row-spotlight
+                  aria-hidden="true"
+                  className="pointer-events-none absolute z-10 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-3xl opacity-0 blur-2xl transition-opacity duration-300"
+                  style={{
+                    background:
+                      'linear-gradient(135deg, rgba(255, 204, 0, 0.35), rgba(255, 106, 0, 0.32), rgba(200, 16, 46, 0.3))',
+                  }}
+                />
                 <div className="relative overflow-hidden py-2">
                   {/* Liquid SVG Bézier Genie Ribbon */}
                   <GenieRibbon label={group.name} delayMs={groupIdx * 700} />
