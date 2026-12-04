@@ -111,35 +111,46 @@
 }
 
 @keyframes ribbonSway {
-  0%, 100% {
-    transform: translateX(0%) scaleX(1) scaleY(1) skewX(0deg);
+  0%, 30% {
+    transform: translateX(0%) scaleX(1) scaleY(1) skewY(0deg);
     clip-path: polygon(24% 0, 100% 0, 100% 100%, 0% 100%);
+    opacity: 1;
   }
-  15% {
-    transform: translateX(calc((-100vw + 100% + 4rem) * 0.25)) scaleX(1.28) scaleY(0.78) skewX(-16deg);
-    clip-path: polygon(18% 0, 100% 0, 92% 100%, 0% 100%);
+  38% {
+    transform: translateX(0%) scaleX(0.08) scaleY(0.18) skewY(14deg);
+    clip-path: polygon(24% 0, 100% 0, 100% 100%, 0% 100%);
+    opacity: 0;
   }
-  35% {
-    transform: translateX(calc((-100vw + 100% + 4rem) * 0.72)) scaleX(1.12) scaleY(0.92) skewX(-8deg);
-    clip-path: polygon(8% 0, 88% 0, 100% 100%, 0% 100%);
-  }
-  50% {
-    transform: translateX(calc(-100vw + 100% + 4rem)) scaleX(1) scaleY(1) skewX(0deg);
+  42% {
+    transform: translateX(calc(-100vw + 100%)) scaleX(0.08) scaleY(0.18) skewY(-14deg);
     clip-path: polygon(0% 0, 76% 0, 100% 100%, 0% 100%);
+    opacity: 0;
   }
-  65% {
-    transform: translateX(calc((-100vw + 100% + 4rem) * 0.72)) scaleX(1.28) scaleY(0.78) skewX(16deg);
-    clip-path: polygon(0% 0, 82% 0, 100% 100%, 8% 100%);
+  50%, 80% {
+    transform: translateX(calc(-100vw + 100%)) scaleX(1) scaleY(1) skewY(0deg);
+    clip-path: polygon(0% 0, 76% 0, 100% 100%, 0% 100%);
+    opacity: 1;
   }
-  85% {
-    transform: translateX(calc((-100vw + 100% + 4rem) * 0.25)) scaleX(1.12) scaleY(0.92) skewX(8deg);
-    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  88% {
+    transform: translateX(calc(-100vw + 100%)) scaleX(0.08) scaleY(0.18) skewY(-14deg);
+    clip-path: polygon(0% 0, 76% 0, 100% 100%, 0% 100%);
+    opacity: 0;
+  }
+  92% {
+    transform: translateX(0%) scaleX(0.08) scaleY(0.18) skewY(14deg);
+    clip-path: polygon(24% 0, 100% 0, 100% 100%, 0% 100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0%) scaleX(1) scaleY(1) skewY(0deg);
+    clip-path: polygon(24% 0, 100% 0, 100% 100%, 0% 100%);
+    opacity: 1;
   }
 }
 
 .animate-ribbon-sway {
-  will-change: transform, clip-path;
-  animation: ribbonSway 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity, clip-path;
+  animation: ribbonSway 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes signatureDraw {
