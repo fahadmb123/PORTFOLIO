@@ -113,14 +113,16 @@
 @keyframes ribbonSway {
   0%, 100% {
     transform: translateX(0%);
+    clip-path: polygon(24% 0, 100% 0, 100% 100%, 0% 100%);
   }
   50% {
     transform: translateX(calc(-100vw + 100% + 4rem));
+    clip-path: polygon(0% 0, 76% 0, 100% 100%, 0% 100%);
   }
 }
 
 .animate-ribbon-sway {
-  will-change: transform;
+  will-change: transform, clip-path;
   animation: ribbonSway 10s ease-in-out infinite;
 }
 
