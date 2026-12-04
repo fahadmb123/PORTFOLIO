@@ -718,7 +718,7 @@ export default function App() {
           <ul
             className={`hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
               }`}
-            style={fadeOut || !loading ? { animationDelay: '1200ms' } : undefined}
+            style={fadeOut || !loading ? { animationDelay: '2800ms' } : undefined}
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.label;
@@ -743,7 +743,7 @@ export default function App() {
           <div
             className={`hidden md:block ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
               }`}
-            style={fadeOut || !loading ? { animationDelay: '1200ms' } : undefined}
+            style={fadeOut || !loading ? { animationDelay: '2800ms' } : undefined}
           >
             <a
               href="#contact"
@@ -795,6 +795,7 @@ export default function App() {
                 <h1
                   className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                     }`}
+                  style={fadeOut || !loading ? { animationDelay: '1800ms' } : undefined}
                 >
                   DEVELOPER
                 </h1>
@@ -815,7 +816,7 @@ export default function App() {
                   <span
                     className={`font-script text-2xl text-[#C8102E] sm:text-3xl ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                       }`}
-                    style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
+                    style={fadeOut || !loading ? { animationDelay: '0ms' } : undefined}
                   >
                     <HoverPreview image={avatarImg} alt="Fahad">
                       Hi, I&apos;m Fahad
