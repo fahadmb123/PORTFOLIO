@@ -1088,28 +1088,37 @@ export default function App() {
             </div>
 
             {githubContribs.weeks.length > 0 && (
-              <div className="overflow-x-auto pt-2">
-                <div className="flex min-w-max justify-between gap-1">
+              <div className="overflow-x-auto pt-4">
+                <div className="flex min-w-max justify-between gap-1.5">
                   {githubContribs.weeks.map((week, wIdx) => (
-                    <div key={wIdx} className="flex flex-col gap-1">
+                    <div key={wIdx} className="flex flex-col gap-1.5">
                       {week.map((day) => {
                         const colors = [
                           'bg-[#5A1F00]/10',
-                          'bg-[#FFB36B]/70',
-                          'bg-[#FF6A00]/75',
-                          'bg-[#A63A00]',
-                          'bg-[#2A0E00]',
+                          'bg-[#86EFAC]',
+                          'bg-[#22C55E]',
+                          'bg-[#15803D]',
+                          'bg-[#14532D]',
                         ];
                         return (
                           <div
                             key={day.date}
                             title={`${day.date}: ${day.count} contributions`}
-                            className={`h-3 w-3 rounded-[3px] ${colors[day.level] || colors[0]}`}
+                            className={`h-4 w-4 rounded-[4px] transition-transform duration-150 hover:scale-125 sm:h-[18px] sm:w-[18px] ${colors[day.level] || colors[0]}`}
                           />
                         );
                       })}
                     </div>
                   ))}
+                </div>
+                <div className="mt-4 flex items-center justify-end gap-2 text-xs font-semibold text-[#5A1F00]">
+                  <span>Less</span>
+                  <span className="h-3.5 w-3.5 rounded-[3px] bg-[#5A1F00]/10" />
+                  <span className="h-3.5 w-3.5 rounded-[3px] bg-[#86EFAC]" />
+                  <span className="h-3.5 w-3.5 rounded-[3px] bg-[#22C55E]" />
+                  <span className="h-3.5 w-3.5 rounded-[3px] bg-[#15803D]" />
+                  <span className="h-3.5 w-3.5 rounded-[3px] bg-[#14532D]" />
+                  <span>More</span>
                 </div>
               </div>
             )}
