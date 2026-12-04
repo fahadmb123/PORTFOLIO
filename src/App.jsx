@@ -359,6 +359,41 @@ function GenieRibbon({ label, delayMs = 0 }) {
   );
 }
 
+function MagneticButton({ children, href, target, rel, title, className = '' }) {
+  const btnRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const el = btnRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    el.style.transform = `translate3d(${dx * 0.38}px, ${dy * 0.38}px, 0) scale(1.12)`;
+  };
+
+  const handleMouseLeave = () => {
+    const el = btnRef.current;
+    if (!el) return;
+    el.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+  };
+
+  return (
+    <a
+      ref={btnRef}
+      href={href}
+      target={target}
+      rel={rel}
+      title={title}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={className}
+      style={{ transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s, border-color 0.25s, color 0.25s' }}
+    >
+      {children}
+    </a>
+  );
+}
+
 function ScrollReadText({ text, className = '', hoverWords = {}, pinRef = null, range = [0, 1] }) {
   const containerRef = useRef(null);
   const words = text.split(' ');
@@ -1021,19 +1056,20 @@ export default function App() {
             {/* Bottom Social Circles */}
             <div className="flex items-center justify-center gap-4 pt-6">
               {[
-                { label: 'GH', href: 'https://github.com/fahadmb123' },
-                { label: 'LI', href: 'https://linkedin.com' },
-                { label: 'EM', href: 'mailto:hello@fahad.dev' },
+                { label: 'GH', href: 'https://github.com/fahadmb123', title: 'GitHub' },
+                { label: 'LI', href: 'https://linkedin.com', title: 'LinkedIn' },
+                { label: 'EM', href: 'mailto:hello@fahad.dev', title: 'Email' },
               ].map((soc) => (
-                <a
+                <MagneticButton
                   key={soc.label}
                   href={soc.href}
                   target={soc.label === 'EM' ? undefined : '_blank'}
                   rel={soc.label === 'EM' ? undefined : 'noreferrer'}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFE2C2]/40 text-xs font-bold text-[#FFE2C2] transition hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#2A0E00]"
+                  title={soc.title}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFE2C2]/40 text-xs font-bold text-[#FFE2C2] hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#2A0E00]"
                 >
                   {soc.label}
-                </a>
+                </MagneticButton>
               ))}
             </div>
           </div>
@@ -1658,16 +1694,16 @@ export default function App() {
             { label: 'YT', href: 'https://youtube.com', title: 'YouTube' },
             { label: 'EM', href: 'mailto:hello@fahad.dev', title: 'Email' },
           ].map((soc) => (
-            <a
+            <MagneticButton
               key={soc.label}
               href={soc.href}
               target={soc.label === 'EM' ? undefined : '_blank'}
               rel={soc.label === 'EM' ? undefined : 'noreferrer'}
               title={soc.title}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2A0E00]/30 text-xs font-bold text-[#2A0E00] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-110 hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2A0E00]/30 text-xs font-bold text-[#2A0E00] hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
             >
               {soc.label}
-            </a>
+            </MagneticButton>
           ))}
         </div>
         <p className="text-xs font-medium text-[#5A1F00]">
