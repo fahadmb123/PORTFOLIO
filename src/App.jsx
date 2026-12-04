@@ -754,7 +754,14 @@ export default function App() {
                   className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                     }`}
                 >
-                  DEVELOPER
+                  {'DEVELOPER'.split('').map((char, idx) => (
+                    <span
+                      key={idx}
+                      className={`relative ${idx % 2 === 1 ? 'z-30' : 'z-10'}`}
+                    >
+                      {char}
+                    </span>
+                  ))}
                 </h1>
                 <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 -translate-y-1/2">
                   <RibbonType />
