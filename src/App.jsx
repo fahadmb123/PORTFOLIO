@@ -1054,6 +1054,14 @@ export default function App() {
 
         {/* GitHub Profile */}
         <section id="github" className="py-16">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+              Open Source
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
+              GitHub Activity
+            </h2>
+          </div>
           <div className={`flex flex-col gap-8 p-8 sm:p-10 ${GLASS_CARD}`}>
             <div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
               <div className="flex items-center gap-5">
