@@ -319,21 +319,28 @@ function GenieRibbon({ label, delayMs = 0 }) {
   );
 }
 
-function ScrollReadText({ text, className = '', hoverWords = {} }) {
+function ScrollReadText({ text, className = '', hoverWords = {}, pinRef = null, range = [0, 1] }) {
   const containerRef = useRef(null);
   const words = text.split(' ');
   const [litCount, setLitCount] = useState(0);
 
   useEffect(() => {
     const update = () => {
-      const el = containerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
+      const target = pinRef?.current || containerRef.current;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
       const vh = window.innerHeight;
-      // Progress from 0 when top enters 85% of viewport to 1 when bottom reaches 45% of viewport
-      const raw = (vh * 0.85 - rect.top) / Math.max(1, rect.height + vh * 0.35);
+      let raw;
+      if (pinRef?.current) {
+        const scrollable = Math.max(1, rect.height - vh);
+        raw = (-rect.top) / scrollable;
+      } else {
+        raw = (vh * 0.85 - rect.top) / Math.max(1, rect.height + vh * 0.35);
+      }
       const clamped = Math.min(1, Math.max(0, raw));
-      setLitCount(Math.round(clamped * words.length));
+      const [start, end] = range;
+      const local = Math.min(1, Math.max(0, (clamped - start) / Math.max(0.01, end - start)));
+      setLitCount(Math.round(local * words.length));
     };
 
     update();
@@ -343,7 +350,7 @@ function ScrollReadText({ text, className = '', hoverWords = {} }) {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [words.length]);
+  }, [words.length, pinRef, range]);
 
   return (
     <p ref={containerRef} className={className}>
@@ -599,6 +606,7 @@ export default function App() {
   const aboutFahadRef = useRef(null);
   const heroAvatarRef = useRef(null);
   const aboutAvatarRef = useRef(null);
+  const aboutPinRef = useRef(null);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -873,9 +881,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* About */}
-        <section id="about" className="pt-6 pb-16">
-          <div className="mb-8">
+        {/* About (Sticky Pinned Reading) */}
+        <section id="about" ref={aboutPinRef} className="relative min-h-[200vh] pt-6 pb-16">
+          <div className="sticky top-24">
+            <div className="mb-8">
             <div ref={aboutFahadRef} className="invisible inline-block font-script text-2xl sm:text-3xl" aria-hidden="true">
               Hi, I&apos;m Fahad
             </div>
@@ -897,6 +906,8 @@ export default function App() {
                 <ScrollReadText
                   text="I'm a self-learner with a strong passion for technology and continuous growth. I'm currently a student at Brototype, where I'm building and strengthening my skills in programming and web development. I completed my Plus Two in Biology, but my curiosity and love for technology inspired me to shift toward coding."
                   className="mt-6 text-2xl font-medium leading-[1.5] text-[#2A0E00] sm:text-3xl"
+                  pinRef={aboutPinRef}
+                  range={[0, 0.55]}
                   hoverWords={{
                     Brototype: { image: heroImg, alt: 'Brototype' },
                     coding: { image: avatarImg, alt: 'Fahad coding' },
@@ -905,6 +916,8 @@ export default function App() {
                 <ScrollReadText
                   text="I'm currently focusing on becoming a Full Stack Developer, especially mastering the MERN stack. I love learning new technologies, exploring creative ideas, and researching how things work. I'm also passionate about solving problems and turning ideas into real projects that make an impact."
                   className="mt-6 text-xl font-medium leading-[1.55] text-[#5A1F00] sm:text-2xl"
+                  pinRef={aboutPinRef}
+                  range={[0.5, 1]}
                   hoverWords={{
                     MERN: { image: heroImg, alt: 'MERN Stack' },
                     projects: { image: avatarImg, alt: 'Real projects' },
@@ -969,6 +982,7 @@ export default function App() {
                 </p>
               </div>
             </div>
+          </div>
           </div>
         </section>
 
