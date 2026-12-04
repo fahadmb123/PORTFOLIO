@@ -826,7 +826,7 @@ export default function App() {
 
             {/* Right Bento Column with Avatar */}
             <div className="grid gap-6 lg:col-span-5">
-              <div className={`relative flex items-end justify-center overflow-hidden px-6 pt-6 ${GLASS_CARD}`}>
+              <div className="relative flex items-end justify-center px-6 pt-2">
                 <div className="pointer-events-none absolute inset-0 m-auto h-56 w-56 rounded-full bg-[#FF6A00]/20 blur-3xl" />
                 <img
                   src={avatarImg}
