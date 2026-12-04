@@ -100,14 +100,14 @@
   0% {
     transform: translateX(-120%) skewX(-20deg);
   }
-  50%, 100% {
-    transform: translateX(220%) skewX(-20deg);
+  100% {
+    transform: translateX(350%) skewX(-20deg);
   }
 }
 
 .animate-ribbon-shimmer {
   will-change: transform;
-  animation: ribbonShimmer 4s ease-in-out infinite;
+  animation: ribbonShimmer 2.8s linear infinite;
 }
 
 @keyframes signatureDraw {
