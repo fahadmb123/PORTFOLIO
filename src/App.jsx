@@ -31,19 +31,43 @@ import {
 
 const MAIN_PROJECTS = [
   {
+    title: 'Full Stack MERN Commerce',
+    category: 'Full Stack MERN',
+    description:
+      'End-to-end e-commerce platform with JWT authentication, REST APIs, real-time inventory, and responsive checkout.',
+    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
+    link: 'https://github.com/fahadmb123',
+  },
+  {
     title: 'Ethereal Design System',
-    category: 'Main Project • Design Systems & UI',
+    category: 'Design Systems & UI',
     description:
       'A zero-runtime token architecture and accessible component library powering multi-brand web applications with fluid motion.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Tokens'],
     link: 'https://github.com/fahadmb123',
   },
   {
-    title: 'Full Stack MERN Commerce',
-    category: 'Main Project • Full Stack MERN',
+    title: 'Real-Time Chat & Collab',
+    category: 'WebSockets & Realtime',
     description:
-      'End-to-end e-commerce platform with JWT authentication, REST APIs, real-time inventory, and responsive checkout.',
-    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
+      'Instant messaging and collaborative workspace with typing indicators, presence status, and room channels.',
+    tags: ['Socket.io', 'Node.js', 'React', 'Redis'],
+    link: 'https://github.com/fahadmb123',
+  },
+  {
+    title: 'TaskFlow SaaS Platform',
+    category: 'Productivity App',
+    description:
+      'Team sprint board and issue tracker with role-based access control, drag-and-drop columns, and analytics.',
+    tags: ['TypeScript', 'PostgreSQL', 'Prisma', 'React'],
+    link: 'https://github.com/fahadmb123',
+  },
+  {
+    title: 'AI Portfolio & Motion Lab',
+    category: 'Creative Engineering',
+    description:
+      'Interactive portfolio featuring SVG Bézier morphing, 3D depth cards, scroll-linked transitions, and Lenis physics.',
+    tags: ['React', 'Vite', 'Tailwind CSS', 'Lenis'],
     link: 'https://github.com/fahadmb123',
   },
 ];
