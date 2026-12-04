@@ -610,8 +610,10 @@ export default function App() {
     html_url: 'https://github.com/fahadmb123',
   });
 
-  const [githubContribs, setGithubContribs] = useState({ total: 0, weeks: [] });
+  const [githubContribs, setGithubContribs] = useState({ total: 0, streak: 0, longest: 0, weeks: [] });
   const [githubRepos, setGithubRepos] = useState([]);
+  const [githubStats, setGithubStats] = useState({ stars: 0, forks: 0, languages: [] });
+  const [githubEvents, setGithubEvents] = useState([]);
 
   useEffect(() => {
     fetch('https://api.github.com/users/fahadmb123')
@@ -645,16 +647,59 @@ export default function App() {
       })
       .catch(() => {});
 
+    fetch('https://api.github.com/users/fahadmb123/repos?per_page=100')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((allRepos) => {
+        if (!Array.isArray(allRepos)) return;
+        let stars = 0;
+        let forks = 0;
+        const langMap = {};
+        allRepos.forEach((r) => {
+          stars += r.stargazers_count || 0;
+          forks += r.forks_count || 0;
+          if (r.language) langMap[r.language] = (langMap[r.language] || 0) + 1;
+        });
+        const totalLangs = Object.values(langMap).reduce((a, b) => a + b, 0) || 1;
+        const languages = Object.entries(langMap)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([name, count]) => ({ name, pct: Math.round((count / totalLangs) * 100) }));
+        setGithubStats({ stars, forks, languages });
+      })
+      .catch(() => {});
+
+    fetch('https://api.github.com/users/fahadmb123/events/public?per_page=4')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((events) => {
+        if (Array.isArray(events)) setGithubEvents(events.slice(0, 4));
+      })
+      .catch(() => {});
+
     fetch('https://github-contributions-api.jogruber.de/v4/fahadmb123?y=last')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && Array.isArray(data.contributions)) {
           const total = data.total?.lastYear ?? data.contributions.reduce((s, d) => s + d.count, 0);
+          let longest = 0;
+          let cur = 0;
+          data.contributions.forEach((d) => {
+            if (d.count > 0) {
+              cur += 1;
+              if (cur > longest) longest = cur;
+            } else {
+              cur = 0;
+            }
+          });
+          let streak = 0;
+          for (let i = data.contributions.length - 1; i >= 0; i--) {
+            if (data.contributions[i].count > 0) streak += 1;
+            else if (i < data.contributions.length - 1) break;
+          }
           const weeks = [];
           for (let i = 0; i < data.contributions.length; i += 7) {
             weeks.push(data.contributions.slice(i, i + 7));
           }
-          setGithubContribs({ total, weeks: weeks.slice(-52) });
+          setGithubContribs({ total, streak, longest, weeks: weeks.slice(-52) });
         }
       })
       .catch(() => {});
@@ -1173,6 +1218,91 @@ export default function App() {
                 ))}
               </div>
             )}
+
+            {/* Dynamic GitHub Bento Widgets: Streak & Stars/Forks, Top Languages, Recent Activity */}
+            <div className="grid gap-4 border-t border-[#A63A00]/15 pt-6 lg:grid-cols-3">
+              {/* Streak & Stars/Forks */}
+              <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#A63A00]/15 bg-[#FFE2C2]/60 p-5 text-center">
+                <div>
+                  <p className="font-display text-3xl text-[#FF6A00]">{githubContribs.streak}d</p>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#5A1F00]">
+                    Current Streak
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-3xl text-[#2A0E00]">{githubContribs.longest}d</p>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#5A1F00]">
+                    Longest Streak
+                  </p>
+                </div>
+                <div className="border-t border-[#A63A00]/10 pt-3">
+                  <p className="font-display text-2xl text-[#2A0E00]">★ {githubStats.stars}</p>
+                  <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#5A1F00]">
+                    Total Stars
+                  </p>
+                </div>
+                <div className="border-t border-[#A63A00]/10 pt-3">
+                  <p className="font-display text-2xl text-[#2A0E00]">{githubStats.forks}</p>
+                  <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#5A1F00]">
+                    Total Forks
+                  </p>
+                </div>
+              </div>
+
+              {/* Top Languages */}
+              <div className="flex flex-col justify-between rounded-xl border border-[#A63A00]/15 bg-[#FFE2C2]/60 p-5">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                  Top Languages
+                </p>
+                <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#5A1F00]/10">
+                  {githubStats.languages.map((lang, i) => {
+                    const barColors = ['bg-[#FF6A00]', 'bg-[#2A0E00]', 'bg-[#22C55E]', 'bg-[#3B82F6]', 'bg-[#A63A00]'];
+                    return (
+                      <div
+                        key={lang.name}
+                        style={{ width: `${lang.pct}%` }}
+                        className={barColors[i % barColors.length]}
+                        title={`${lang.name}: ${lang.pct}%`}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-semibold text-[#2A0E00]">
+                  {githubStats.languages.map((lang, i) => {
+                    const dotColors = ['bg-[#FF6A00]', 'bg-[#2A0E00]', 'bg-[#22C55E]', 'bg-[#3B82F6]', 'bg-[#A63A00]'];
+                    return (
+                      <span key={lang.name} className="inline-flex items-center gap-1.5">
+                        <span className={`h-2 w-2 rounded-full ${dotColors[i % dotColors.length]}`} />
+                        {lang.name} <span className="text-[#5A1F00]">{lang.pct}%</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Recent Activity */}
+              <div className="flex flex-col justify-between rounded-xl border border-[#A63A00]/15 bg-[#FFE2C2]/60 p-5">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                  Recent Activity
+                </p>
+                <ul className="mt-3 space-y-2 text-xs text-[#2A0E00]">
+                  {githubEvents.length > 0 ? (
+                    githubEvents.map((ev) => (
+                      <li key={ev.id} className="flex items-center justify-between gap-2 truncate">
+                        <span className="truncate font-semibold">
+                          {ev.type.replace('Event', '')} • {ev.repo?.name?.split('/')[1] || ev.repo?.name}
+                        </span>
+                        <span className="shrink-0 text-[10px] text-[#5A1F00]">
+                          {new Date(ev.created_at).toLocaleDateString()}
+                        </span>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="text-[#5A1F00]">No recent public events.</li>
+                  )}
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
 
