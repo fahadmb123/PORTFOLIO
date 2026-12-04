@@ -440,14 +440,10 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4">
             {STACK.map((group, groupIdx) => (
               <div key={group.name} className="overflow-hidden">
-                <div className="flex items-center gap-2.5 font-display text-2xl text-[#2A0E00] sm:text-3xl">
-                  <Code2 className="h-5 w-5 text-[#FF6A00]" />
-                  {group.name}
-                </div>
-                <div className="mt-4 overflow-hidden py-2">
+                <div className="overflow-hidden py-2">
                   <div
                     className={`gap-3 hover:[animation-play-state:paused] ${groupIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
                       }`}
@@ -458,8 +454,11 @@ export default function App() {
                       return (
                         <div
                           key={`${item}-${idx}`}
-                          className="flex h-48 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-5 text-center text-sm font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-60 sm:w-52 sm:text-base"
+                          className="group relative flex h-48 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/65 p-5 text-center text-sm font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#FF6A00] hover:bg-[#FFB36B]/40 sm:h-60 sm:w-52 sm:text-base"
                         >
+                          <span className="pointer-events-none absolute top-3 -translate-y-1 rounded-full bg-[#FFB36B]/50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#5A1F00] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                            {group.name}
+                          </span>
                           <SkillIcon className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" style={{ color: skillMeta.color }} />
                           <span className="leading-tight">{item}</span>
                         </div>
