@@ -662,6 +662,24 @@ export default function App() {
           </div>
         </section>
 
+        {/* About */}
+        <section id="about" className="py-16">
+          <div className={`p-8 sm:p-12 lg:p-14 ${GLASS_CARD}`}>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+              About Me
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
+              Crafting Precision Software &amp; Experiences
+            </h2>
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#5A1F00] sm:text-lg">
+              I&apos;m Fahad, a software architect and full-stack developer focused on building
+              fast, resilient, and thoughtfully designed web applications. From clean frontend
+              interactions to scalable backend systems and cloud infrastructure, I care about every
+              detail that makes software feel effortless.
+            </p>
+          </div>
+        </section>
+
         {/* Work */}
         <section id="work" className="py-16">
           <div className="mb-10">
