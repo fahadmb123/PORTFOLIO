@@ -334,7 +334,12 @@ function SkillDepthCard({ item, skillMeta }) {
     el.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
     if (glowRef.current) {
       glowRef.current.style.opacity = '1';
-      glowRef.current.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, ${skillMeta.color}38, transparent 65%)`;
+      glowRef.current.style.backgroundImage = `
+        radial-gradient(circle 140px at ${x * 100}% ${y * 100}%, ${skillMeta.color}40, transparent 70%),
+        repeating-linear-gradient(135deg, ${skillMeta.color}28 0px, ${skillMeta.color}28 2px, transparent 2px, transparent 10px)
+      `;
+      glowRef.current.style.maskImage = `radial-gradient(circle 150px at ${x * 100}% ${y * 100}%, black 20%, transparent 80%)`;
+      glowRef.current.style.webkitMaskImage = `radial-gradient(circle 150px at ${x * 100}% ${y * 100}%, black 20%, transparent 80%)`;
     }
   };
 
