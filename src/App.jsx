@@ -318,6 +318,73 @@ function GenieRibbon({ label, delayMs = 0 }) {
   );
 }
 
+function RibbonType({ text = 'FULL STACK DEVELOPER • MERN STACK • MAKE SPACE FOR IDEAS • ' }) {
+  const repeated = Array.from({ length: 6 }, () => text).join('');
+  return (
+    <div className="relative -mx-6 my-6 overflow-hidden py-4 sm:-mx-10 lg:-mx-16">
+      <svg
+        viewBox="0 0 1440 240"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-36 w-full sm:h-48 lg:h-56"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id="ribbon-front-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FF6A00" />
+            <stop offset="55%" stopColor="#FF7E24" />
+            <stop offset="82%" stopColor="#A63A00" />
+            <stop offset="100%" stopColor="#FF6A00" />
+          </linearGradient>
+          <linearGradient id="ribbon-back-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#5A1F00" />
+            <stop offset="50%" stopColor="#2A0E00" />
+            <stop offset="100%" stopColor="#5A1F00" />
+          </linearGradient>
+          {/* Centerline path for textPath */}
+          <path
+            id="ribbon-text-curve"
+            d="M -200 105 C 120 45, 360 195, 720 155 C 980 125, 1120 40, 1250 75 C 1340 100, 1410 135, 1640 95"
+          />
+        </defs>
+
+        {/* 3D Twist Underside Loop (right side fold) */}
+        <path
+          d="M 1110 88 C 1185 18, 1280 22, 1345 86 L 1345 138 C 1275 82, 1185 88, 1110 136 Z"
+          fill="url(#ribbon-back-grad)"
+          opacity="0.92"
+        />
+
+        {/* Main Waving Satin Ribbon */}
+        <path
+          d="M -200 72 C 120 12, 360 162, 720 122 C 980 92, 1120 12, 1250 45 C 1340 70, 1410 102, 1640 62 L 1640 128 C 1410 168, 1340 136, 1250 108 C 1120 72, 980 158, 720 188 C 360 228, 120 78, -200 138 Z"
+          fill="url(#ribbon-front-grad)"
+        />
+
+        {/* Flowing Text Printed Along the 3D Curve */}
+        <text
+          fill="#FFE2C2"
+          fontSize="26"
+          fontWeight="700"
+          letterSpacing="3"
+          style={{ fontFamily: "'Anton', 'Oswald', sans-serif" }}
+        >
+          <textPath href="#ribbon-text-curve" startOffset="0%">
+            {repeated}
+            <animate
+              attributeName="startOffset"
+              from="-40%"
+              to="0%"
+              dur="14s"
+              repeatCount="indefinite"
+            />
+          </textPath>
+        </text>
+      </svg>
+    </div>
+  );
+}
+
 function SkillDepthCard({ item, skillMeta }) {
   const cardRef = useRef(null);
   const glowRef = useRef(null);
@@ -792,6 +859,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <RibbonType />
 
         {/* Work */}
         <section id="work" className="py-16">
