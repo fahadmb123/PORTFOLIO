@@ -818,9 +818,12 @@ export default function App() {
           <div className="flex w-full flex-col items-center p-2 text-center sm:p-4 lg:p-6">
             <div className="relative mt-6 mb-2 flex w-full flex-col items-center justify-center pt-10 pb-6 sm:mt-10">
               {/* Giant Headline rising from the bottom line */}
-              <div className="relative flex w-full items-center justify-center pb-16" style={{ clipPath: 'inset(-100% 0 0 0)' }}>
+              <div
+                className="relative -mx-6 flex w-[calc(100%+3rem)] items-center justify-center pb-16 sm:-mx-10 sm:w-[calc(100%+5rem)] lg:-mx-16 lg:w-[calc(100%+8rem)]"
+                style={{ clipPath: 'inset(-100% 0 0 0)' }}
+              >
                 <h1
-                  className={`pointer-events-none flex w-full origin-center scale-x-[1.09] scale-y-[1.45] select-none items-center justify-center font-display text-[20vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00] ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                  className={`pointer-events-none flex w-full origin-center scale-x-[1.12] scale-y-[1.45] select-none items-center justify-center font-display text-[22vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00] ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                     }`}
                   style={fadeOut || !loading ? { animationDelay: '1800ms' } : undefined}
                 >
