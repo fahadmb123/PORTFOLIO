@@ -648,19 +648,80 @@ export default function App() {
 
         {/* About */}
         <section id="about" className="py-16">
-          <div className={`p-8 sm:p-12 lg:p-14 ${GLASS_CARD}`}>
+          <div className="mb-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
               About Me
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
               Crafting Precision Software &amp; Experiences
             </h2>
-            <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#5A1F00] sm:text-lg">
-              I&apos;m Fahad, a software architect and full-stack developer focused on building
-              fast, resilient, and thoughtfully designed web applications. From clean frontend
-              interactions to scalable backend systems and cloud infrastructure, I care about every
-              detail that makes software feel effortless.
-            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* Main Story Card */}
+            <div className={`flex flex-col justify-between p-8 sm:p-10 lg:col-span-7 ${GLASS_CARD}`}>
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/30 bg-[#FFB36B]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#5A1F00]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
+                  Software Architect &amp; Full-Stack Developer
+                </span>
+                <p className="mt-6 text-lg leading-relaxed text-[#2A0E00] sm:text-xl">
+                  I&apos;m <span className="font-script text-2xl text-[#C8102E]">Fahad</span> — I
+                  design and engineer fast, resilient web applications where clean architecture
+                  meets expressive, fluid interfaces.
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-[#5A1F00] sm:text-base">
+                  From pixel-accurate frontend motion to scalable APIs, databases, and cloud
+                  deployments, I obsess over the details that make digital products feel effortless.
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-2.5">
+                {['Frontend Systems', 'Backend & APIs', 'Cloud & DevOps', 'UI Motion'].map(
+                  (focus) => (
+                    <span
+                      key={focus}
+                      className="rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 px-3.5 py-1.5 text-xs font-semibold text-[#2A0E00]"
+                    >
+                      {focus}
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+
+            {/* Right Bento Column */}
+            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+              <div className={`grid grid-cols-3 gap-4 p-7 text-center ${GLASS_CARD}`}>
+                <div>
+                  <p className="font-display text-3xl text-[#FF6A00] sm:text-4xl">57+</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                    Skills
+                  </p>
+                </div>
+                <div className="border-x border-[#A63A00]/15">
+                  <p className="font-display text-3xl text-[#2A0E00] sm:text-4xl">7</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                    Domains
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-3xl text-[#C8102E] sm:text-4xl">100%</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                    Craft
+                  </p>
+                </div>
+              </div>
+
+              <div className={`flex flex-col justify-between p-7 ${GLASS_CARD}`}>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                  Philosophy
+                </p>
+                <p className="mt-3 font-display text-2xl leading-tight text-[#2A0E00] sm:text-3xl">
+                  Simple on the surface. Engineered underneath.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
