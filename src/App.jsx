@@ -792,10 +792,10 @@ export default function App() {
             {/* Main Story Card */}
             <div className={`flex flex-col justify-between p-8 sm:p-10 lg:col-span-7 ${GLASS_CARD}`}>
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/30 bg-[#FFB36B]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#5A1F00]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
+                <p className="inline-flex items-center gap-2 font-display text-lg tracking-wide text-[#FF6A00] sm:text-xl">
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#FF6A00]" />
                   Full Stack Developer • MERN Stack
-                </span>
+                </p>
                 <p className="mt-6 text-lg leading-relaxed text-[#2A0E00] sm:text-xl">
                   I&apos;m a self-learner with a strong passion for technology and continuous
                   growth. I&apos;m currently a student at Brototype, where I&apos;m building and
