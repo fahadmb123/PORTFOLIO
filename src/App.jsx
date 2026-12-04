@@ -802,7 +802,7 @@ export default function App() {
               <img
                 src={avatarImg}
                 alt="Fahad — Full Stack Developer"
-                className={`pointer-events-none absolute -bottom-4 z-20 h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] sm:-bottom-6 ${
+                className={`pointer-events-none absolute -bottom-12 z-20 h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] sm:-bottom-16 ${
                   fadeOut || !loading ? 'animate-person-rise' : 'opacity-0'
                 }`}
                 style={{
