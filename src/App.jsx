@@ -1411,38 +1411,42 @@ export default function App() {
             </h2>
           </div>
 
-          {/* Main Big Projects */}
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {/* Main Big Projects (Sliding Row + Hover Marquee Style) */}
+          <div className="mt-12 border-t border-[#A63A00]/20">
             {MAIN_PROJECTS.map((project) => (
               <a
                 key={project.title}
                 href={project.link}
                 target="_blank"
                 rel="noreferrer"
-                className={`group flex flex-col justify-between p-8 sm:p-10 ${GLASS_CARD}`}
+                className="group relative block overflow-hidden border-b border-[#A63A00]/20 py-8 transition-colors sm:py-10"
               >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#FF6A00]">
-                    <span>{project.category}</span>
-                    <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                      {project.category}
+                    </p>
+                    <h3 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
+                      {project.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-4 font-display text-2xl font-bold text-[#2A0E00] sm:text-3xl">
-                    {project.title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-[#5A1F00] sm:text-base">
-                    {project.description}
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <span className="hidden text-sm font-medium text-[#5A1F00] md:inline">
+                      {project.tags.join(' • ')}
+                    </span>
+                    <ArrowUpRight className="h-6 w-6 shrink-0 text-[#2A0E00]" />
+                  </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-[#A63A00]/20 bg-[#FFB36B]/35 px-3 py-1 text-xs font-semibold text-[#2A0E00]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                {/* Hover Marquee Strip */}
+                <div className="pointer-events-none absolute inset-0 flex items-center overflow-hidden bg-[#FF6A00] text-[#2A0E00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:scaleY(0)] group-hover:[transform:scaleY(1)]">
+                  <div className="animate-marquee-left flex whitespace-nowrap font-display text-3xl tracking-wider sm:text-5xl">
+                    {Array.from({ length: 6 }, (_, i) => (
+                      <span key={i} className="mx-8">
+                        {project.title} • {project.tags.join(' • ')} •
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </a>
             ))}
