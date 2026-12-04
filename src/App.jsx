@@ -674,9 +674,15 @@ export default function App() {
       }
 
       const heroAv = heroAvatarRef.current;
+      const aboutAv = aboutAvatarRef.current;
       if (heroAv) {
         const s = 1 + (cachedAvatarScale - 1) * currentProgress;
         heroAv.style.transform = `translate3d(${cachedAvatarDx * currentProgress}px, ${cachedAvatarDy * currentProgress}px, 0) scale(${s})`;
+        const landed = currentProgress >= 0.98;
+        heroAv.style.opacity = landed ? '0' : '1';
+        if (aboutAv) {
+          aboutAv.style.opacity = landed ? '1' : '0';
+        }
       }
 
       fahadRafId = requestAnimationFrame(tickFahad);
@@ -946,9 +952,12 @@ export default function App() {
                 <img
                   ref={aboutAvatarRef}
                   src={avatarImg}
-                  alt=""
-                  aria-hidden="true"
-                  className="invisible relative z-10 h-80 w-auto object-contain sm:h-96 lg:h-[430px]"
+                  alt="Fahad — Full Stack Developer"
+                  className="relative z-10 h-80 w-auto object-contain opacity-0 drop-shadow-[0_18px_32px_rgba(42,14,0,0.22)] sm:h-96 lg:h-[430px]"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  }}
                 />
               </div>
 
