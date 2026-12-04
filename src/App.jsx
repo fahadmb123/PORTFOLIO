@@ -820,7 +820,7 @@ export default function App() {
               {/* Giant Headline rising from the bottom line */}
               <div className="relative flex w-full items-center justify-center pb-16" style={{ clipPath: 'inset(-100% 0 0 0)' }}>
                 <h1
-                  className={`pointer-events-none flex w-full origin-center scale-x-[1.1] scale-y-[1.45] select-none items-center justify-center font-display text-[19.5vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00]/90 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                  className={`pointer-events-none flex w-full origin-center scale-x-[1.12] scale-y-[1.45] select-none items-center justify-center font-display text-[21vw] font-bold leading-[0.85] tracking-normal text-[#2A0E00] ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                     }`}
                   style={fadeOut || !loading ? { animationDelay: '1800ms' } : undefined}
                 >
