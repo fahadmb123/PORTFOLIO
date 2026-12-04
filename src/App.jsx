@@ -488,28 +488,32 @@ export default function App() {
       smoothWheel: true,
     });
 
-    const updateFahadScroll = () => {
+    let metrics = null;
+    const measureMetrics = () => {
       const heroEl = heroFahadRef.current;
       const aboutEl = aboutFahadRef.current;
       if (!heroEl || !aboutEl) return;
-
-      // Temporarily reset transform to measure true document positions
       const prevTransform = heroEl.style.transform;
       heroEl.style.transform = 'translate3d(0px, 0px, 0px)';
       const heroRect = heroEl.getBoundingClientRect();
       const aboutRect = aboutEl.getBoundingClientRect();
       heroEl.style.transform = prevTransform;
 
-      const aboutDocTop = aboutRect.top + window.scrollY;
-      const startScroll = 0;
-      const endScroll = Math.max(100, aboutDocTop - 60);
-      const progress = Math.min(1, Math.max(0, (window.scrollY - startScroll) / (endScroll - startScroll)));
-
-      const dx = (aboutRect.left - heroRect.left) * progress;
-      const dy = (aboutRect.top - heroRect.top) * progress;
-      heroEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      metrics = {
+        dx: aboutRect.left - heroRect.left,
+        dy: aboutRect.top - heroRect.top,
+        endScroll: Math.max(100, aboutRect.top + window.scrollY - 60),
+      };
     };
 
+    const updateFahadScroll = () => {
+      const heroEl = heroFahadRef.current;
+      if (!heroEl || !metrics) return;
+      const progress = Math.min(1, Math.max(0, window.scrollY / metrics.endScroll));
+      heroEl.style.transform = `translate3d(${metrics.dx * progress}px, ${metrics.dy * progress}px, 0)`;
+    };
+
+    const smoothEase = (t) => 1 - Math.pow(1 - t, 4);
     let isSnapping = false;
     const handleWheel = (e) => {
       if (isSnapping) {
@@ -524,7 +528,8 @@ export default function App() {
         e.preventDefault();
         isSnapping = true;
         lenis.scrollTo(aboutSection, {
-          duration: 1.1,
+          duration: 1.8,
+          easing: smoothEase,
           offset: -40,
           lock: true,
           onComplete: () => {
@@ -535,7 +540,8 @@ export default function App() {
         e.preventDefault();
         isSnapping = true;
         lenis.scrollTo(0, {
-          duration: 1.1,
+          duration: 1.8,
+          easing: smoothEase,
           lock: true,
           onComplete: () => {
             isSnapping = false;
@@ -544,14 +550,20 @@ export default function App() {
       }
     };
 
+    const handleResize = () => {
+      measureMetrics();
+      updateFahadScroll();
+    };
+
+    measureMetrics();
+    updateFahadScroll();
     lenis.on('scroll', updateFahadScroll);
     window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('resize', updateFahadScroll);
-    updateFahadScroll();
+    window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('resize', updateFahadScroll);
+      window.removeEventListener('resize', handleResize);
       lenis.destroy();
     };
   }, []);
