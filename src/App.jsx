@@ -623,15 +623,15 @@ export default function App() {
       })
       .catch(() => {});
 
-    fetch('https://gh-pinned-repos.egoist.dev/?username=fahadmb123')
+    fetch('https://pinned.berrysauce.dev/get/fahadmb123')
       .then((res) => (res.ok ? res.json() : null))
       .then((pinned) => {
         if (Array.isArray(pinned) && pinned.length > 0) {
           setGithubRepos(
             pinned.map((r) => ({
-              id: r.repo,
-              name: r.repo,
-              html_url: r.link,
+              id: r.name,
+              name: r.name,
+              html_url: `https://github.com/${r.author}/${r.name}`,
               description: r.description,
               language: r.language,
               stargazers_count: r.stars ?? 0,
@@ -645,7 +645,14 @@ export default function App() {
             if (Array.isArray(data)) setGithubRepos(data);
           });
       })
-      .catch(() => {});
+      .catch(() => {
+        fetch('https://api.github.com/users/fahadmb123/repos?sort=updated&per_page=6')
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (Array.isArray(data)) setGithubRepos(data);
+          })
+          .catch(() => {});
+      });
 
     fetch('https://api.github.com/users/fahadmb123/repos?per_page=100')
       .then((res) => (res.ok ? res.json() : null))
