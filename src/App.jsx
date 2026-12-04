@@ -397,9 +397,8 @@ function HoverPreview({ children, image, alt = 'Preview' }) {
         const tilt = Math.max(-10, Math.min(10, dx * 0.15));
         cardRef.current.style.left = `${currentRef.current.x}px`;
         cardRef.current.style.top = `${currentRef.current.y - 24}px`;
-        cardRef.current.style.transform = `translate(-50%, -100%) rotate(${tilt}deg) scale(${
-          hovered ? 1 : 0.78
-        })`;
+        cardRef.current.style.transform = `translate(-50%, -100%) rotate(${tilt}deg) scale(${hovered ? 1 : 0.78
+          })`;
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -429,9 +428,8 @@ function HoverPreview({ children, image, alt = 'Preview' }) {
         <span
           ref={cardRef}
           aria-hidden="true"
-          className={`pointer-events-none fixed z-[9999] w-52 overflow-hidden rounded-2xl border border-[#FFE2C2]/40 bg-[#FFE2C2]/90 p-1.5 shadow-[0_20px_50px_rgba(42,14,0,0.3)] backdrop-blur-xl transition-opacity duration-300 sm:w-64 ${
-            hovered ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`pointer-events-none fixed z-[9999] w-52 overflow-hidden rounded-2xl border border-[#FFE2C2]/40 bg-[#FFE2C2]/90 p-1.5 shadow-[0_20px_50px_rgba(42,14,0,0.3)] backdrop-blur-xl transition-opacity duration-300 sm:w-64 ${hovered ? 'opacity-100' : 'opacity-0'
+            }`}
         >
           <img
             src={image}
@@ -519,14 +517,31 @@ export default function App() {
 
     let isSnapping = false;
     const handleWheel = (e) => {
-      if (isSnapping) return;
-      if (window.scrollY < 80 && e.deltaY > 10) {
-        const aboutSection = document.getElementById('about');
-        if (!aboutSection) return;
+      if (isSnapping) {
+        e.preventDefault();
+        return;
+      }
+      const aboutSection = document.getElementById('about');
+      if (!aboutSection) return;
+      const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY - 40;
+
+      if (window.scrollY < 80 && e.deltaY > 5) {
+        e.preventDefault();
         isSnapping = true;
         lenis.scrollTo(aboutSection, {
-          duration: 1.35,
+          duration: 1.1,
           offset: -40,
+          lock: true,
+          onComplete: () => {
+            isSnapping = false;
+          },
+        });
+      } else if (window.scrollY >= 80 && window.scrollY <= aboutTop + 140 && e.deltaY < -5) {
+        e.preventDefault();
+        isSnapping = true;
+        lenis.scrollTo(0, {
+          duration: 1.1,
+          lock: true,
           onComplete: () => {
             isSnapping = false;
           },
@@ -543,7 +558,7 @@ export default function App() {
     updateFahadScroll();
 
     lenis.on('scroll', updateFahadScroll);
-    window.addEventListener('wheel', handleWheel, { passive: true });
+    window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('resize', handleResize);
 
     return () => {
