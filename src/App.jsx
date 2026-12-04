@@ -1619,7 +1619,12 @@ export default function App() {
                         </mask>
                       </defs>
                       <image
-                        href={idx % 2 === 0 ? heroImg : avatarImg}
+                        href={[
+                          'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+                          'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
+                          'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+                          'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+                        ][idx % 4]}
                         width="400"
                         height="400"
                         preserveAspectRatio="xMidYMid slice"
