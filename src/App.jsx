@@ -643,22 +643,6 @@ export default function App() {
                 </span>
               </div>
             </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-[#2A0E00] px-6 py-3 text-sm font-semibold text-[#FFE2C2] transition hover:bg-[#FF6A00]"
-              >
-                Explore Work
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#A63A00]/30 bg-[#FFB36B]/30 px-6 py-3 text-sm font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FFB36B]/55"
-              >
-                Get in Touch
-              </a>
-            </div>
           </div>
         </section>
 
