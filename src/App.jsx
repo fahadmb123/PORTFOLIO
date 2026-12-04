@@ -792,8 +792,7 @@ export default function App() {
             {/* Main Story */}
             <div className="flex flex-col justify-between py-2 lg:col-span-7">
               <div>
-                <p className="inline-flex items-center gap-2 font-display text-lg tracking-wide text-[#FF6A00] sm:text-xl">
-                  <Sparkles className="h-4 w-4 shrink-0 text-[#FF6A00]" />
+                <p className="font-display text-lg tracking-wide text-[#FF6A00] sm:text-xl">
                   Full Stack Developer • MERN Stack
                 </p>
                 <p className="mt-6 text-lg leading-relaxed text-[#2A0E00] sm:text-xl">
