@@ -488,61 +488,45 @@ export default function App() {
       smoothWheel: true,
     });
 
-    let metrics = null;
-    const measureMetrics = () => {
+    let cachedDx = 0;
+    let cachedDy = 0;
+    let cachedEndScroll = 400;
+
+    const measureFahadPositions = () => {
       const heroEl = heroFahadRef.current;
       const aboutEl = aboutFahadRef.current;
       if (!heroEl || !aboutEl) return;
+
       const prevTransform = heroEl.style.transform;
       heroEl.style.transform = 'translate3d(0px, 0px, 0px)';
       const heroRect = heroEl.getBoundingClientRect();
       const aboutRect = aboutEl.getBoundingClientRect();
       heroEl.style.transform = prevTransform;
 
-      metrics = {
-        dx: aboutRect.left - heroRect.left,
-        dy: aboutRect.top - heroRect.top,
-        endScroll: Math.max(100, aboutRect.top + window.scrollY - 60),
-      };
+      cachedDx = aboutRect.left - heroRect.left;
+      cachedDy = aboutRect.top - heroRect.top;
+      const aboutDocTop = aboutRect.top + window.scrollY;
+      cachedEndScroll = Math.max(200, aboutDocTop - window.innerHeight * 0.35);
     };
 
-    const updateFahadScroll = () => {
+    const updateFahadScroll = (e) => {
       const heroEl = heroFahadRef.current;
-      if (!heroEl || !metrics) return;
-      const progress = Math.min(1, Math.max(0, window.scrollY / metrics.endScroll));
-      heroEl.style.transform = `translate3d(${metrics.dx * progress}px, ${metrics.dy * progress}px, 0)`;
+      if (!heroEl) return;
+      const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
+      const progress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
+      heroEl.style.transform = `translate3d(${cachedDx * progress}px, ${cachedDy * progress}px, 0)`;
     };
 
-    const smoothEase = (t) => 1 - Math.pow(1 - t, 4);
     let isSnapping = false;
     const handleWheel = (e) => {
-      if (isSnapping) {
-        e.preventDefault();
-        return;
-      }
-      const aboutSection = document.getElementById('about');
-      if (!aboutSection) return;
-      const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY - 40;
-
-      if (window.scrollY < 80 && e.deltaY > 5) {
-        e.preventDefault();
+      if (isSnapping) return;
+      if (window.scrollY < 80 && e.deltaY > 10) {
+        const aboutSection = document.getElementById('about');
+        if (!aboutSection) return;
         isSnapping = true;
         lenis.scrollTo(aboutSection, {
-          duration: 1.8,
-          easing: smoothEase,
+          duration: 1.35,
           offset: -40,
-          lock: true,
-          onComplete: () => {
-            isSnapping = false;
-          },
-        });
-      } else if (window.scrollY >= 80 && window.scrollY <= aboutTop + 140 && e.deltaY < -5) {
-        e.preventDefault();
-        isSnapping = true;
-        lenis.scrollTo(0, {
-          duration: 1.8,
-          easing: smoothEase,
-          lock: true,
           onComplete: () => {
             isSnapping = false;
           },
@@ -551,14 +535,15 @@ export default function App() {
     };
 
     const handleResize = () => {
-      measureMetrics();
+      measureFahadPositions();
       updateFahadScroll();
     };
 
-    measureMetrics();
+    measureFahadPositions();
     updateFahadScroll();
+
     lenis.on('scroll', updateFahadScroll);
-    window.addEventListener('wheel', handleWheel, { passive: false });
+    window.addEventListener('wheel', handleWheel, { passive: true });
     window.addEventListener('resize', handleResize);
 
     return () => {
