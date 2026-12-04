@@ -13,6 +13,10 @@
     letter-spacing: 0.01em;
     line-height: 0.96;
   }
+
+  .font-script {
+    font-family: 'Pacifico', cursive;
+  }
 }
 
 @keyframes letterRise {
