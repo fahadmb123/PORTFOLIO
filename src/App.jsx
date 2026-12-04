@@ -641,7 +641,7 @@ export default function App() {
 
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
-      targetProgress = scrollY > 40 ? 1 : 0;
+      targetProgress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
     };
 
     const tickFahad = () => {
@@ -664,42 +664,6 @@ export default function App() {
       fahadRafId = requestAnimationFrame(tickFahad);
     };
 
-    let isSnapping = false;
-    const handleWheel = (e) => {
-      if (isSnapping) {
-        e.preventDefault();
-        return;
-      }
-      const aboutSection = document.getElementById('about');
-      if (!aboutSection) return;
-      const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY - 40;
-
-      if (window.scrollY < 80 && e.deltaY > 5) {
-        e.preventDefault();
-        isSnapping = true;
-        targetProgress = 1;
-        lenis.scrollTo(aboutSection, {
-          duration: 1.8,
-          offset: -40,
-          lock: true,
-          onComplete: () => {
-            isSnapping = false;
-          },
-        });
-      } else if (window.scrollY >= 80 && window.scrollY <= aboutTop + 140 && e.deltaY < -5) {
-        e.preventDefault();
-        isSnapping = true;
-        targetProgress = 0;
-        lenis.scrollTo(0, {
-          duration: 1.8,
-          lock: true,
-          onComplete: () => {
-            isSnapping = false;
-          },
-        });
-      }
-    };
-
     const handleResize = () => {
       measureFahadPositions();
       updateFahadScroll();
@@ -710,12 +674,10 @@ export default function App() {
     fahadRafId = requestAnimationFrame(tickFahad);
 
     lenis.on('scroll', updateFahadScroll);
-    window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('resize', handleResize);
 
     return () => {
       cancelAnimationFrame(fahadRafId);
-      window.removeEventListener('wheel', handleWheel);
       window.removeEventListener('resize', handleResize);
       lenis.destroy();
     };
