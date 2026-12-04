@@ -456,10 +456,7 @@ export default function App() {
                       aria-hidden="true"
                       className="animate-ribbon-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFE2C2]/35 to-transparent"
                     />
-                    <span
-                      className="animate-ribbon-text relative z-10 font-display text-2xl tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-3xl"
-                      style={{ animationDelay: `-${groupIdx * 1.6}s` }}
-                    >
+                    <span className="relative z-10 font-display text-2xl tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-3xl">
                       {group.name}
                     </span>
                   </div>
