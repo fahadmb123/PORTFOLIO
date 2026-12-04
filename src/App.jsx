@@ -645,7 +645,8 @@ export default function App() {
   useEffect(() => {
     const lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.08,
+      lerp: 0.04,
+      wheelMultiplier: 0.65,
       smoothWheel: true,
     });
 
