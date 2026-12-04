@@ -1423,10 +1423,7 @@ export default function App() {
               >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                      {project.category}
-                    </p>
-                    <h3 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
+                    <h3 className="font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
                       {project.title}
                     </h3>
                   </div>
