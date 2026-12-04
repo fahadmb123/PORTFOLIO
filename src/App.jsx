@@ -307,7 +307,7 @@ function GenieRibbon({ label, delayMs = 0 }) {
       </svg>
       <span
         ref={textRef}
-        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-xs tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-sm"
+        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-xl tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-2xl"
         style={{ left: '2.0%', opacity: 1 }}
       >
         {label}
