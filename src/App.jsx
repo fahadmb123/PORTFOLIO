@@ -724,7 +724,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-[#FFE2C2] text-[#2A0E00] relative overflow-x-hidden">
+    <div className="min-h-screen w-full bg-[#FFE2C2] text-[#2A0E00] relative overflow-x-clip">
       {/* Signature Loading Screen */}
       {loading && (
         <div
