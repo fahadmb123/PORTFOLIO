@@ -663,7 +663,7 @@ export default function App() {
     };
 
     const tickFahad = () => {
-      currentProgress += (targetProgress - currentProgress) * 0.045;
+      currentProgress += (targetProgress - currentProgress) * 0.14;
       if (Math.abs(targetProgress - currentProgress) < 0.0005) {
         currentProgress = targetProgress;
       }
