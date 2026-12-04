@@ -504,7 +504,7 @@ export default function App() {
                 DEVELOPER
               </h1>
               <div
-                className={`mt-6 flex w-full justify-end pr-2 sm:pr-8 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                className={`mt-14 flex w-full justify-end pr-2 sm:mt-20 sm:pr-8 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                   }`}
                 style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
               >
