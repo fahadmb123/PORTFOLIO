@@ -743,32 +743,46 @@ export default function App() {
     let cachedEndScroll = 400;
 
     const measureFahadPositions = () => {
+      const pinEl = aboutPinRef.current;
+      const stickyEl = pinEl?.firstElementChild;
+      const pinDocTop = pinEl ? pinEl.getBoundingClientRect().top + window.scrollY : 0;
+      const stickyRect = stickyEl ? stickyEl.getBoundingClientRect() : null;
+
       const heroEl = heroFahadRef.current;
       const aboutEl = aboutFahadRef.current;
-      if (heroEl && aboutEl) {
+      if (heroEl && aboutEl && pinEl && stickyRect) {
         const prevTransform = heroEl.style.transform;
         heroEl.style.transform = 'translate3d(0px, 0px, 0px)';
         const heroRect = heroEl.getBoundingClientRect();
         const aboutRect = aboutEl.getBoundingClientRect();
         heroEl.style.transform = prevTransform;
 
-        cachedDx = aboutRect.left - heroRect.left;
-        cachedDy = aboutRect.top - heroRect.top;
-        const aboutDocTop = aboutRect.top + window.scrollY;
-        cachedEndScroll = Math.max(200, aboutDocTop - 96);
+        const heroDocLeft = heroRect.left + window.scrollX;
+        const heroDocTop = heroRect.top + window.scrollY;
+        const aboutDocLeft = aboutRect.left + window.scrollX;
+        const aboutDocTop = pinDocTop + (aboutRect.top - stickyRect.top);
+
+        cachedDx = aboutDocLeft - heroDocLeft;
+        cachedDy = aboutDocTop - heroDocTop;
+        cachedEndScroll = Math.max(200, pinDocTop - 96);
       }
 
       const heroAv = heroAvatarRef.current;
       const aboutAv = aboutAvatarRef.current;
-      if (heroAv && aboutAv) {
+      if (heroAv && aboutAv && pinEl && stickyRect) {
         const prevAvTransform = heroAv.style.transform;
         heroAv.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
         const hRect = heroAv.getBoundingClientRect();
         const aRect = aboutAv.getBoundingClientRect();
         heroAv.style.transform = prevAvTransform;
 
-        cachedAvatarDx = aRect.left + aRect.width / 2 - (hRect.left + hRect.width / 2);
-        cachedAvatarDy = aRect.top + aRect.height / 2 - (hRect.top + hRect.height / 2);
+        const hCenterX = hRect.left + window.scrollX + hRect.width / 2;
+        const hCenterY = hRect.top + window.scrollY + hRect.height / 2;
+        const aCenterX = aRect.left + window.scrollX + aRect.width / 2;
+        const aCenterY = pinDocTop + (aRect.top - stickyRect.top) + aRect.height / 2;
+
+        cachedAvatarDx = aCenterX - hCenterX;
+        cachedAvatarDy = aCenterY - hCenterY;
         cachedAvatarScale = hRect.height > 0 ? aRect.height / hRect.height : 1;
       }
     };
