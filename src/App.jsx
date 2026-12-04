@@ -296,7 +296,6 @@ export default function App() {
                         : 'inline-flex items-center px-3 py-2 text-[#5A1F00] transition hover:text-[#FF6A00]'
                     }
                   >
-                    {isActive && <span className="h-2 w-2 rounded-full bg-[#FFE2C2]" />}
                     {item.label}
                   </a>
                 </li>
@@ -340,9 +339,6 @@ export default function App() {
                     }}
                     className="inline-flex items-center gap-2"
                   >
-                    {activeNav === item.label && (
-                      <span className="h-2 w-2 rounded-full bg-[#FF6A00]" />
-                    )}
                     {item.label}
                   </a>
                 </li>
