@@ -503,7 +503,7 @@ export default function App() {
               >
                 DEVELOPER
               </h1>
-              <div className="mt-14 flex w-full justify-end pr-2 sm:mt-20 sm:pr-8">
+              <div className="mt-20 flex w-full justify-end pr-2 sm:mt-28 sm:pr-8 lg:mt-32">
                 <span
                   className={`font-script text-2xl text-[#C8102E] sm:text-3xl ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                     }`}
