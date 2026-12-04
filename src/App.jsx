@@ -790,13 +790,14 @@ export default function App() {
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
       const clamped = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
+      const eased = 1 - Math.pow(1 - clamped, 2.2);
       const handoff = clamped >= 0.999 ? 1 : 0;
 
       const heroEl = heroFahadRef.current;
       const aboutEl = aboutFahadRef.current;
       if (heroEl) {
         heroEl.style.transformOrigin = 'center center';
-        heroEl.style.transform = `translate3d(${cachedDx * clamped}px, ${cachedDy * clamped}px, 0)`;
+        heroEl.style.transform = `translate3d(${cachedDx * eased}px, ${cachedDy * eased}px, 0)`;
         heroEl.style.opacity = `${1 - handoff}`;
       }
       if (aboutEl) {
@@ -806,9 +807,9 @@ export default function App() {
       const heroAv = heroAvatarRef.current;
       const aboutAv = aboutAvatarRef.current;
       if (heroAv) {
-        const s = 1 + (cachedAvatarScale - 1) * clamped;
+        const s = 1 + (cachedAvatarScale - 1) * eased;
         heroAv.style.transformOrigin = 'center center';
-        heroAv.style.transform = `translate3d(${cachedAvatarDx * clamped}px, ${cachedAvatarDy * clamped}px, 0) scale(${s})`;
+        heroAv.style.transform = `translate3d(${cachedAvatarDx * eased}px, ${cachedAvatarDy * eased}px, 0) scale(${s})`;
         heroAv.style.opacity = `${1 - handoff}`;
       }
       if (aboutAv) {
