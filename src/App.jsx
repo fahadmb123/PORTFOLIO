@@ -1583,7 +1583,7 @@ export default function App() {
                     href={project.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="group relative h-80 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[420px]"
+                    className="group relative h-[420px] overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[560px] lg:h-[640px]"
                   >
                     {/* Default Minimal Cover */}
                     <div className="absolute inset-0 flex items-end p-6">
