@@ -348,13 +348,6 @@ function RibbonType({ text = 'FULL STACK DEVELOPER • MERN STACK • MAKE SPACE
           />
         </defs>
 
-        {/* 3D Twist Underside Loop (right side fold) */}
-        <path
-          d="M 1110 88 C 1185 18, 1280 22, 1345 86 L 1345 138 C 1275 82, 1185 88, 1110 136 Z"
-          fill="url(#ribbon-back-grad)"
-          opacity="0.92"
-        />
-
         {/* Main Waving Satin Ribbon */}
         <path
           d="M -200 72 C 120 12, 360 162, 720 122 C 980 92, 1120 12, 1250 45 C 1340 70, 1410 102, 1640 62 L 1640 128 C 1410 168, 1340 136, 1250 108 C 1120 72, 980 158, 720 188 C 360 228, 120 78, -200 138 Z"
@@ -380,6 +373,13 @@ function RibbonType({ text = 'FULL STACK DEVELOPER • MERN STACK • MAKE SPACE
             />
           </textPath>
         </text>
+
+        {/* 3D Twist Underside Loop (painted on top so text passes behind the fold) */}
+        <path
+          d="M 1110 88 C 1185 18, 1280 22, 1345 86 L 1345 138 C 1275 82, 1185 88, 1110 136 Z"
+          fill="url(#ribbon-back-grad)"
+          opacity="0.96"
+        />
       </svg>
     </div>
   );
