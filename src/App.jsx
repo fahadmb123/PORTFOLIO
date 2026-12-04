@@ -678,9 +678,9 @@ export default function App() {
 
       <main className="w-full px-6 pt-24 sm:px-10 sm:pt-28 lg:px-16">
         {/* Hero */}
-        <section id="hero" className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center py-8">
+        <section id="hero" className="flex flex-col items-center justify-center py-6 sm:py-10">
           <div className="flex w-full flex-col items-center p-2 text-center sm:p-4 lg:p-6">
-            <div className="relative mt-6 mb-4 flex w-full flex-col items-center justify-center pt-10 pb-24 sm:mt-10">
+            <div className="relative mt-6 mb-2 flex w-full flex-col items-center justify-center pt-10 pb-6 sm:mt-10">
               {/* Giant Headline rising from the bottom line */}
               <div className="w-full pb-16" style={{ clipPath: 'inset(-100% 0 0 0)' }}>
                 <h1
@@ -708,7 +708,7 @@ export default function App() {
         </section>
 
         {/* About */}
-        <section id="about" className="py-16">
+        <section id="about" className="pt-6 pb-16">
           <div className="mb-8">
             <div ref={aboutFahadRef} className="invisible inline-block font-script text-2xl sm:text-3xl" aria-hidden="true">
               Hi, I&apos;m Fahad
