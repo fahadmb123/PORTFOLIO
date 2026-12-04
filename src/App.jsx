@@ -764,7 +764,7 @@ export default function App() {
 
         cachedDx = aboutDocLeft - heroDocLeft;
         cachedDy = aboutDocTop - heroDocTop;
-        cachedEndScroll = Math.max(200, pinDocTop - 96);
+        cachedEndScroll = Math.max(200, pinDocTop - 144);
       }
 
       const heroAv = heroAvatarRef.current;
@@ -1015,7 +1015,7 @@ export default function App() {
 
         {/* About (Sticky Pinned Reading) */}
         <section id="about" ref={aboutPinRef} className="relative min-h-[200vh] pt-6 pb-16">
-          <div className="sticky top-24">
+          <div className="sticky top-32 sm:top-36">
             <div className="mb-8">
             <div ref={aboutFahadRef} className="inline-block font-script text-2xl text-[#C8102E] opacity-0 sm:text-3xl">
               Hi, I&apos;m Fahad
