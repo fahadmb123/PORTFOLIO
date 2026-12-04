@@ -741,7 +741,7 @@ export default function App() {
                 <div
                   data-row-spotlight
                   aria-hidden="true"
-                  className="pointer-events-none absolute z-10 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-3xl opacity-0 blur-2xl transition-opacity duration-300"
+                  className="pointer-events-none absolute z-10 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-3xl opacity-0 blur-3xl transition-opacity duration-300"
                   style={{
                     background:
                       'linear-gradient(135deg, rgba(255, 204, 0, 0.35), rgba(255, 106, 0, 0.32), rgba(200, 16, 46, 0.3))',
