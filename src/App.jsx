@@ -507,12 +507,25 @@ export default function App() {
       cachedEndScroll = Math.max(200, aboutDocTop - window.innerHeight * 0.35);
     };
 
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let fahadRafId;
+
     const updateFahadScroll = (e) => {
-      const heroEl = heroFahadRef.current;
-      if (!heroEl) return;
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
-      const progress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
-      heroEl.style.transform = `translate3d(${cachedDx * progress}px, ${cachedDy * progress}px, 0)`;
+      targetProgress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
+    };
+
+    const tickFahad = () => {
+      const heroEl = heroFahadRef.current;
+      if (heroEl) {
+        currentProgress += (targetProgress - currentProgress) * 0.12;
+        if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+          currentProgress = targetProgress;
+        }
+        heroEl.style.transform = `translate3d(${cachedDx * currentProgress}px, ${cachedDy * currentProgress}px, 0)`;
+      }
+      fahadRafId = requestAnimationFrame(tickFahad);
     };
 
     const handleResize = () => {
@@ -522,11 +535,13 @@ export default function App() {
 
     measureFahadPositions();
     updateFahadScroll();
+    fahadRafId = requestAnimationFrame(tickFahad);
 
     lenis.on('scroll', updateFahadScroll);
     window.addEventListener('resize', handleResize);
 
     return () => {
+      cancelAnimationFrame(fahadRafId);
       window.removeEventListener('resize', handleResize);
       lenis.destroy();
     };
