@@ -600,6 +600,24 @@ export default function App() {
   const [fadeOut, setFadeOut] = useState(false);
   const [gliding, setGliding] = useState(false);
   const [glideTransform, setGlideTransform] = useState('translate(0px, 0px) scale(1)');
+  const [githubProfile, setGithubProfile] = useState({
+    login: 'fahadmb123',
+    name: 'Fahad',
+    public_repos: 12,
+    followers: 0,
+    following: 0,
+    avatar_url: 'https://github.com/fahadmb123.png',
+    html_url: 'https://github.com/fahadmb123',
+  });
+
+  useEffect(() => {
+    fetch('https://api.github.com/users/fahadmb123')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.login) setGithubProfile(data);
+      })
+      .catch(() => {});
+  }, []);
   const navLogoRef = useRef(null);
   const loaderLogoRef = useRef(null);
   const heroFahadRef = useRef(null);
@@ -997,6 +1015,59 @@ export default function App() {
               </div>
             </div>
           </div>
+          </div>
+        </section>
+
+        {/* GitHub Profile */}
+        <section id="github" className="py-16">
+          <div className={`flex flex-col items-center justify-between gap-8 p-8 sm:flex-row sm:p-10 ${GLASS_CARD}`}>
+            <div className="flex items-center gap-5">
+              <img
+                src={githubProfile.avatar_url}
+                alt={githubProfile.login}
+                className="h-16 w-16 rounded-2xl border border-[#A63A00]/20 object-cover shadow-sm sm:h-20 sm:w-20"
+              />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                  GitHub
+                </p>
+                <h3 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
+                  @{githubProfile.login}
+                </h3>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-8 text-center sm:gap-12">
+              <div>
+                <p className="font-display text-3xl text-[#FF6A00]">{githubProfile.public_repos}</p>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                  Repos
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-3xl text-[#2A0E00]">{githubProfile.followers}</p>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                  Followers
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-3xl text-[#2A0E00]">{githubProfile.following}</p>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                  Following
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={githubProfile.html_url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2A0E00] px-6 py-3 text-sm font-semibold text-[#FFE2C2] transition hover:bg-[#FF6A00]"
+            >
+              <Globe className="h-4 w-4" />
+              View Profile
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </section>
 
