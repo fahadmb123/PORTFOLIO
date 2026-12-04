@@ -446,7 +446,7 @@ export default function App() {
                 <div className="relative overflow-hidden py-2">
                   {/* Angled Category Overlay gliding smoothly right-to-left and back */}
                   <div
-                    className="animate-ribbon-sway pointer-events-none absolute inset-y-2 right-0 z-20 flex items-center justify-end overflow-hidden bg-gradient-to-l from-[#FF6A00] via-[#FF6A00]/95 to-[#FF6A00]/80 pl-16 pr-6 backdrop-blur-md sm:pl-24 sm:pr-8"
+                    className="animate-ribbon-sway pointer-events-none absolute inset-y-2 right-0 z-20 flex items-center justify-center overflow-hidden bg-gradient-to-l from-[#FF6A00] via-[#FF6A00]/95 to-[#FF6A00]/80 px-14 backdrop-blur-md sm:px-20"
                     style={{
                       clipPath: 'polygon(24% 0, 100% 0, 100% 100%, 0% 100%)',
                       animationDelay: `-${groupIdx * 1.6}s`,
