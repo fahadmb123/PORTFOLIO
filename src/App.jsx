@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import avatarImg from './assets/avatar.png';
 import {
   ArrowUpRight,
   Atom,
@@ -316,6 +317,56 @@ function GenieRibbon({ label, delayMs = 0 }) {
   );
 }
 
+function HoverPreview({ children, image, alt = 'Preview' }) {
+  const [hovered, setHovered] = useState(false);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const containerRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    setPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
+  return (
+    <span
+      ref={containerRef}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onMouseMove={handleMouseMove}
+      className="relative inline-block cursor-pointer"
+    >
+      <span className="underline decoration-[#C8102E]/40 decoration-2 underline-offset-4 transition-colors hover:decoration-[#C8102E]">
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none fixed z-50 w-52 overflow-hidden rounded-2xl border border-[#FFE2C2]/40 bg-[#FFE2C2]/90 p-1.5 shadow-[0_20px_50px_rgba(42,14,0,0.3)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-64 ${
+          hovered ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
+        }`}
+        style={{
+          left: containerRef.current
+            ? `${containerRef.current.getBoundingClientRect().left + pos.x}px`
+            : '0px',
+          top: containerRef.current
+            ? `${containerRef.current.getBoundingClientRect().top + pos.y - 20}px`
+            : '0px',
+          transform: `translate(-50%, -100%) ${hovered ? 'scale(1)' : 'scale(0.8)'}`,
+        }}
+      >
+        <img
+          src={image}
+          alt={alt}
+          className="h-auto w-full rounded-xl object-contain"
+        />
+      </span>
+    </span>
+  );
+}
+
 function FahadSignature({ className = '', animated = false, svgRef = null, style = undefined }) {
   return (
     <svg
@@ -509,7 +560,9 @@ export default function App() {
                     }`}
                   style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
                 >
-                  Hi, I&apos;m Fahad
+                  <HoverPreview image={avatarImg} alt="Fahad">
+                    Hi, I&apos;m Fahad
+                  </HoverPreview>
                 </span>
               </div>
             </div>
