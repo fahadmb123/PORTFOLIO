@@ -177,18 +177,18 @@ const GLASS_CARD =
   'rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/55 backdrop-blur-2xl shadow-[0_10px_36px_rgba(90,31,0,0.08)] transition duration-300 hover:border-[#FF6A00]/60 hover:bg-[#FFB36B]/30';
 
 // 5-keyframe SVG Bézier shapes (viewBox 0 0 1000 100) for true liquid macOS Genie morphing
-// Each shape is a closed loop of 4 cubic Bézier segments: [x0,y0, cx1,cy1,cx2,cy2,x1,y1, ...]
+// Resting states match the full-height angled/sloped ribbon shape
 const GENIE_FRAMES = [
-  // 0: Resting Left (rounded pill on left)
-  { xL: 16, xR: 276, yTL: 8, yTR: 8, yBL: 92, yBR: 92, cL: 16, cR: 276, textX: 14.6, textOp: 1 },
-  // 1: The Pinch (left full & rounded, right pulls out into thin teardrop tail)
-  { xL: 16, xR: 580, yTL: 8, yTR: 43, yBL: 92, yBR: 57, cL: 16, cR: 420, textX: 16, textOp: 0.65 },
+  // 0: Resting Left (full-height ribbon with angled right slope)
+  { xTL: 0, xTR: 200, xBL: 0, xBR: 260, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 11.5, textOp: 1 },
+  // 1: The Pinch (left stays full-height, right pulls out into thin teardrop tail)
+  { xTL: 0, xTR: 580, xBL: 0, xBR: 580, yTL: 0, yTR: 43, yBL: 100, yBR: 57, textX: 14, textOp: 0.65 },
   // 2: Fluid Mid-Travel (curved organic wave/funnel across middle)
-  { xL: 240, xR: 760, yTL: 26, yTR: 26, yBL: 74, yBR: 74, cL: 420, cR: 580, textX: 50, textOp: 0.5 },
-  // 3: The Expansion / Bloom (right blooms into full bulb, thin tail pulls in on left)
-  { xL: 420, xR: 984, yTL: 43, yTR: 8, yBL: 57, yBR: 92, cL: 580, cR: 984, textX: 84, textOp: 0.65 },
-  // 4: Resting Right (rounded pill on right)
-  { xL: 724, xR: 984, yTL: 8, yTR: 8, yBL: 92, yBR: 92, cL: 724, cR: 984, textX: 85.4, textOp: 1 },
+  { xTL: 240, xTR: 760, xBL: 240, xBR: 760, yTL: 26, yTR: 26, yBL: 74, yBR: 74, textX: 50, textOp: 0.5 },
+  // 3: The Expansion / Bloom (right blooms into full-height ribbon, thin tail pulls in on left)
+  { xTL: 420, xTR: 1000, xBL: 420, xBR: 1000, yTL: 43, yTR: 0, yBL: 57, yBR: 100, textX: 86, textOp: 0.65 },
+  // 4: Resting Right (full-height ribbon with angled left slope)
+  { xTL: 800, xTR: 1000, xBL: 740, xBR: 1000, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 88.5, textOp: 1 },
 ];
 
 function lerp(a, b, t) {
@@ -201,18 +201,14 @@ function cubicBezierEase(t) {
 }
 
 function buildGeniePath(f) {
-  const { xL, xR, yTL, yTR, yBL, yBR, cL, cR } = f;
-  const rL = Math.min(28, (yBL - yTL) * 0.42);
-  const rR = Math.min(28, (yBR - yTR) * 0.42);
-  const midX = (cL + cR) / 2;
+  const { xTL, xTR, xBL, xBR, yTL, yTR, yBL, yBR } = f;
+  const midTopX = (xTL + xTR) / 2;
+  const midBotX = (xBL + xBR) / 2;
   return [
-    `M ${xL + rL} ${yTL}`,
-    `C ${midX} ${yTL}, ${midX} ${yTR}, ${xR - rR} ${yTR}`,
-    `Q ${xR} ${yTR} ${xR} ${(yTR + yBR) / 2}`,
-    `Q ${xR} ${yBR} ${xR - rR} ${yBR}`,
-    `C ${midX} ${yBR}, ${midX} ${yBL}, ${xL + rL} ${yBL}`,
-    `Q ${xL} ${yBL} ${xL} ${(yTL + yBL) / 2}`,
-    `Q ${xL} ${yTL} ${xL + rL} ${yTL}`,
+    `M ${xTL} ${yTL}`,
+    `C ${midTopX} ${yTL}, ${midTopX} ${yTR}, ${xTR} ${yTR}`,
+    `L ${xBR} ${yBR}`,
+    `C ${midBotX} ${yBR}, ${midBotX} ${yBL}, ${xBL} ${yBL}`,
     'Z',
   ].join(' ');
 }
@@ -243,14 +239,14 @@ function GenieRibbon({ label, delayMs = 0 }) {
         const a = GENIE_FRAMES[idx];
         const b = GENIE_FRAMES[idx + 1];
         frame = {
-          xL: lerp(a.xL, b.xL, localT),
-          xR: lerp(a.xR, b.xR, localT),
+          xTL: lerp(a.xTL, b.xTL, localT),
+          xTR: lerp(a.xTR, b.xTR, localT),
+          xBL: lerp(a.xBL, b.xBL, localT),
+          xBR: lerp(a.xBR, b.xBR, localT),
           yTL: lerp(a.yTL, b.yTL, localT),
           yTR: lerp(a.yTR, b.yTR, localT),
           yBL: lerp(a.yBL, b.yBL, localT),
           yBR: lerp(a.yBR, b.yBR, localT),
-          cL: lerp(a.cL, b.cL, localT),
-          cR: lerp(a.cR, b.cR, localT),
           textX: lerp(a.textX, b.textX, localT),
           textOp: lerp(a.textOp, b.textOp, localT),
         };
@@ -265,14 +261,14 @@ function GenieRibbon({ label, delayMs = 0 }) {
         const a = GENIE_FRAMES[idx];
         const b = GENIE_FRAMES[idx + 1];
         frame = {
-          xL: lerp(a.xL, b.xL, localT),
-          xR: lerp(a.xR, b.xR, localT),
+          xTL: lerp(a.xTL, b.xTL, localT),
+          xTR: lerp(a.xTR, b.xTR, localT),
+          xBL: lerp(a.xBL, b.xBL, localT),
+          xBR: lerp(a.xBR, b.xBR, localT),
           yTL: lerp(a.yTL, b.yTL, localT),
           yTR: lerp(a.yTR, b.yTR, localT),
           yBL: lerp(a.yBL, b.yBL, localT),
           yBR: lerp(a.yBR, b.yBR, localT),
-          cL: lerp(a.cL, b.cL, localT),
-          cR: lerp(a.cR, b.cR, localT),
           textX: lerp(a.textX, b.textX, localT),
           textOp: lerp(a.textOp, b.textOp, localT),
         };
