@@ -715,38 +715,22 @@ export default function App() {
 
     let targetProgress = 0;
     let currentProgress = 0;
-    let springVel = 0;
     let fahadRafId;
 
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
-      const raw = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
-      // Magnetic pull: once past 72%, snap magnetically to 1; below 15%, snap to 0
-      if (raw >= 0.72) {
-        targetProgress = 1;
-      } else if (raw <= 0.15) {
-        targetProgress = 0;
-      } else {
-        targetProgress = raw;
-      }
+      targetProgress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
     };
 
     const tickFahad = () => {
       const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) > 0.0002 || Math.abs(springVel) > 0.0002) {
-        const stiffness = 0.065;
-        const damping = 0.8;
-        const force = diff * stiffness;
-        springVel = (springVel + force) * damping;
-        currentProgress += springVel;
-
-        if (Math.abs(targetProgress - currentProgress) < 0.0003 && Math.abs(springVel) < 0.0003) {
+      if (Math.abs(diff) > 0.0002) {
+        currentProgress += diff * 0.1;
+        if (Math.abs(targetProgress - currentProgress) < 0.0003) {
           currentProgress = targetProgress;
-          springVel = 0;
         }
 
         const clamped = Math.min(1, Math.max(0, currentProgress));
-        // Smooth 4% crossfade at the end so handoff has zero 1-frame flicker
         const handoff = Math.min(1, Math.max(0, (clamped - 0.96) / 0.04));
 
         const heroEl = heroFahadRef.current;
