@@ -318,6 +318,48 @@ function GenieRibbon({ label, delayMs = 0 }) {
   );
 }
 
+function ScrollReadText({ text, className = '', offset = 0, total = 1 }) {
+  const containerRef = useRef(null);
+  const words = text.split(' ');
+  const [litCount, setLitCount] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Progress from 0 when top enters 85% of viewport to 1 when bottom reaches 45% of viewport
+      const raw = (vh * 0.85 - rect.top) / Math.max(1, rect.height + vh * 0.35);
+      const clamped = Math.min(1, Math.max(0, raw));
+      setLitCount(Math.round(clamped * words.length));
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [words.length, offset, total]);
+
+  return (
+    <p ref={containerRef} className={className}>
+      {words.map((word, idx) => (
+        <span
+          key={idx}
+          className={`transition-opacity duration-300 ${
+            idx < litCount ? 'opacity-100' : 'opacity-20'
+          }`}
+        >
+          {word}{' '}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 function RibbonType({ text = 'FULL STACK DEVELOPER • MERN STACK • MAKE SPACE FOR IDEAS • ' }) {
   const repeated = Array.from({ length: 6 }, () => text).join('');
   return (
@@ -795,19 +837,14 @@ export default function App() {
                 <p className="font-display text-lg tracking-wide text-[#FF6A00] sm:text-xl">
                   Full Stack Developer • MERN Stack
                 </p>
-                <p className="mt-6 text-lg leading-relaxed text-[#2A0E00] sm:text-xl">
-                  I&apos;m a self-learner with a strong passion for technology and continuous
-                  growth. I&apos;m currently a student at Brototype, where I&apos;m building and
-                  strengthening my skills in programming and web development. I completed my Plus
-                  Two in Biology, but my curiosity and love for technology inspired me to shift
-                  toward coding.
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#5A1F00] sm:text-base">
-                  I&apos;m currently focusing on becoming a Full Stack Developer, especially
-                  mastering the MERN stack. I love learning new technologies, exploring creative
-                  ideas, and researching how things work. I&apos;m also passionate about solving
-                  problems and turning ideas into real projects that make an impact.
-                </p>
+                <ScrollReadText
+                  text="I'm a self-learner with a strong passion for technology and continuous growth. I'm currently a student at Brototype, where I'm building and strengthening my skills in programming and web development. I completed my Plus Two in Biology, but my curiosity and love for technology inspired me to shift toward coding."
+                  className="mt-6 text-2xl font-medium leading-[1.5] text-[#2A0E00] sm:text-3xl"
+                />
+                <ScrollReadText
+                  text="I'm currently focusing on becoming a Full Stack Developer, especially mastering the MERN stack. I love learning new technologies, exploring creative ideas, and researching how things work. I'm also passionate about solving problems and turning ideas into real projects that make an impact."
+                  className="mt-6 text-xl font-medium leading-[1.55] text-[#5A1F00] sm:text-2xl"
+                />
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2.5">
