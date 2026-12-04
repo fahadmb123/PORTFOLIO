@@ -1608,10 +1608,10 @@ export default function App() {
                           <rect width="400" height="400" fill="black" />
                           <path
                             pathLength="1"
-                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 460 440"
+                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 260 460 L 480 340"
                             fill="none"
                             stroke="white"
-                            strokeWidth="155"
+                            strokeWidth="175"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             className="frame-peel-stroke"
