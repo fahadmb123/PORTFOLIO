@@ -29,30 +29,46 @@ import {
   Zap,
 } from 'lucide-react';
 
-const PROJECTS = [
+const MAIN_PROJECTS = [
   {
     title: 'Ethereal Design System',
-    category: 'Design Systems & UI',
+    category: 'Main Project • Design Systems & UI',
     description:
-      'A zero-runtime token architecture and accessible component library powering multi-brand web applications.',
+      'A zero-runtime token architecture and accessible component library powering multi-brand web applications with fluid motion.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Tokens'],
-    link: '#work',
+    link: 'https://github.com/fahadmb123',
   },
   {
-    title: 'Distributed Edge Runtime',
-    category: 'Systems Architecture',
+    title: 'Full Stack MERN Commerce',
+    category: 'Main Project • Full Stack MERN',
     description:
-      'Low-latency request routing and state synchronization engine built for globally distributed workloads.',
-    tags: ['Rust', 'WebAssembly', 'Edge', 'gRPC'],
-    link: '#work',
+      'End-to-end e-commerce platform with JWT authentication, REST APIs, real-time inventory, and responsive checkout.',
+    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
+    link: 'https://github.com/fahadmb123',
+  },
+];
+
+const SIDE_PROJECTS = [
+  {
+    title: 'Distributed Edge Runtime',
+    category: 'Side Project',
+    description: 'Low-latency request routing and state synchronization engine for edge workloads.',
+    tags: ['Node.js', 'WebSockets'],
+    link: 'https://github.com/fahadmb123',
   },
   {
     title: 'Neural Canvas Studio',
-    category: 'Interactive Web App',
-    description:
-      'Real-time collaborative visual workspace with GPU-accelerated rendering and multiplayer cursors.',
-    tags: ['WebGL', 'React', 'CRDTs', 'WebSockets'],
-    link: '#work',
+    category: 'Side Project',
+    description: 'Collaborative visual workspace with smooth canvas interactions and multiplayer cursors.',
+    tags: ['React', 'Canvas'],
+    link: 'https://github.com/fahadmb123',
+  },
+  {
+    title: 'DevPulse CLI',
+    category: 'Mini Tool',
+    description: 'Lightweight terminal utility for tracking local build times and git branch health.',
+    tags: ['JavaScript', 'CLI'],
+    link: 'https://github.com/fahadmb123',
   },
 ];
 
@@ -1358,31 +1374,34 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {PROJECTS.map((project) => (
+          {/* Main Big Projects */}
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {MAIN_PROJECTS.map((project) => (
               <a
                 key={project.title}
                 href={project.link}
-                className={`group flex flex-col justify-between p-7 ${GLASS_CARD}`}
+                target="_blank"
+                rel="noreferrer"
+                className={`group flex flex-col justify-between p-8 sm:p-10 ${GLASS_CARD}`}
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs font-medium text-[#A63A00]">
+                  <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#FF6A00]">
                     <span>{project.category}</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6A00]" />
+                    <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-semibold text-[#2A0E00]">
+                  <h3 className="mt-4 font-display text-2xl font-bold text-[#2A0E00] sm:text-3xl">
                     {project.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5A1F00]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#5A1F00] sm:text-base">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-2">
+                <div className="mt-8 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-[#A63A00]/20 bg-[#FFB36B]/30 px-2.5 py-1 text-xs font-medium text-[#5A1F00]"
+                      className="rounded-lg border border-[#A63A00]/20 bg-[#FFB36B]/35 px-3 py-1 text-xs font-semibold text-[#2A0E00]"
                     >
                       {tag}
                     </span>
@@ -1390,6 +1409,48 @@ export default function App() {
                 </div>
               </a>
             ))}
+          </div>
+
+          {/* Side & Small Projects */}
+          <div className="mt-12">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+              Side &amp; Mini Projects
+            </p>
+            <div className="grid gap-5 md:grid-cols-3">
+              {SIDE_PROJECTS.map((project) => (
+                <a
+                  key={project.title}
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`group flex flex-col justify-between p-6 ${GLASS_CARD}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A63A00]">
+                      <span>{project.category}</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6A00]" />
+                    </div>
+                    <h3 className="mt-3 font-display text-xl font-semibold text-[#2A0E00]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#5A1F00] sm:text-sm">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-[#A63A00]/20 bg-[#FFB36B]/30 px-2.5 py-1 text-[11px] font-medium text-[#5A1F00]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
