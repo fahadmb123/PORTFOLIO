@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Lenis from 'lenis';
 import avatarImg from './assets/avatar.png';
+import heroImg from './assets/hero.png';
 import {
   ArrowUpRight,
   Atom,
@@ -318,7 +319,7 @@ function GenieRibbon({ label, delayMs = 0 }) {
   );
 }
 
-function ScrollReadText({ text, className = '', offset = 0, total = 1 }) {
+function ScrollReadText({ text, className = '', hoverWords = {} }) {
   const containerRef = useRef(null);
   const words = text.split(' ');
   const [litCount, setLitCount] = useState(0);
@@ -342,20 +343,29 @@ function ScrollReadText({ text, className = '', offset = 0, total = 1 }) {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [words.length, offset, total]);
+  }, [words.length]);
 
   return (
     <p ref={containerRef} className={className}>
-      {words.map((word, idx) => (
-        <span
-          key={idx}
-          className={`transition-opacity duration-300 ${
-            idx < litCount ? 'opacity-100' : 'opacity-20'
-          }`}
-        >
-          {word}{' '}
-        </span>
-      ))}
+      {words.map((word, idx) => {
+        const clean = word.replace(/[.,!?;:]/g, '');
+        const preview = hoverWords[clean];
+        const isLit = idx < litCount;
+        return (
+          <span
+            key={idx}
+            className={`transition-opacity duration-300 ${isLit ? 'opacity-100' : 'opacity-20'}`}
+          >
+            {preview ? (
+              <HoverPreview image={preview.image} alt={preview.alt}>
+                <span className="font-semibold text-[#FF6A00]">{word}</span>
+              </HoverPreview>
+            ) : (
+              word
+            )}{' '}
+          </span>
+        );
+      })}
     </p>
   );
 }
@@ -887,10 +897,18 @@ export default function App() {
                 <ScrollReadText
                   text="I'm a self-learner with a strong passion for technology and continuous growth. I'm currently a student at Brototype, where I'm building and strengthening my skills in programming and web development. I completed my Plus Two in Biology, but my curiosity and love for technology inspired me to shift toward coding."
                   className="mt-6 text-2xl font-medium leading-[1.5] text-[#2A0E00] sm:text-3xl"
+                  hoverWords={{
+                    Brototype: { image: heroImg, alt: 'Brototype' },
+                    coding: { image: avatarImg, alt: 'Fahad coding' },
+                  }}
                 />
                 <ScrollReadText
                   text="I'm currently focusing on becoming a Full Stack Developer, especially mastering the MERN stack. I love learning new technologies, exploring creative ideas, and researching how things work. I'm also passionate about solving problems and turning ideas into real projects that make an impact."
                   className="mt-6 text-xl font-medium leading-[1.55] text-[#5A1F00] sm:text-2xl"
+                  hoverWords={{
+                    MERN: { image: heroImg, alt: 'MERN Stack' },
+                    projects: { image: avatarImg, alt: 'Real projects' },
+                  }}
                 />
               </div>
 
