@@ -1649,39 +1649,31 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="w-full border-t border-[#A63A00]/15 bg-[#FFE2C2]/70 py-8 pb-24 text-center text-xs font-medium text-[#5A1F00] backdrop-blur-xl">
-        © {new Date().getFullYear()} Fahad. Built with React, Vite &amp; Tailwind CSS.
+      <footer className="w-full border-t border-[#A63A00]/15 bg-[#FFE2C2]/70 py-10 text-center backdrop-blur-xl">
+        <div className="mb-6 flex items-center justify-center gap-4">
+          {[
+            { label: 'GH', href: 'https://github.com/fahadmb123', title: 'GitHub' },
+            { label: 'LI', href: 'https://linkedin.com', title: 'LinkedIn' },
+            { label: 'IG', href: 'https://instagram.com', title: 'Instagram' },
+            { label: 'YT', href: 'https://youtube.com', title: 'YouTube' },
+            { label: 'EM', href: 'mailto:hello@fahad.dev', title: 'Email' },
+          ].map((soc) => (
+            <a
+              key={soc.label}
+              href={soc.href}
+              target={soc.label === 'EM' ? undefined : '_blank'}
+              rel={soc.label === 'EM' ? undefined : 'noreferrer'}
+              title={soc.title}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2A0E00]/30 text-xs font-bold text-[#2A0E00] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-110 hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
+            >
+              {soc.label}
+            </a>
+          ))}
+        </div>
+        <p className="text-xs font-medium text-[#5A1F00]">
+          © {new Date().getFullYear()} Fahad. Built with React, Vite &amp; Tailwind CSS.
+        </p>
       </footer>
-
-      {/* Floating Animated Bottom Navigation Dock */}
-      <div
-        className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          fadeOut || !loading ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-        }`}
-      >
-        <nav
-          aria-label="Bottom navigation"
-          className="flex items-center gap-1 rounded-full border border-[#FFE2C2]/15 bg-[#2A0E00]/90 p-1.5 shadow-[0_14px_40px_rgba(42,14,0,0.38)] backdrop-blur-2xl sm:gap-1.5 sm:p-2"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeNav === item.label;
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setActiveNav(item.label)}
-                className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all duration-200 sm:px-4 sm:py-2 sm:text-sm ${
-                  isActive
-                    ? 'bg-[#FF6A00] text-[#2A0E00] shadow-sm'
-                    : 'text-[#FFE2C2]/80 hover:-translate-y-0.5 hover:bg-white/10 hover:text-[#FFE2C2]'
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-      </div>
     </div>
   );
 }
