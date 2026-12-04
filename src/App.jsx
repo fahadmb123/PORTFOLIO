@@ -545,7 +545,7 @@ function SkillDepthCard({ item, skillMeta }) {
   );
 }
 
-function HoverPreview({ children, image, alt = 'Preview' }) {
+function HoverPreview({ children, image, alt = 'Preview', className = 'inline-block' }) {
   const [hovered, setHovered] = useState(false);
   const targetRef = useRef({ x: 0, y: 0 });
   const currentRef = useRef({ x: 0, y: 0 });
@@ -587,7 +587,7 @@ function HoverPreview({ children, image, alt = 'Preview' }) {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMouseMove}
-      className="relative inline-block cursor-pointer"
+      className={`relative cursor-pointer ${className}`}
     >
       <span>{children}</span>
       {createPortal(
@@ -1442,6 +1442,7 @@ export default function App() {
                 key={project.title}
                 image={idx % 2 === 0 ? heroImg : avatarImg}
                 alt={project.title}
+                className="block w-full"
               >
                 <a
                   href={project.link}
