@@ -292,16 +292,7 @@ function GenieRibbon({ label, delayMs = 0 }) {
           yBR: lerp(a.yBR, b.yBR, localT),
           textX: lerp(a.textX, b.textX, localT),
           textOp: lerp(a.textOp, b.textOp, localT),
-          document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
-    };
+        };
       } else if (elapsed < holdMs * 2 + morphMs) {
         frame = GENIE_FRAMES[4];
       } else {
@@ -323,16 +314,7 @@ function GenieRibbon({ label, delayMs = 0 }) {
           yBR: lerp(a.yBR, b.yBR, localT),
           textX: lerp(a.textX, b.textX, localT),
           textOp: lerp(a.textOp, b.textOp, localT),
-          document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
-    };
+        };
       }
 
       if (pathRef.current) {
@@ -344,15 +326,6 @@ function GenieRibbon({ label, delayMs = 0 }) {
       }
 
       rafId = requestAnimationFrame(tick);
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
 
     rafId = requestAnimationFrame(tick);
@@ -443,15 +416,6 @@ function ScrollReadText({ text, className = '', hoverWords = {}, pinRef = null, 
       const [start, end] = range;
       const local = Math.min(1, Math.max(0, (clamped - start) / Math.max(0.01, end - start)));
       setLitCount(Math.round(local * words.length));
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
 
     update();
@@ -460,15 +424,6 @@ function ScrollReadText({ text, className = '', hoverWords = {}, pinRef = null, 
     return () => {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
   }, [words.length, pinRef, range]);
 
@@ -647,15 +602,6 @@ function HoverPreview({ children, image, alt = 'Preview', className = 'inline-bl
           })`;
       }
       rafId = requestAnimationFrame(tick);
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
@@ -914,15 +860,6 @@ export default function App() {
         cachedAvatarDy = aCenterY - hCenterY;
         cachedAvatarScale = hRect.height > 0 ? aRect.height / hRect.height : 1;
       }
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
 
     const updateFahadScroll = (e) => {
@@ -953,6 +890,7 @@ export default function App() {
       if (aboutAv) {
         aboutAv.style.opacity = `${handoff}`;
       }
+
       document.querySelectorAll('[data-parallax-card]').forEach((card) => {
         const img = card.querySelector('[data-parallax-img]');
         if (!img) return;
@@ -967,15 +905,6 @@ export default function App() {
     const handleResize = () => {
       measureFahadPositions();
       updateFahadScroll();
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
 
     measureFahadPositions();
@@ -987,15 +916,6 @@ export default function App() {
     return () => {
       window.removeEventListener('resize', handleResize);
       lenis.destroy();
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
   }, []);
 
@@ -1018,15 +938,6 @@ export default function App() {
       clearTimeout(glideTimer);
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
-        const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
-      });
     };
   }, []);
 
