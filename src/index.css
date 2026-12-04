@@ -111,35 +111,25 @@
 }
 
 @keyframes ribbonSway {
-  0%, 26% {
+  0% {
     transform-origin: left center;
     transform: translateX(0%) scaleX(1) scaleY(1) skewY(0deg);
     clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 0% 100%);
   }
-  34% {
+  25% {
     transform-origin: left center;
-    transform: translateX(calc((-100vw + 100%) * 0.35)) scaleX(1.38) scaleY(0.45) skewY(-6deg);
-    clip-path: polygon(0% 42%, 100% 0%, 100% 100%, 0% 58%);
+    transform: translateX(calc((-100vw + 100%) * 0.5)) scaleX(1.48) scaleY(0.28) skewY(-5deg);
+    clip-path: polygon(0% 42%, 100% 4%, 100% 96%, 0% 58%);
   }
-  42% {
-    transform-origin: left center;
-    transform: translateX(calc((-100vw + 100%) * 0.78)) scaleX(1.55) scaleY(0.18) skewY(-3deg);
-    clip-path: polygon(0% 46%, 100% 8%, 100% 92%, 0% 54%);
-  }
-  50%, 76% {
+  50% {
     transform-origin: right center;
     transform: translateX(calc(-100vw + 100%)) scaleX(1) scaleY(1) skewY(0deg);
     clip-path: polygon(0% 0%, 76% 0%, 100% 100%, 0% 100%);
   }
-  84% {
+  75% {
     transform-origin: right center;
-    transform: translateX(calc((-100vw + 100%) * 0.65)) scaleX(1.38) scaleY(0.45) skewY(6deg);
-    clip-path: polygon(0% 0%, 100% 42%, 100% 58%, 0% 100%);
-  }
-  92% {
-    transform-origin: right center;
-    transform: translateX(calc((-100vw + 100%) * 0.22)) scaleX(1.55) scaleY(0.18) skewY(3deg);
-    clip-path: polygon(0% 8%, 100% 46%, 100% 54%, 0% 92%);
+    transform: translateX(calc((-100vw + 100%) * 0.5)) scaleX(1.48) scaleY(0.28) skewY(5deg);
+    clip-path: polygon(0% 4%, 100% 42%, 100% 58%, 0% 96%);
   }
   100% {
     transform-origin: left center;
@@ -150,7 +140,7 @@
 
 .animate-ribbon-sway {
   will-change: transform, clip-path;
-  animation: ribbonSway 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: ribbonSway 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 @keyframes signatureDraw {
