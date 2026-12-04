@@ -912,55 +912,108 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className={`inline-flex items-center gap-2.5 rounded-full border border-[#A63A00]/25 bg-[#2A0E00] px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-[#FFE2C2] shadow-md transition-all duration-300 hover:bg-[#FF6A00] sm:px-6 sm:py-3 sm:text-base ${
+            className={`relative z-50 inline-flex items-center gap-2 rounded-xl border border-[#A63A00]/25 bg-[#FF6A00] px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-[#FFE2C2] shadow-md transition-all duration-300 hover:bg-[#2A0E00] sm:px-5 sm:py-3 ${
               fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
             }`}
             style={fadeOut || !loading ? { animationDelay: '2800ms' } : undefined}
             aria-label="Toggle menu"
           >
             <span>{menuOpen ? 'Close' : 'Menu'}</span>
-            {menuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </nav>
 
-        {/* Full-screen Animated Menu Overlay */}
+        {/* Sliding Stairs Full-Screen Menu Overlay */}
         <div
-          className={`fixed inset-0 z-40 flex flex-col justify-center bg-[#FFE2C2]/95 px-8 backdrop-blur-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-16 lg:px-24 ${
-            menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+          className={`fixed inset-0 z-40 ${
+            menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
           }`}
         >
-          <ul className="flex flex-col gap-3 sm:gap-4">
-            {NAV_ITEMS.map((item, idx) => {
-              const isActive = activeNav === item.label;
-              return (
-                <li
-                  key={item.label}
-                  className="transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    transitionDelay: menuOpen ? `${idx * 55}ms` : '0ms',
-                    transform: menuOpen ? 'translateY(0px)' : 'translateY(28px)',
-                    opacity: menuOpen ? 1 : 0,
-                  }}
-                >
-                  <a
-                    href={item.href}
-                    onClick={() => {
-                      setActiveNav(item.label);
-                      setMenuOpen(false);
-                    }}
-                    className={`inline-flex items-center gap-4 font-display text-4xl tracking-wide transition-colors sm:text-6xl ${
-                      isActive ? 'text-[#FF6A00]' : 'text-[#2A0E00] hover:text-[#FF6A00]'
-                    }`}
+          {/* 5 Staggered Vertical Stair Columns */}
+          <div className="pointer-events-none absolute inset-0 grid grid-cols-5">
+            {[0, 1, 2, 3, 4].map((col) => (
+              <div
+                key={col}
+                className="h-full w-full bg-[#2A0E00] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  transitionDelay: menuOpen ? `${col * 55}ms` : `${(4 - col) * 45}ms`,
+                  transform: menuOpen ? 'scaleY(1)' : 'scaleY(0)',
+                  transformOrigin: menuOpen ? 'top' : 'bottom',
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Menu Content */}
+          <div
+            className={`relative z-10 flex h-full flex-col justify-between px-6 py-24 transition-opacity duration-300 sm:px-12 ${
+              menuOpen ? 'opacity-100 delay-200' : 'opacity-0 delay-0'
+            }`}
+          >
+            <div />
+
+            <ul className="w-full border-t border-[#FFE2C2]/20">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeNav === item.label;
+                return (
+                  <li
+                    key={item.label}
+                    className="group relative overflow-hidden border-b border-[#FFE2C2]/20"
                   >
-                    <span className="text-sm font-sans font-bold text-[#A63A00]">
-                      0{idx + 1}
-                    </span>
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+                    <a
+                      href={item.href}
+                      onClick={() => {
+                        setActiveNav(item.label);
+                        setMenuOpen(false);
+                      }}
+                      className={`block py-3 text-center font-display text-4xl tracking-wider transition-colors sm:py-4 sm:text-6xl ${
+                        isActive ? 'text-[#FF6A00]' : 'text-[#FFE2C2]'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+
+                    {/* Hover Marquee Strip */}
+                    <a
+                      href={item.href}
+                      onClick={() => {
+                        setActiveNav(item.label);
+                        setMenuOpen(false);
+                      }}
+                      className="absolute inset-0 flex items-center overflow-hidden bg-[#FF6A00] text-[#2A0E00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:scaleY(0)] group-hover:[transform:scaleY(1)]"
+                    >
+                      <div className="animate-marquee-left flex whitespace-nowrap font-display text-3xl tracking-wider sm:text-5xl">
+                        {Array.from({ length: 8 }, (_, i) => (
+                          <span key={i} className="mx-6">
+                            {item.label} • FAHAD •
+                          </span>
+                        ))}
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Bottom Social Circles */}
+            <div className="flex items-center justify-center gap-4 pt-6">
+              {[
+                { label: 'GH', href: 'https://github.com/fahadmb123' },
+                { label: 'LI', href: 'https://linkedin.com' },
+                { label: 'EM', href: 'mailto:hello@fahad.dev' },
+              ].map((soc) => (
+                <a
+                  key={soc.label}
+                  href={soc.href}
+                  target={soc.label === 'EM' ? undefined : '_blank'}
+                  rel={soc.label === 'EM' ? undefined : 'noreferrer'}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFE2C2]/40 text-xs font-bold text-[#FFE2C2] transition hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#2A0E00]"
+                >
+                  {soc.label}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
