@@ -281,6 +281,7 @@ export default function App() {
           <ul
             className={`hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
               }`}
+            style={fadeOut || !loading ? { animationDelay: '1200ms' } : undefined}
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.label;
@@ -306,6 +307,7 @@ export default function App() {
           <div
             className={`hidden md:block ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
               }`}
+            style={fadeOut || !loading ? { animationDelay: '1200ms' } : undefined}
           >
             <a
               href="#contact"
