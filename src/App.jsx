@@ -515,40 +515,6 @@ export default function App() {
       heroEl.style.transform = `translate3d(${cachedDx * progress}px, ${cachedDy * progress}px, 0)`;
     };
 
-    let isSnapping = false;
-    const handleWheel = (e) => {
-      if (isSnapping) {
-        e.preventDefault();
-        return;
-      }
-      const aboutSection = document.getElementById('about');
-      if (!aboutSection) return;
-      const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY - 40;
-
-      if (window.scrollY < 80 && e.deltaY > 5) {
-        e.preventDefault();
-        isSnapping = true;
-        lenis.scrollTo(aboutSection, {
-          duration: 1.1,
-          offset: -40,
-          lock: true,
-          onComplete: () => {
-            isSnapping = false;
-          },
-        });
-      } else if (window.scrollY >= 80 && window.scrollY <= aboutTop + 140 && e.deltaY < -5) {
-        e.preventDefault();
-        isSnapping = true;
-        lenis.scrollTo(0, {
-          duration: 1.1,
-          lock: true,
-          onComplete: () => {
-            isSnapping = false;
-          },
-        });
-      }
-    };
-
     const handleResize = () => {
       measureFahadPositions();
       updateFahadScroll();
@@ -558,11 +524,9 @@ export default function App() {
     updateFahadScroll();
 
     lenis.on('scroll', updateFahadScroll);
-    window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('resize', handleResize);
 
     return () => {
-      window.removeEventListener('wheel', handleWheel);
       window.removeEventListener('resize', handleResize);
       lenis.destroy();
     };
