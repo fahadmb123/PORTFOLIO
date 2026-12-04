@@ -176,6 +176,150 @@ const NAV_ITEMS = [
 const GLASS_CARD =
   'rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/55 backdrop-blur-2xl shadow-[0_10px_36px_rgba(90,31,0,0.08)] transition duration-300 hover:border-[#FF6A00]/60 hover:bg-[#FFB36B]/30';
 
+// 5-keyframe SVG Bézier shapes (viewBox 0 0 1000 100) for true liquid macOS Genie morphing
+// Each shape is a closed loop of 4 cubic Bézier segments: [x0,y0, cx1,cy1,cx2,cy2,x1,y1, ...]
+const GENIE_FRAMES = [
+  // 0: Resting Left (rounded pill on left)
+  { xL: 16, xR: 276, yTL: 8, yTR: 8, yBL: 92, yBR: 92, cL: 16, cR: 276, textX: 14.6, textOp: 1 },
+  // 1: The Pinch (left full & rounded, right pulls out into thin teardrop tail)
+  { xL: 16, xR: 580, yTL: 8, yTR: 43, yBL: 92, yBR: 57, cL: 16, cR: 420, textX: 16, textOp: 0.65 },
+  // 2: Fluid Mid-Travel (curved organic wave/funnel across middle)
+  { xL: 240, xR: 760, yTL: 26, yTR: 26, yBL: 74, yBR: 74, cL: 420, cR: 580, textX: 50, textOp: 0.5 },
+  // 3: The Expansion / Bloom (right blooms into full bulb, thin tail pulls in on left)
+  { xL: 420, xR: 984, yTL: 43, yTR: 8, yBL: 57, yBR: 92, cL: 580, cR: 984, textX: 84, textOp: 0.65 },
+  // 4: Resting Right (rounded pill on right)
+  { xL: 724, xR: 984, yTL: 8, yTR: 8, yBL: 92, yBR: 92, cL: 724, cR: 984, textX: 85.4, textOp: 1 },
+];
+
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function cubicBezierEase(t) {
+  // Approximate cubic-bezier(0.22, 1, 0.36, 1)
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function buildGeniePath(f) {
+  const { xL, xR, yTL, yTR, yBL, yBR, cL, cR } = f;
+  const rL = Math.min(28, (yBL - yTL) * 0.42);
+  const rR = Math.min(28, (yBR - yTR) * 0.42);
+  const midX = (cL + cR) / 2;
+  return [
+    `M ${xL + rL} ${yTL}`,
+    `C ${midX} ${yTL}, ${midX} ${yTR}, ${xR - rR} ${yTR}`,
+    `Q ${xR} ${yTR} ${xR} ${(yTR + yBR) / 2}`,
+    `Q ${xR} ${yBR} ${xR - rR} ${yBR}`,
+    `C ${midX} ${yBR}, ${midX} ${yBL}, ${xL + rL} ${yBL}`,
+    `Q ${xL} ${yBL} ${xL} ${(yTL + yBL) / 2}`,
+    `Q ${xL} ${yTL} ${xL + rL} ${yTL}`,
+    'Z',
+  ].join(' ');
+}
+
+function GenieRibbon({ label, delayMs = 0 }) {
+  const pathRef = useRef(null);
+  const textRef = useRef(null);
+
+  useEffect(() => {
+    let rafId;
+    const holdMs = 1300;
+    const morphMs = 1150;
+    const cycleMs = (holdMs + morphMs) * 2;
+    const start = performance.now() - delayMs;
+
+    const tick = (now) => {
+      const elapsed = (((now - start) % cycleMs) + cycleMs) % cycleMs;
+      let frame;
+
+      if (elapsed < holdMs) {
+        frame = GENIE_FRAMES[0];
+      } else if (elapsed < holdMs + morphMs) {
+        const rawT = (elapsed - holdMs) / morphMs;
+        const eased = cubicBezierEase(rawT);
+        const scaled = eased * 4;
+        const idx = Math.min(3, Math.floor(scaled));
+        const localT = scaled - idx;
+        const a = GENIE_FRAMES[idx];
+        const b = GENIE_FRAMES[idx + 1];
+        frame = {
+          xL: lerp(a.xL, b.xL, localT),
+          xR: lerp(a.xR, b.xR, localT),
+          yTL: lerp(a.yTL, b.yTL, localT),
+          yTR: lerp(a.yTR, b.yTR, localT),
+          yBL: lerp(a.yBL, b.yBL, localT),
+          yBR: lerp(a.yBR, b.yBR, localT),
+          cL: lerp(a.cL, b.cL, localT),
+          cR: lerp(a.cR, b.cR, localT),
+          textX: lerp(a.textX, b.textX, localT),
+          textOp: lerp(a.textOp, b.textOp, localT),
+        };
+      } else if (elapsed < holdMs * 2 + morphMs) {
+        frame = GENIE_FRAMES[4];
+      } else {
+        const rawT = (elapsed - (holdMs * 2 + morphMs)) / morphMs;
+        const eased = cubicBezierEase(rawT);
+        const scaled = (1 - eased) * 4;
+        const idx = Math.min(3, Math.floor(scaled));
+        const localT = scaled - idx;
+        const a = GENIE_FRAMES[idx];
+        const b = GENIE_FRAMES[idx + 1];
+        frame = {
+          xL: lerp(a.xL, b.xL, localT),
+          xR: lerp(a.xR, b.xR, localT),
+          yTL: lerp(a.yTL, b.yTL, localT),
+          yTR: lerp(a.yTR, b.yTR, localT),
+          yBL: lerp(a.yBL, b.yBL, localT),
+          yBR: lerp(a.yBR, b.yBR, localT),
+          cL: lerp(a.cL, b.cL, localT),
+          cR: lerp(a.cR, b.cR, localT),
+          textX: lerp(a.textX, b.textX, localT),
+          textOp: lerp(a.textOp, b.textOp, localT),
+        };
+      }
+
+      if (pathRef.current) {
+        pathRef.current.setAttribute('d', buildGeniePath(frame));
+      }
+      if (textRef.current) {
+        textRef.current.style.left = `${frame.textX}%`;
+        textRef.current.style.opacity = `${frame.textOp}`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [delayMs]);
+
+  return (
+    <div className="pointer-events-none absolute inset-y-2 inset-x-0 z-20 overflow-hidden">
+      <svg
+        viewBox="0 0 1000 100"
+        preserveAspectRatio="none"
+        className="h-full w-full drop-shadow-[0_8px_24px_rgba(166,58,0,0.35)]"
+      >
+        <defs>
+          <linearGradient id="genie-ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FF6A00" stopOpacity="0.94" />
+            <stop offset="50%" stopColor="#FF7A1A" stopOpacity="0.96" />
+            <stop offset="100%" stopColor="#A63A00" stopOpacity="0.94" />
+          </linearGradient>
+        </defs>
+        <path ref={pathRef} d={buildGeniePath(GENIE_FRAMES[0])} fill="url(#genie-ribbon-grad)" />
+      </svg>
+      <span
+        ref={textRef}
+        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-xl tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-2xl"
+        style={{ left: '14.6%', opacity: 1 }}
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
+
 function FahadSignature({ className = '', animated = false, svgRef = null, style = undefined }) {
   return (
     <svg
@@ -444,25 +588,8 @@ export default function App() {
             {STACK.map((group, groupIdx) => (
               <div key={group.name} className="relative overflow-hidden">
                 <div className="relative overflow-hidden py-2">
-                  {/* Angled Category Overlay gliding smoothly right-to-left and back */}
-                  <div
-                    className="animate-ribbon-sway pointer-events-none absolute inset-y-2 right-0 z-20 flex items-center justify-center overflow-hidden bg-gradient-to-l from-[#FF6A00] via-[#FF6A00]/95 to-[#FF6A00]/80 px-14 backdrop-blur-md sm:px-20"
-                    style={{
-                      clipPath: 'polygon(24% 0, 100% 0, 100% 100%, 0% 100%)',
-                      animationDelay: `-${groupIdx * 1.6}s`,
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="animate-ribbon-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFE2C2]/35 to-transparent"
-                    />
-                    <span
-                      className="animate-ribbon-text relative z-10 font-display text-2xl tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-3xl"
-                      style={{ animationDelay: `-${groupIdx * 1.6}s` }}
-                    >
-                      {group.name}
-                    </span>
-                  </div>
+                  {/* Liquid SVG Bézier Genie Ribbon */}
+                  <GenieRibbon label={group.name} delayMs={groupIdx * 700} />
 
                   <div
                     className={`gap-3 hover:[animation-play-state:paused] ${groupIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
