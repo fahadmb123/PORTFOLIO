@@ -641,7 +641,7 @@ export default function App() {
 
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
-      targetProgress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
+      targetProgress = scrollY > 40 ? 1 : 0;
     };
 
     const tickFahad = () => {
