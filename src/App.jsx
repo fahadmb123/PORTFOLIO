@@ -587,6 +587,8 @@ export default function App() {
   const loaderLogoRef = useRef(null);
   const heroFahadRef = useRef(null);
   const aboutFahadRef = useRef(null);
+  const heroAvatarRef = useRef(null);
+  const aboutAvatarRef = useRef(null);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -597,23 +599,40 @@ export default function App() {
 
     let cachedDx = 0;
     let cachedDy = 0;
+    let cachedAvatarDx = 0;
+    let cachedAvatarDy = 0;
+    let cachedAvatarScale = 1;
     let cachedEndScroll = 400;
 
     const measureFahadPositions = () => {
       const heroEl = heroFahadRef.current;
       const aboutEl = aboutFahadRef.current;
-      if (!heroEl || !aboutEl) return;
+      if (heroEl && aboutEl) {
+        const prevTransform = heroEl.style.transform;
+        heroEl.style.transform = 'translate3d(0px, 0px, 0px)';
+        const heroRect = heroEl.getBoundingClientRect();
+        const aboutRect = aboutEl.getBoundingClientRect();
+        heroEl.style.transform = prevTransform;
 
-      const prevTransform = heroEl.style.transform;
-      heroEl.style.transform = 'translate3d(0px, 0px, 0px)';
-      const heroRect = heroEl.getBoundingClientRect();
-      const aboutRect = aboutEl.getBoundingClientRect();
-      heroEl.style.transform = prevTransform;
+        cachedDx = aboutRect.left - heroRect.left;
+        cachedDy = aboutRect.top - heroRect.top;
+        const aboutDocTop = aboutRect.top + window.scrollY;
+        cachedEndScroll = Math.max(200, aboutDocTop - window.innerHeight * 0.35);
+      }
 
-      cachedDx = aboutRect.left - heroRect.left;
-      cachedDy = aboutRect.top - heroRect.top;
-      const aboutDocTop = aboutRect.top + window.scrollY;
-      cachedEndScroll = Math.max(200, aboutDocTop - window.innerHeight * 0.35);
+      const heroAv = heroAvatarRef.current;
+      const aboutAv = aboutAvatarRef.current;
+      if (heroAv && aboutAv) {
+        const prevAvTransform = heroAv.style.transform;
+        heroAv.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
+        const hRect = heroAv.getBoundingClientRect();
+        const aRect = aboutAv.getBoundingClientRect();
+        heroAv.style.transform = prevAvTransform;
+
+        cachedAvatarDx = aRect.left + aRect.width / 2 - (hRect.left + hRect.width / 2);
+        cachedAvatarDy = aRect.top + aRect.height / 2 - (hRect.top + hRect.height / 2);
+        cachedAvatarScale = hRect.height > 0 ? aRect.height / hRect.height : 1;
+      }
     };
 
     let targetProgress = 0;
@@ -626,14 +645,22 @@ export default function App() {
     };
 
     const tickFahad = () => {
+      currentProgress += (targetProgress - currentProgress) * 0.12;
+      if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+        currentProgress = targetProgress;
+      }
+
       const heroEl = heroFahadRef.current;
       if (heroEl) {
-        currentProgress += (targetProgress - currentProgress) * 0.12;
-        if (Math.abs(targetProgress - currentProgress) < 0.0005) {
-          currentProgress = targetProgress;
-        }
         heroEl.style.transform = `translate3d(${cachedDx * currentProgress}px, ${cachedDy * currentProgress}px, 0)`;
       }
+
+      const heroAv = heroAvatarRef.current;
+      if (heroAv) {
+        const s = 1 + (cachedAvatarScale - 1) * currentProgress;
+        heroAv.style.transform = `translate3d(${cachedAvatarDx * currentProgress}px, ${cachedAvatarDy * currentProgress}px, 0) scale(${s})`;
+      }
+
       fahadRafId = requestAnimationFrame(tickFahad);
     };
 
@@ -800,17 +827,22 @@ export default function App() {
                   DEVELOPER
                 </h1>
               </div>
-              <img
-                src={avatarImg}
-                alt="Fahad — Full Stack Developer"
-                className={`pointer-events-none absolute -bottom-12 z-20 h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] sm:-bottom-16 ${
-                  fadeOut || !loading ? 'animate-person-rise' : ''
-                }`}
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                }}
-              />
+              <div
+                ref={heroAvatarRef}
+                className="pointer-events-none absolute -bottom-12 z-20 will-change-transform sm:-bottom-16"
+              >
+                <img
+                  src={avatarImg}
+                  alt="Fahad — Full Stack Developer"
+                  className={`h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] ${
+                    fadeOut || !loading ? 'animate-person-rise' : ''
+                  }`}
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  }}
+                />
+              </div>
               <div className="mt-20 flex w-full justify-end pr-2 sm:mt-28 sm:pr-8 lg:mt-32">
                 <div ref={heroFahadRef} className="relative z-30 will-change-transform">
                   <span
@@ -878,13 +910,11 @@ export default function App() {
               <div className="relative flex items-end justify-center px-6 pt-2">
                 <div className="pointer-events-none absolute inset-0 m-auto h-56 w-56 rounded-full bg-[#FF6A00]/20 blur-3xl" />
                 <img
+                  ref={aboutAvatarRef}
                   src={avatarImg}
-                  alt="Fahad — Full Stack Developer"
-                  className="relative z-10 h-80 w-auto object-contain drop-shadow-[0_18px_32px_rgba(42,14,0,0.22)] sm:h-96 lg:h-[430px]"
-                  style={{
-                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  }}
+                  alt=""
+                  aria-hidden="true"
+                  className="invisible relative z-10 h-80 w-auto object-contain sm:h-96 lg:h-[430px]"
                 />
               </div>
 
