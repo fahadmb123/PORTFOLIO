@@ -831,7 +831,7 @@ export default function App() {
                 <img
                   src={avatarImg}
                   alt="Fahad — Full Stack Developer"
-                  className="relative z-10 h-64 w-auto object-contain drop-shadow-[0_18px_32px_rgba(42,14,0,0.22)] sm:h-72"
+                  className="relative z-10 h-80 w-auto object-contain drop-shadow-[0_18px_32px_rgba(42,14,0,0.22)] sm:h-96 lg:h-[430px]"
                   style={{
                     maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
                     WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
