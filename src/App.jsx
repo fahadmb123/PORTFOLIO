@@ -1411,15 +1411,15 @@ export default function App() {
             </h2>
           </div>
 
-          {/* Main Big Projects (Sliding Row + Hover Marquee Style) */}
-          <div className="mt-12 border-t border-[#A63A00]/20">
+          {/* Main Big Projects (Full-Bleed Sliding Row + Hover Marquee Style) */}
+          <div className="-mx-6 mt-12 border-t border-[#A63A00]/20 sm:-mx-10 lg:-mx-16">
             {MAIN_PROJECTS.map((project) => (
               <a
                 key={project.title}
                 href={project.link}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative block overflow-hidden border-b border-[#A63A00]/20 py-8 transition-colors sm:py-10"
+                className="group relative block overflow-hidden border-b border-[#A63A00]/20 px-6 py-8 transition-colors sm:px-10 sm:py-10 lg:px-16"
               >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
