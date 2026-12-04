@@ -147,6 +147,22 @@
   animation: ribbonSway 7s linear infinite;
 }
 
+@keyframes ribbonTypeFlow {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ribbon-type-flow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ribbonTypeFlow 18s linear infinite;
+}
+
 @keyframes ribbonTextSoften {
   0%, 18%, 50%, 68%, 100% {
     opacity: 1;

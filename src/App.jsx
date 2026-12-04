@@ -318,6 +318,43 @@ function GenieRibbon({ label, delayMs = 0 }) {
   );
 }
 
+function RibbonType({ text = 'FULL STACK DEVELOPER • MERN STACK • UI ARCHITECTURE • ' }) {
+  const repeated = Array.from({ length: 8 }, () => text).join('');
+  return (
+    <div className="relative -mx-6 my-8 overflow-hidden py-10 sm:-mx-10 lg:-mx-16" style={{ perspective: '900px' }}>
+      {/* Back Ribbon (tilted opposite) */}
+      <div
+        className="w-[115%] -ml-[7.5%] border-y border-[#FFE2C2]/20 bg-gradient-to-r from-[#5A1F00] via-[#A63A00] to-[#5A1F00] py-3 opacity-85 shadow-lg"
+        style={{ transform: 'rotate(-2.5deg) rotateX(18deg)' }}
+      >
+        <div className="animate-ribbon-type-flow" style={{ animationDirection: 'reverse' }}>
+          <span className="font-display text-2xl tracking-widest text-[#FFE2C2]/80 sm:text-4xl">
+            {repeated}
+          </span>
+          <span className="font-display text-2xl tracking-widest text-[#FFE2C2]/80 sm:text-4xl">
+            {repeated}
+          </span>
+        </div>
+      </div>
+
+      {/* Front Satin Ribbon */}
+      <div
+        className="-mt-6 w-[115%] -ml-[7.5%] border-y border-[#FFE2C2]/30 bg-gradient-to-r from-[#FF6A00] via-[#FFB36B] to-[#FF6A00] py-3.5 shadow-[0_14px_35px_rgba(42,14,0,0.28)]"
+        style={{ transform: 'rotate(2deg) rotateX(-14deg)' }}
+      >
+        <div className="animate-ribbon-type-flow">
+          <span className="font-display text-2xl tracking-widest text-[#2A0E00] sm:text-4xl">
+            {repeated}
+          </span>
+          <span className="font-display text-2xl tracking-widest text-[#2A0E00] sm:text-4xl">
+            {repeated}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SkillDepthCard({ item, skillMeta }) {
   const cardRef = useRef(null);
   const glowRef = useRef(null);
@@ -792,6 +829,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <RibbonType />
 
         {/* Work */}
         <section id="work" className="py-16">
