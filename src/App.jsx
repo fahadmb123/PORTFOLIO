@@ -493,7 +493,7 @@ export default function App() {
         <section id="hero" className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center py-8">
           <div className="flex w-full flex-col items-center p-2 text-center sm:p-4 lg:p-6">
             <div
-              className="relative -mt-10 mb-4 flex w-full items-center justify-center pt-10 pb-24"
+              className="relative -mt-10 mb-4 flex w-full flex-col items-center justify-center pt-10 pb-24"
               style={{ clipPath: 'inset(-100% 0 0 0)' }}
             >
               {/* Giant Headline rising from the bottom line */}
@@ -503,6 +503,15 @@ export default function App() {
               >
                 DEVELOPER
               </h1>
+              <div
+                className={`mt-6 flex w-full justify-end pr-2 sm:pr-8 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                  }`}
+                style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
+              >
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#5A1F00] sm:text-sm">
+                  Hi, I&apos;m Fahad
+                </span>
+              </div>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
