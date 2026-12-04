@@ -909,74 +909,59 @@ export default function App() {
             <FahadSignature className="h-16 w-auto sm:h-20" />
           </a>
 
-          <ul
-            className={`hidden items-center gap-4 text-lg font-bold sm:text-xl md:flex ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
-              }`}
-            style={fadeOut || !loading ? { animationDelay: '2800ms' } : undefined}
-          >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeNav === item.label;
-              return (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    onClick={() => setActiveNav(item.label)}
-                    className={
-                      isActive
-                        ? 'inline-flex items-center gap-2 rounded-full border border-[#2A0E00]/25 bg-[#2A0E00] px-5 py-2 text-[#FFE2C2] transition'
-                        : 'inline-flex items-center px-3 py-2 text-[#5A1F00] transition hover:text-[#FF6A00]'
-                    }
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div
-            className={`hidden md:block ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
-              }`}
-            style={fadeOut || !loading ? { animationDelay: '2800ms' } : undefined}
-          >
-            <a
-              href="#contact"
-              className="rounded-full border border-[#A63A00]/25 bg-[#FFB36B]/35 px-7 py-3 text-lg font-bold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#FFE2C2]"
-            >
-              Resume
-            </a>
-          </div>
-
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-lg p-2 text-[#5A1F00] hover:bg-[#FFB36B]/35 hover:text-[#2A0E00] md:hidden"
+            className={`inline-flex items-center gap-2.5 rounded-full border border-[#A63A00]/25 bg-[#2A0E00] px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-[#FFE2C2] shadow-md transition-all duration-300 hover:bg-[#FF6A00] sm:px-6 sm:py-3 sm:text-base ${
+              fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
+            }`}
+            style={fadeOut || !loading ? { animationDelay: '2800ms' } : undefined}
             aria-label="Toggle menu"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <span>{menuOpen ? 'Close' : 'Menu'}</span>
+            {menuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
           </button>
         </nav>
 
-        {menuOpen && (
-          <div className="border-t border-[#A63A00]/15 bg-[#FFE2C2]/90 px-6 py-4 backdrop-blur-2xl md:hidden">
-            <ul className="flex flex-col gap-3 text-base font-bold text-[#2A0E00]">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.label}>
+        {/* Full-screen Animated Menu Overlay */}
+        <div
+          className={`fixed inset-0 z-40 flex flex-col justify-center bg-[#FFE2C2]/95 px-8 backdrop-blur-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-16 lg:px-24 ${
+            menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+        >
+          <ul className="flex flex-col gap-3 sm:gap-4">
+            {NAV_ITEMS.map((item, idx) => {
+              const isActive = activeNav === item.label;
+              return (
+                <li
+                  key={item.label}
+                  className="transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    transitionDelay: menuOpen ? `${idx * 55}ms` : '0ms',
+                    transform: menuOpen ? 'translateY(0px)' : 'translateY(28px)',
+                    opacity: menuOpen ? 1 : 0,
+                  }}
+                >
                   <a
                     href={item.href}
                     onClick={() => {
                       setActiveNav(item.label);
                       setMenuOpen(false);
                     }}
-                    className="inline-flex items-center gap-2"
+                    className={`inline-flex items-center gap-4 font-display text-4xl tracking-wide transition-colors sm:text-6xl ${
+                      isActive ? 'text-[#FF6A00]' : 'text-[#2A0E00] hover:text-[#FF6A00]'
+                    }`}
                   >
+                    <span className="text-sm font-sans font-bold text-[#A63A00]">
+                      0{idx + 1}
+                    </span>
                     {item.label}
                   </a>
                 </li>
-              ))}
-            </ul>
-          </div>
-        )}
+              );
+            })}
+          </ul>
+        </div>
       </header>
 
       <main className="w-full px-6 pt-24 sm:px-10 sm:pt-28 lg:px-16">
