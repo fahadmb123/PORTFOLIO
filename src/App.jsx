@@ -621,7 +621,7 @@ export default function App() {
       })
       .catch(() => {});
 
-    fetch('https://api.github.com/users/fahadmb123/repos?sort=updated&per_page=4')
+    fetch('https://api.github.com/users/fahadmb123/repos?sort=updated&per_page=6')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data)) setGithubRepos(data);
@@ -1164,7 +1164,7 @@ export default function App() {
             )}
 
             {githubRepos.length > 0 && (
-              <div className="grid gap-4 border-t border-[#A63A00]/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-4 border-t border-[#A63A00]/15 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                 {githubRepos.map((repo) => (
                   <a
                     key={repo.id}
