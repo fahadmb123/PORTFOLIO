@@ -112,16 +112,16 @@
 
 @keyframes ribbonSway {
   0%, 100% {
-    transform: translateX(0px);
+    transform: translateX(0%);
   }
   50% {
-    transform: translateX(-14px);
+    transform: translateX(calc(-100vw + 100% + 4rem));
   }
 }
 
 .animate-ribbon-sway {
   will-change: transform;
-  animation: ribbonSway 5s ease-in-out infinite;
+  animation: ribbonSway 10s ease-in-out infinite;
 }
 
 @keyframes signatureDraw {

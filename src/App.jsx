@@ -444,9 +444,9 @@ export default function App() {
             {STACK.map((group, groupIdx) => (
               <div key={group.name} className="relative overflow-hidden">
                 <div className="relative overflow-hidden py-2">
-                  {/* Angled Category Overlay on the Right Edge */}
+                  {/* Angled Category Overlay gliding smoothly right-to-left and back */}
                   <div
-                    className="animate-ribbon-sway pointer-events-none absolute inset-y-2 -right-4 z-20 flex items-center justify-end overflow-hidden bg-gradient-to-l from-[#FF6A00] via-[#FF6A00]/95 to-[#FF6A00]/80 pl-16 pr-10 backdrop-blur-md sm:pl-24 sm:pr-12"
+                    className="animate-ribbon-sway pointer-events-none absolute inset-y-2 right-0 z-20 flex items-center justify-end overflow-hidden bg-gradient-to-l from-[#FF6A00] via-[#FF6A00]/95 to-[#FF6A00]/80 pl-16 pr-6 backdrop-blur-md sm:pl-24 sm:pr-8"
                     style={{ clipPath: 'polygon(24% 0, 100% 0, 100% 100%, 0% 100%)' }}
                   >
                     <span
