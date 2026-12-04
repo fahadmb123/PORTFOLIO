@@ -690,17 +690,32 @@ export default function App() {
 
     let targetProgress = 0;
     let currentProgress = 0;
+    let springVel = 0;
     let fahadRafId;
 
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
-      targetProgress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
+      const raw = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
+      // Magnetic pull: once past 72%, snap magnetically to 1; below 15%, snap to 0
+      if (raw >= 0.72) {
+        targetProgress = 1;
+      } else if (raw <= 0.15) {
+        targetProgress = 0;
+      } else {
+        targetProgress = raw;
+      }
     };
 
     const tickFahad = () => {
-      currentProgress += (targetProgress - currentProgress) * 0.14;
-      if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+      const stiffness = 0.085;
+      const damping = 0.74;
+      const force = (targetProgress - currentProgress) * stiffness;
+      springVel = (springVel + force) * damping;
+      currentProgress += springVel;
+
+      if (Math.abs(targetProgress - currentProgress) < 0.0005 && Math.abs(springVel) < 0.0005) {
         currentProgress = targetProgress;
+        springVel = 0;
       }
 
       const landed = currentProgress >= 0.98;
