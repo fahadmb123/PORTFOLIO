@@ -180,7 +180,7 @@ const GLASS_CARD =
 // Resting states match the full-height angled/sloped ribbon shape
 const GENIE_FRAMES = [
   // 0: Resting Left (full-height ribbon with angled right slope)
-  { xTL: 0, xTR: 50, xBL: 0, xBR: 75, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 3.0, textOp: 1 },
+  { xTL: 0, xTR: 32, xBL: 0, xBR: 50, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 2.0, textOp: 1 },
   // 1: The Pinch (left stays full-height, right pulls out into thin teardrop tail)
   { xTL: 0, xTR: 580, xBL: 0, xBR: 580, yTL: 0, yTR: 43, yBL: 100, yBR: 57, textX: 14, textOp: 0.65 },
   // 2: Fluid Mid-Travel (curved organic wave/funnel across middle)
@@ -188,7 +188,7 @@ const GENIE_FRAMES = [
   // 3: The Expansion / Bloom (right blooms into full-height ribbon, thin tail pulls in on left)
   { xTL: 420, xTR: 1000, xBL: 420, xBR: 1000, yTL: 43, yTR: 0, yBL: 57, yBR: 100, textX: 86, textOp: 0.65 },
   // 4: Resting Right (full-height ribbon with angled left slope)
-  { xTL: 950, xTR: 1000, xBL: 925, xBR: 1000, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 97.0, textOp: 1 },
+  { xTL: 968, xTR: 1000, xBL: 950, xBR: 1000, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 98.0, textOp: 1 },
 ];
 
 function lerp(a, b, t) {
@@ -307,8 +307,8 @@ function GenieRibbon({ label, delayMs = 0 }) {
       </svg>
       <span
         ref={textRef}
-        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-base tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-lg"
-        style={{ left: '3.0%', opacity: 1 }}
+        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-xs tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-sm"
+        style={{ left: '2.0%', opacity: 1 }}
       >
         {label}
       </span>
