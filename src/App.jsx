@@ -446,10 +446,14 @@ export default function App() {
                 <div className="relative overflow-hidden py-2">
                   {/* Angled Category Overlay on the Right Edge */}
                   <div
-                    className="pointer-events-none absolute inset-y-2 right-0 z-20 flex items-center justify-end bg-gradient-to-l from-[#FF6A00] via-[#FF6A00]/95 to-[#FF6A00]/80 pl-16 pr-6 backdrop-blur-md sm:pl-24 sm:pr-8"
+                    className="pointer-events-none absolute inset-y-2 right-0 z-20 flex items-center justify-end overflow-hidden bg-gradient-to-l from-[#FF6A00] via-[#FF6A00]/95 to-[#FF6A00]/80 pl-16 pr-6 backdrop-blur-md sm:pl-24 sm:pr-8"
                     style={{ clipPath: 'polygon(24% 0, 100% 0, 100% 100%, 0% 100%)' }}
                   >
-                    <span className="font-display text-2xl tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-3xl">
+                    <span
+                      aria-hidden="true"
+                      className="animate-ribbon-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFE2C2]/35 to-transparent"
+                    />
+                    <span className="relative z-10 font-display text-2xl tracking-wide text-[#FFE2C2] drop-shadow-sm sm:text-3xl">
                       {group.name}
                     </span>
                   </div>

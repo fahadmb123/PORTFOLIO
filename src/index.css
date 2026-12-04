@@ -96,6 +96,20 @@
   animation: marqueeRight 32s linear infinite;
 }
 
+@keyframes ribbonShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  50%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-ribbon-shimmer {
+  will-change: transform;
+  animation: ribbonShimmer 4s ease-in-out infinite;
+}
+
 @keyframes signatureDraw {
   0% {
     stroke-dashoffset: 1;
