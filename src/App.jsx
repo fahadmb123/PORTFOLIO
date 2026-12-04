@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Lenis from 'lenis';
 import avatarImg from './assets/avatar.png';
 import {
@@ -363,19 +364,22 @@ function HoverPreview({ children, image, alt = 'Preview' }) {
       className="relative inline-block cursor-pointer"
     >
       <span>{children}</span>
-      <span
-        ref={cardRef}
-        aria-hidden="true"
-        className={`pointer-events-none fixed z-50 w-52 overflow-hidden rounded-2xl border border-[#FFE2C2]/40 bg-[#FFE2C2]/90 p-1.5 shadow-[0_20px_50px_rgba(42,14,0,0.3)] backdrop-blur-xl transition-opacity duration-300 sm:w-64 ${
-          hovered ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        <img
-          src={image}
-          alt={alt}
-          className="h-auto w-full rounded-xl object-contain"
-        />
-      </span>
+      {createPortal(
+        <span
+          ref={cardRef}
+          aria-hidden="true"
+          className={`pointer-events-none fixed z-[9999] w-52 overflow-hidden rounded-2xl border border-[#FFE2C2]/40 bg-[#FFE2C2]/90 p-1.5 shadow-[0_20px_50px_rgba(42,14,0,0.3)] backdrop-blur-xl transition-opacity duration-300 sm:w-64 ${
+            hovered ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <img
+            src={image}
+            alt={alt}
+            className="h-auto w-full rounded-xl object-contain"
+          />
+        </span>,
+        document.body
+      )}
     </span>
   );
 }
