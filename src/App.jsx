@@ -296,7 +296,7 @@ function GenieRibbon({ label, delayMs = 0 }) {
       <svg
         viewBox="0 0 1000 100"
         preserveAspectRatio="none"
-        className="h-full w-full drop-shadow-[0_8px_24px_rgba(166,58,0,0.35)]"
+        className="h-full w-full"
       >
         <defs>
           <linearGradient id="genie-ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -357,7 +357,7 @@ function SkillDepthCard({ item, skillMeta }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative flex h-48 w-40 shrink-0 cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/70 p-5 text-center text-sm font-semibold text-[#2A0E00] shadow-sm backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 ease-out hover:border-[#FF6A00] hover:shadow-[0_22px_45px_rgba(42,14,0,0.22)] sm:h-60 sm:w-52 sm:text-base"
+      className="group relative flex h-48 w-40 shrink-0 cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/85 p-5 text-center text-sm font-semibold text-[#2A0E00] shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:border-[#FF6A00] hover:shadow-[0_22px_45px_rgba(42,14,0,0.22)] sm:h-60 sm:w-52 sm:text-base"
       style={{ transformStyle: 'preserve-3d' }}
     >
       <div
@@ -743,9 +743,10 @@ export default function App() {
               const spot = e.currentTarget.querySelector('[data-stack-spotlight]');
               if (!spot) return;
               const rect = e.currentTarget.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
               spot.style.opacity = '1';
-              spot.style.left = `${e.clientX - rect.left}px`;
-              spot.style.top = `${e.clientY - rect.top}px`;
+              spot.style.transform = `translate3d(${x - 280}px, ${y - 280}px, 0)`;
             }}
             onMouseLeave={(e) => {
               const spot = e.currentTarget.querySelector('[data-stack-spotlight]');
@@ -756,7 +757,7 @@ export default function App() {
             <div
               data-stack-spotlight
               aria-hidden="true"
-              className="pointer-events-none absolute z-10 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-3xl opacity-0 blur-3xl transition-opacity duration-300"
+              className="pointer-events-none absolute top-0 left-0 z-10 h-[560px] w-[560px] rounded-3xl opacity-0 blur-3xl transition-opacity duration-300 will-change-transform"
               style={{
                 background:
                   'linear-gradient(135deg, rgba(255, 204, 0, 0.35), rgba(255, 106, 0, 0.32), rgba(200, 16, 46, 0.3))',
