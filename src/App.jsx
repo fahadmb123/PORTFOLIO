@@ -919,7 +919,6 @@ export default function App() {
             aria-label="Toggle menu"
           >
             <span>{menuOpen ? 'Close' : 'Menu'}</span>
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </nav>
 
