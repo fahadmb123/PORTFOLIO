@@ -1138,68 +1138,6 @@ export default function App() {
               </div>
             </div>
           </div>
-          {/* Big Project Image Showcase (FramePeel Hover Reveal) */}
-          <div className="mt-14">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Visual Showcase
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
-                const maskId = `frame-peel-mask-${idx}`;
-                return (
-                  <a
-                    key={project.title}
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group relative h-80 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[420px]"
-                  >
-                    {/* Default Minimal Cover */}
-                    <div className="absolute inset-0 flex items-end p-6">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                          {project.category}
-                        </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
-                          {project.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    {/* SVG Zigzag Scribble Mask Reveal (exact FramePeel effect) */}
-                    <svg
-                      viewBox="0 0 400 400"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    >
-                      <defs>
-                        <mask id={maskId}>
-                          <rect width="400" height="400" fill="black" />
-                          <path
-                            pathLength="1"
-                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 320 440"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="125"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="frame-peel-stroke"
-                          />
-                        </mask>
-                      </defs>
-                      <image
-                        href={idx % 2 === 0 ? heroImg : avatarImg}
-                        width="400"
-                        height="400"
-                        preserveAspectRatio="xMidYMid slice"
-                        mask={`url(#${maskId})`}
-                      />
-                    </svg>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
         </section>
 
         {/* About (Sticky Pinned Reading) */}
@@ -1307,68 +1245,6 @@ export default function App() {
               </div>
             </div>
           </div>
-          </div>
-          {/* Big Project Image Showcase (FramePeel Hover Reveal) */}
-          <div className="mt-14">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Visual Showcase
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
-                const maskId = `frame-peel-mask-${idx}`;
-                return (
-                  <a
-                    key={project.title}
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group relative h-80 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[420px]"
-                  >
-                    {/* Default Minimal Cover */}
-                    <div className="absolute inset-0 flex items-end p-6">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                          {project.category}
-                        </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
-                          {project.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    {/* SVG Zigzag Scribble Mask Reveal (exact FramePeel effect) */}
-                    <svg
-                      viewBox="0 0 400 400"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    >
-                      <defs>
-                        <mask id={maskId}>
-                          <rect width="400" height="400" fill="black" />
-                          <path
-                            pathLength="1"
-                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 320 440"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="125"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="frame-peel-stroke"
-                          />
-                        </mask>
-                      </defs>
-                      <image
-                        href={idx % 2 === 0 ? heroImg : avatarImg}
-                        width="400"
-                        height="400"
-                        preserveAspectRatio="xMidYMid slice"
-                        mask={`url(#${maskId})`}
-                      />
-                    </svg>
-                  </a>
-                );
-              })}
-            </div>
           </div>
         </section>
 
@@ -1595,68 +1471,6 @@ export default function App() {
               </div>
             </div>
           </div>
-          {/* Big Project Image Showcase (FramePeel Hover Reveal) */}
-          <div className="mt-14">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Visual Showcase
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
-                const maskId = `frame-peel-mask-${idx}`;
-                return (
-                  <a
-                    key={project.title}
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group relative h-80 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[420px]"
-                  >
-                    {/* Default Minimal Cover */}
-                    <div className="absolute inset-0 flex items-end p-6">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                          {project.category}
-                        </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
-                          {project.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    {/* SVG Zigzag Scribble Mask Reveal (exact FramePeel effect) */}
-                    <svg
-                      viewBox="0 0 400 400"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    >
-                      <defs>
-                        <mask id={maskId}>
-                          <rect width="400" height="400" fill="black" />
-                          <path
-                            pathLength="1"
-                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 320 440"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="125"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="frame-peel-stroke"
-                          />
-                        </mask>
-                      </defs>
-                      <image
-                        href={idx % 2 === 0 ? heroImg : avatarImg}
-                        width="400"
-                        height="400"
-                        preserveAspectRatio="xMidYMid slice"
-                        mask={`url(#${maskId})`}
-                      />
-                    </svg>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
         </section>
 
         {/* Work */}
@@ -1755,7 +1569,7 @@ export default function App() {
               ))}
             </div>
           </div>
-          {/* Big Project Image Showcase (FramePeel Hover Reveal) */}
+          {/* Big Project Image Showcase (FramePeel SVG Scribble Reveal) */}
           <div className="mt-14">
             <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
               Visual Showcase
@@ -1875,68 +1689,6 @@ export default function App() {
               </div>
             ))}
           </div>
-          {/* Big Project Image Showcase (FramePeel Hover Reveal) */}
-          <div className="mt-14">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Visual Showcase
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
-                const maskId = `frame-peel-mask-${idx}`;
-                return (
-                  <a
-                    key={project.title}
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group relative h-80 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[420px]"
-                  >
-                    {/* Default Minimal Cover */}
-                    <div className="absolute inset-0 flex items-end p-6">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                          {project.category}
-                        </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
-                          {project.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    {/* SVG Zigzag Scribble Mask Reveal (exact FramePeel effect) */}
-                    <svg
-                      viewBox="0 0 400 400"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    >
-                      <defs>
-                        <mask id={maskId}>
-                          <rect width="400" height="400" fill="black" />
-                          <path
-                            pathLength="1"
-                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 320 440"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="125"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="frame-peel-stroke"
-                          />
-                        </mask>
-                      </defs>
-                      <image
-                        href={idx % 2 === 0 ? heroImg : avatarImg}
-                        width="400"
-                        height="400"
-                        preserveAspectRatio="xMidYMid slice"
-                        mask={`url(#${maskId})`}
-                      />
-                    </svg>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
         </section>
 
         {/* Systems */}
@@ -1960,68 +1712,6 @@ export default function App() {
                 <p className="mt-2 text-sm leading-relaxed text-[#5A1F00]">{description}</p>
               </div>
             ))}
-          </div>
-          {/* Big Project Image Showcase (FramePeel Hover Reveal) */}
-          <div className="mt-14">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Visual Showcase
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
-                const maskId = `frame-peel-mask-${idx}`;
-                return (
-                  <a
-                    key={project.title}
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group relative h-80 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[420px]"
-                  >
-                    {/* Default Minimal Cover */}
-                    <div className="absolute inset-0 flex items-end p-6">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                          {project.category}
-                        </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
-                          {project.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    {/* SVG Zigzag Scribble Mask Reveal (exact FramePeel effect) */}
-                    <svg
-                      viewBox="0 0 400 400"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    >
-                      <defs>
-                        <mask id={maskId}>
-                          <rect width="400" height="400" fill="black" />
-                          <path
-                            pathLength="1"
-                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 320 440"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="125"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="frame-peel-stroke"
-                          />
-                        </mask>
-                      </defs>
-                      <image
-                        href={idx % 2 === 0 ? heroImg : avatarImg}
-                        width="400"
-                        height="400"
-                        preserveAspectRatio="xMidYMid slice"
-                        mask={`url(#${maskId})`}
-                      />
-                    </svg>
-                  </a>
-                );
-              })}
-            </div>
           </div>
         </section>
 
@@ -2065,68 +1755,6 @@ export default function App() {
                 <ArrowUpRight className="h-4 w-4" />
                 LinkedIn
               </a>
-            </div>
-          </div>
-          {/* Big Project Image Showcase (FramePeel Hover Reveal) */}
-          <div className="mt-14">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Visual Showcase
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
-                const maskId = `frame-peel-mask-${idx}`;
-                return (
-                  <a
-                    key={project.title}
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group relative h-80 overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[420px]"
-                  >
-                    {/* Default Minimal Cover */}
-                    <div className="absolute inset-0 flex items-end p-6">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                          {project.category}
-                        </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
-                          {project.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    {/* SVG Zigzag Scribble Mask Reveal (exact FramePeel effect) */}
-                    <svg
-                      viewBox="0 0 400 400"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    >
-                      <defs>
-                        <mask id={maskId}>
-                          <rect width="400" height="400" fill="black" />
-                          <path
-                            pathLength="1"
-                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 320 440"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="125"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="frame-peel-stroke"
-                          />
-                        </mask>
-                      </defs>
-                      <image
-                        href={idx % 2 === 0 ? heroImg : avatarImg}
-                        width="400"
-                        height="400"
-                        preserveAspectRatio="xMidYMid slice"
-                        mask={`url(#${maskId})`}
-                      />
-                    </svg>
-                  </a>
-                );
-              })}
             </div>
           </div>
         </section>
