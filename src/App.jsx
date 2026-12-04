@@ -478,6 +478,8 @@ export default function App() {
   const [glideTransform, setGlideTransform] = useState('translate(0px, 0px) scale(1)');
   const navLogoRef = useRef(null);
   const loaderLogoRef = useRef(null);
+  const heroFahadRef = useRef(null);
+  const aboutFahadRef = useRef(null);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -485,7 +487,37 @@ export default function App() {
       lerp: 0.08,
       smoothWheel: true,
     });
-    return () => lenis.destroy();
+
+    const updateFahadScroll = () => {
+      const heroEl = heroFahadRef.current;
+      const aboutEl = aboutFahadRef.current;
+      if (!heroEl || !aboutEl) return;
+
+      // Temporarily reset transform to measure true document positions
+      const prevTransform = heroEl.style.transform;
+      heroEl.style.transform = 'translate3d(0px, 0px, 0px)';
+      const heroRect = heroEl.getBoundingClientRect();
+      const aboutRect = aboutEl.getBoundingClientRect();
+      heroEl.style.transform = prevTransform;
+
+      const aboutDocTop = aboutRect.top + window.scrollY;
+      const startScroll = 0;
+      const endScroll = Math.max(200, aboutDocTop - window.innerHeight * 0.35);
+      const progress = Math.min(1, Math.max(0, (window.scrollY - startScroll) / (endScroll - startScroll)));
+
+      const dx = (aboutRect.left - heroRect.left) * progress;
+      const dy = (aboutRect.top - heroRect.top) * progress;
+      heroEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    };
+
+    lenis.on('scroll', updateFahadScroll);
+    window.addEventListener('resize', updateFahadScroll);
+    updateFahadScroll();
+
+    return () => {
+      window.removeEventListener('resize', updateFahadScroll);
+      lenis.destroy();
+    };
   }, []);
 
   useEffect(() => {
@@ -632,15 +664,17 @@ export default function App() {
                 </h1>
               </div>
               <div className="mt-20 flex w-full justify-end pr-2 sm:mt-28 sm:pr-8 lg:mt-32">
-                <span
-                  className={`font-script text-2xl text-[#C8102E] sm:text-3xl ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
-                    }`}
-                  style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
-                >
-                  <HoverPreview image={avatarImg} alt="Fahad">
-                    Hi, I&apos;m Fahad
-                  </HoverPreview>
-                </span>
+                <div ref={heroFahadRef} className="relative z-30 will-change-transform">
+                  <span
+                    className={`font-script text-2xl text-[#C8102E] sm:text-3xl ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                      }`}
+                    style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
+                  >
+                    <HoverPreview image={avatarImg} alt="Fahad">
+                      Hi, I&apos;m Fahad
+                    </HoverPreview>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -649,7 +683,10 @@ export default function App() {
         {/* About */}
         <section id="about" className="py-16">
           <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+            <div ref={aboutFahadRef} className="invisible inline-block font-script text-2xl sm:text-3xl" aria-hidden="true">
+              Hi, I&apos;m Fahad
+            </div>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
               About Me
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
