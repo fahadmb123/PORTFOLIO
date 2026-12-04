@@ -798,18 +798,18 @@ export default function App() {
                 >
                   DEVELOPER
                 </h1>
-                <img
-                  src={avatarImg}
-                  alt="Fahad — Full Stack Developer"
-                  className={`pointer-events-none absolute -bottom-8 z-20 h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] sm:-bottom-12 ${
-                    fadeOut || !loading ? 'animate-person-rise' : 'opacity-0'
-                  }`}
-                  style={{
-                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  }}
-                />
               </div>
+              <img
+                src={avatarImg}
+                alt="Fahad — Full Stack Developer"
+                className={`pointer-events-none absolute -bottom-4 z-20 h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] sm:-bottom-6 ${
+                  fadeOut || !loading ? 'animate-person-rise' : 'opacity-0'
+                }`}
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                }}
+              />
               <div className="mt-20 flex w-full justify-end pr-2 sm:mt-28 sm:pr-8 lg:mt-32">
                 <div ref={heroFahadRef} className="relative z-30 will-change-transform">
                   <span
