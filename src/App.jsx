@@ -512,24 +512,31 @@ export default function App() {
 
     let isSnapping = false;
     const handleWheel = (e) => {
-      if (isSnapping) return;
+      if (isSnapping) {
+        e.preventDefault();
+        return;
+      }
       const aboutSection = document.getElementById('about');
       if (!aboutSection) return;
       const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY - 40;
 
-      if (window.scrollY < 80 && e.deltaY > 10) {
+      if (window.scrollY < 80 && e.deltaY > 5) {
+        e.preventDefault();
         isSnapping = true;
         lenis.scrollTo(aboutSection, {
-          duration: 1.35,
+          duration: 1.1,
           offset: -40,
+          lock: true,
           onComplete: () => {
             isSnapping = false;
           },
         });
-      } else if (window.scrollY > 80 && window.scrollY <= aboutTop + 120 && e.deltaY < -10) {
+      } else if (window.scrollY >= 80 && window.scrollY <= aboutTop + 140 && e.deltaY < -5) {
+        e.preventDefault();
         isSnapping = true;
         lenis.scrollTo(0, {
-          duration: 1.35,
+          duration: 1.1,
+          lock: true,
           onComplete: () => {
             isSnapping = false;
           },
@@ -538,7 +545,7 @@ export default function App() {
     };
 
     lenis.on('scroll', updateFahadScroll);
-    window.addEventListener('wheel', handleWheel, { passive: true });
+    window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('resize', updateFahadScroll);
     updateFahadScroll();
 
