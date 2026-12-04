@@ -717,7 +717,7 @@ export default function App() {
               About Me
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
-              Crafting Precision Software &amp; Experiences
+              My Developer Journey
             </h2>
           </div>
 
@@ -727,16 +727,20 @@ export default function App() {
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/30 bg-[#FFB36B]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#5A1F00]">
                   <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
-                  Software Architect &amp; Full-Stack Developer
+                  Full Stack Developer • MERN Stack
                 </span>
                 <p className="mt-6 text-lg leading-relaxed text-[#2A0E00] sm:text-xl">
-                  I&apos;m <span className="font-script text-2xl text-[#C8102E]">Fahad</span> — I
-                  design and engineer fast, resilient web applications where clean architecture
-                  meets expressive, fluid interfaces.
+                  I&apos;m a self-learner with a strong passion for technology and continuous
+                  growth. I&apos;m currently a student at Brototype, where I&apos;m building and
+                  strengthening my skills in programming and web development. I completed my Plus
+                  Two in Biology, but my curiosity and love for technology inspired me to shift
+                  toward coding.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-[#5A1F00] sm:text-base">
-                  From pixel-accurate frontend motion to scalable APIs, databases, and cloud
-                  deployments, I obsess over the details that make digital products feel effortless.
+                  I&apos;m currently focusing on becoming a Full Stack Developer, especially
+                  mastering the MERN stack. I love learning new technologies, exploring creative
+                  ideas, and researching how things work. I&apos;m also passionate about solving
+                  problems and turning ideas into real projects that make an impact.
                 </p>
               </div>
 
