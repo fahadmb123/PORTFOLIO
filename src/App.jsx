@@ -611,12 +611,20 @@ export default function App() {
   });
 
   const [githubContribs, setGithubContribs] = useState({ total: 0, weeks: [] });
+  const [githubRepos, setGithubRepos] = useState([]);
 
   useEffect(() => {
     fetch('https://api.github.com/users/fahadmb123')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && data.login) setGithubProfile(data);
+      })
+      .catch(() => {});
+
+    fetch('https://api.github.com/users/fahadmb123/repos?sort=updated&per_page=4')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data)) setGithubRepos(data);
       })
       .catch(() => {});
 
@@ -1152,6 +1160,36 @@ export default function App() {
                   <span className="h-3.5 w-3.5 rounded-[3px] bg-[#14532D]" />
                   <span>More</span>
                 </div>
+              </div>
+            )}
+
+            {githubRepos.length > 0 && (
+              <div className="grid gap-4 border-t border-[#A63A00]/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+                {githubRepos.map((repo) => (
+                  <a
+                    key={repo.id}
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex flex-col justify-between rounded-xl border border-[#A63A00]/15 bg-[#FFE2C2]/60 p-4 transition hover:border-[#FF6A00] hover:bg-[#FFB36B]/25"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate font-display text-lg text-[#2A0E00]">
+                          {repo.name}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A63A00] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6A00]" />
+                      </div>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5A1F00]">
+                        {repo.description || 'No description provided.'}
+                      </p>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between text-[11px] font-semibold text-[#A63A00]">
+                      <span>{repo.language || 'Code'}</span>
+                      <span>★ {repo.stargazers_count}</span>
+                    </div>
+                  </a>
+                ))}
               </div>
             )}
           </div>
