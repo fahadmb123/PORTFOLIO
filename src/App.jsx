@@ -319,43 +319,56 @@ function GenieRibbon({ label, delayMs = 0 }) {
 
 function HoverPreview({ children, image, alt = 'Preview' }) {
   const [hovered, setHovered] = useState(false);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const containerRef = useRef(null);
+  const targetRef = useRef({ x: 0, y: 0 });
+  const currentRef = useRef({ x: 0, y: 0 });
+  const cardRef = useRef(null);
+
+  useEffect(() => {
+    let rafId;
+    const tick = () => {
+      const dx = targetRef.current.x - currentRef.current.x;
+      const dy = targetRef.current.y - currentRef.current.y;
+      currentRef.current.x += dx * 0.14;
+      currentRef.current.y += dy * 0.14;
+
+      if (cardRef.current) {
+        const tilt = Math.max(-10, Math.min(10, dx * 0.15));
+        cardRef.current.style.left = `${currentRef.current.x}px`;
+        cardRef.current.style.top = `${currentRef.current.y - 24}px`;
+        cardRef.current.style.transform = `translate(-50%, -100%) rotate(${tilt}deg) scale(${
+          hovered ? 1 : 0.78
+        })`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [hovered]);
+
+  const handleMouseEnter = (e) => {
+    targetRef.current = { x: e.clientX, y: e.clientY };
+    currentRef.current = { x: e.clientX, y: e.clientY };
+    setHovered(true);
+  };
 
   const handleMouseMove = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setPos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+    targetRef.current = { x: e.clientX, y: e.clientY };
   };
 
   return (
     <span
-      ref={containerRef}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMouseMove}
       className="relative inline-block cursor-pointer"
     >
-      <span className="underline decoration-[#C8102E]/40 decoration-2 underline-offset-4 transition-colors hover:decoration-[#C8102E]">
-        {children}
-      </span>
+      <span>{children}</span>
       <span
+        ref={cardRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed z-50 w-52 overflow-hidden rounded-2xl border border-[#FFE2C2]/40 bg-[#FFE2C2]/90 p-1.5 shadow-[0_20px_50px_rgba(42,14,0,0.3)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-64 ${
-          hovered ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
+        className={`pointer-events-none fixed z-50 w-52 overflow-hidden rounded-2xl border border-[#FFE2C2]/40 bg-[#FFE2C2]/90 p-1.5 shadow-[0_20px_50px_rgba(42,14,0,0.3)] backdrop-blur-xl transition-opacity duration-300 sm:w-64 ${
+          hovered ? 'opacity-100' : 'opacity-0'
         }`}
-        style={{
-          left: containerRef.current
-            ? `${containerRef.current.getBoundingClientRect().left + pos.x}px`
-            : '0px',
-          top: containerRef.current
-            ? `${containerRef.current.getBoundingClientRect().top + pos.y - 20}px`
-            : '0px',
-          transform: `translate(-50%, -100%) ${hovered ? 'scale(1)' : 'scale(0.8)'}`,
-        }}
       >
         <img
           src={image}
