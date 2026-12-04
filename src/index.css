@@ -110,6 +110,20 @@
   animation: ribbonShimmer 2.8s linear infinite;
 }
 
+@keyframes ribbonSway {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-14px);
+  }
+}
+
+.animate-ribbon-sway {
+  will-change: transform;
+  animation: ribbonSway 5s ease-in-out infinite;
+}
+
 @keyframes signatureDraw {
   0% {
     stroke-dashoffset: 1;
