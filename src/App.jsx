@@ -713,51 +713,33 @@ export default function App() {
       }
     };
 
-    let targetProgress = 0;
-    let currentProgress = 0;
-    let fahadRafId;
-
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
-      targetProgress = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
-    };
+      const clamped = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
+      const handoff = Math.min(1, Math.max(0, (clamped - 0.96) / 0.04));
 
-    const tickFahad = () => {
-      const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) > 0.0002) {
-        currentProgress += diff * 0.1;
-        if (Math.abs(targetProgress - currentProgress) < 0.0003) {
-          currentProgress = targetProgress;
-        }
-
-        const clamped = Math.min(1, Math.max(0, currentProgress));
-        const handoff = Math.min(1, Math.max(0, (clamped - 0.96) / 0.04));
-
-        const heroEl = heroFahadRef.current;
-        const aboutEl = aboutFahadRef.current;
-        if (heroEl) {
-          heroEl.style.transformOrigin = 'center center';
-          heroEl.style.transform = `translate3d(${cachedDx * clamped}px, ${cachedDy * clamped}px, 0)`;
-          heroEl.style.opacity = `${1 - handoff}`;
-        }
-        if (aboutEl) {
-          aboutEl.style.opacity = `${handoff}`;
-        }
-
-        const heroAv = heroAvatarRef.current;
-        const aboutAv = aboutAvatarRef.current;
-        if (heroAv) {
-          const s = 1 + (cachedAvatarScale - 1) * clamped;
-          heroAv.style.transformOrigin = 'center center';
-          heroAv.style.transform = `translate3d(${cachedAvatarDx * clamped}px, ${cachedAvatarDy * clamped}px, 0) scale(${s})`;
-          heroAv.style.opacity = `${1 - handoff}`;
-        }
-        if (aboutAv) {
-          aboutAv.style.opacity = `${handoff}`;
-        }
+      const heroEl = heroFahadRef.current;
+      const aboutEl = aboutFahadRef.current;
+      if (heroEl) {
+        heroEl.style.transformOrigin = 'center center';
+        heroEl.style.transform = `translate3d(${cachedDx * clamped}px, ${cachedDy * clamped}px, 0)`;
+        heroEl.style.opacity = `${1 - handoff}`;
+      }
+      if (aboutEl) {
+        aboutEl.style.opacity = `${handoff}`;
       }
 
-      fahadRafId = requestAnimationFrame(tickFahad);
+      const heroAv = heroAvatarRef.current;
+      const aboutAv = aboutAvatarRef.current;
+      if (heroAv) {
+        const s = 1 + (cachedAvatarScale - 1) * clamped;
+        heroAv.style.transformOrigin = 'center center';
+        heroAv.style.transform = `translate3d(${cachedAvatarDx * clamped}px, ${cachedAvatarDy * clamped}px, 0) scale(${s})`;
+        heroAv.style.opacity = `${1 - handoff}`;
+      }
+      if (aboutAv) {
+        aboutAv.style.opacity = `${handoff}`;
+      }
     };
 
     const handleResize = () => {
@@ -767,13 +749,11 @@ export default function App() {
 
     measureFahadPositions();
     updateFahadScroll();
-    fahadRafId = requestAnimationFrame(tickFahad);
 
     lenis.on('scroll', updateFahadScroll);
     window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(fahadRafId);
       window.removeEventListener('resize', handleResize);
       lenis.destroy();
     };
