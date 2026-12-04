@@ -180,7 +180,7 @@ const GLASS_CARD =
 // Resting states match the full-height angled/sloped ribbon shape
 const GENIE_FRAMES = [
   // 0: Resting Left (full-height ribbon with angled right slope)
-  { xTL: 0, xTR: 1, xBL: 0, xBR: 4, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 0.2, textOp: 1 },
+  { xTL: 0, xTR: 0.5, xBL: 0, xBR: 2, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 0.1, textOp: 1 },
   // 1: The Pinch (left stays full-height, right pulls out into thin teardrop tail)
   { xTL: 0, xTR: 580, xBL: 0, xBR: 580, yTL: 0, yTR: 43, yBL: 100, yBR: 57, textX: 14, textOp: 0.65 },
   // 2: Fluid Mid-Travel (curved organic wave/funnel across middle)
@@ -188,7 +188,7 @@ const GENIE_FRAMES = [
   // 3: The Expansion / Bloom (right blooms into full-height ribbon, thin tail pulls in on left)
   { xTL: 420, xTR: 1000, xBL: 420, xBR: 1000, yTL: 43, yTR: 0, yBL: 57, yBR: 100, textX: 86, textOp: 0.65 },
   // 4: Resting Right (full-height ribbon with angled left slope)
-  { xTL: 999, xTR: 1000, xBL: 996, xBR: 1000, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 99.8, textOp: 1 },
+  { xTL: 999.5, xTR: 1000, xBL: 998, xBR: 1000, yTL: 0, yTR: 0, yBL: 100, yBR: 100, textX: 99.9, textOp: 1 },
 ];
 
 function lerp(a, b, t) {
