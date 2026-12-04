@@ -510,11 +510,30 @@ export default function App() {
       heroEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     };
 
+    let isSnapping = false;
+    const handleWheel = (e) => {
+      if (isSnapping) return;
+      if (window.scrollY < 80 && e.deltaY > 10) {
+        const aboutSection = document.getElementById('about');
+        if (!aboutSection) return;
+        isSnapping = true;
+        lenis.scrollTo(aboutSection, {
+          duration: 1.35,
+          offset: -40,
+          onComplete: () => {
+            isSnapping = false;
+          },
+        });
+      }
+    };
+
     lenis.on('scroll', updateFahadScroll);
+    window.addEventListener('wheel', handleWheel, { passive: true });
     window.addEventListener('resize', updateFahadScroll);
     updateFahadScroll();
 
     return () => {
+      window.removeEventListener('wheel', handleWheel);
       window.removeEventListener('resize', updateFahadScroll);
       lenis.destroy();
     };
