@@ -716,7 +716,7 @@ export default function App() {
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
       const clamped = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
-      const handoff = Math.min(1, Math.max(0, (clamped - 0.96) / 0.04));
+      const handoff = clamped >= 0.999 ? 1 : 0;
 
       const heroEl = heroFahadRef.current;
       const aboutEl = aboutFahadRef.current;
