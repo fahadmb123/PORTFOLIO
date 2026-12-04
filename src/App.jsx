@@ -707,39 +707,45 @@ export default function App() {
     };
 
     const tickFahad = () => {
-      const stiffness = 0.085;
-      const damping = 0.74;
-      const force = (targetProgress - currentProgress) * stiffness;
-      springVel = (springVel + force) * damping;
-      currentProgress += springVel;
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) > 0.0002 || Math.abs(springVel) > 0.0002) {
+        const stiffness = 0.065;
+        const damping = 0.8;
+        const force = diff * stiffness;
+        springVel = (springVel + force) * damping;
+        currentProgress += springVel;
 
-      if (Math.abs(targetProgress - currentProgress) < 0.0005 && Math.abs(springVel) < 0.0005) {
-        currentProgress = targetProgress;
-        springVel = 0;
-      }
+        if (Math.abs(targetProgress - currentProgress) < 0.0003 && Math.abs(springVel) < 0.0003) {
+          currentProgress = targetProgress;
+          springVel = 0;
+        }
 
-      const landed = currentProgress >= 0.98;
-      const heroEl = heroFahadRef.current;
-      const aboutEl = aboutFahadRef.current;
-      if (heroEl) {
-        heroEl.style.transformOrigin = 'center center';
-        heroEl.style.transform = `translate3d(${cachedDx * currentProgress}px, ${cachedDy * currentProgress}px, 0)`;
-        heroEl.style.opacity = landed ? '0' : '1';
-      }
-      if (aboutEl) {
-        aboutEl.style.opacity = landed ? '1' : '0';
-      }
+        const clamped = Math.min(1, Math.max(0, currentProgress));
+        // Smooth 4% crossfade at the end so handoff has zero 1-frame flicker
+        const handoff = Math.min(1, Math.max(0, (clamped - 0.96) / 0.04));
 
-      const heroAv = heroAvatarRef.current;
-      const aboutAv = aboutAvatarRef.current;
-      if (heroAv) {
-        const s = 1 + (cachedAvatarScale - 1) * currentProgress;
-        heroAv.style.transformOrigin = 'center center';
-        heroAv.style.transform = `translate3d(${cachedAvatarDx * currentProgress}px, ${cachedAvatarDy * currentProgress}px, 0) scale(${s})`;
-        heroAv.style.opacity = landed ? '0' : '1';
-      }
-      if (aboutAv) {
-        aboutAv.style.opacity = landed ? '1' : '0';
+        const heroEl = heroFahadRef.current;
+        const aboutEl = aboutFahadRef.current;
+        if (heroEl) {
+          heroEl.style.transformOrigin = 'center center';
+          heroEl.style.transform = `translate3d(${cachedDx * clamped}px, ${cachedDy * clamped}px, 0)`;
+          heroEl.style.opacity = `${1 - handoff}`;
+        }
+        if (aboutEl) {
+          aboutEl.style.opacity = `${handoff}`;
+        }
+
+        const heroAv = heroAvatarRef.current;
+        const aboutAv = aboutAvatarRef.current;
+        if (heroAv) {
+          const s = 1 + (cachedAvatarScale - 1) * clamped;
+          heroAv.style.transformOrigin = 'center center';
+          heroAv.style.transform = `translate3d(${cachedAvatarDx * clamped}px, ${cachedAvatarDy * clamped}px, 0) scale(${s})`;
+          heroAv.style.opacity = `${1 - handoff}`;
+        }
+        if (aboutAv) {
+          aboutAv.style.opacity = `${handoff}`;
+        }
       }
 
       fahadRafId = requestAnimationFrame(tickFahad);
