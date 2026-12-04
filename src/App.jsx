@@ -503,12 +503,12 @@ export default function App() {
               >
                 DEVELOPER
               </h1>
-              <div
-                className={`mt-14 flex w-full justify-end pr-2 sm:mt-20 sm:pr-8 ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
-                  }`}
-                style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
-              >
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#5A1F00] sm:text-sm">
+              <div className="mt-14 flex w-full justify-end pr-2 sm:mt-20 sm:pr-8">
+                <span
+                  className={`text-xs font-bold uppercase tracking-[0.25em] text-[#5A1F00] sm:text-sm ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
+                    }`}
+                  style={fadeOut || !loading ? { animationDelay: '400ms' } : undefined}
+                >
                   Hi, I&apos;m Fahad
                 </span>
               </div>
