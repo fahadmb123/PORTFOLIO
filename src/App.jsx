@@ -502,7 +502,7 @@ export default function App() {
 
       const aboutDocTop = aboutRect.top + window.scrollY;
       const startScroll = 0;
-      const endScroll = Math.max(200, aboutDocTop - window.innerHeight * 0.35);
+      const endScroll = Math.max(100, aboutDocTop - 60);
       const progress = Math.min(1, Math.max(0, (window.scrollY - startScroll) / (endScroll - startScroll)));
 
       const dx = (aboutRect.left - heroRect.left) * progress;
