@@ -111,28 +111,32 @@
 }
 
 @keyframes ribbonSway {
-  0%, 100% {
+  0%, 20% {
     transform: translateX(0%) scaleX(1) scaleY(1);
     clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 0% 100%);
   }
-  25% {
+  35% {
     transform: translateX(calc((-100vw + 100%) * 0.5)) scaleX(1.42) scaleY(0.32);
     clip-path: polygon(0% 38%, 100% 6%, 100% 94%, 0% 62%);
   }
-  50% {
+  50%, 70% {
     transform: translateX(calc(-100vw + 100%)) scaleX(1) scaleY(1);
     clip-path: polygon(0% 0%, 76% 0%, 100% 100%, 0% 100%);
   }
-  75% {
+  85% {
     transform: translateX(calc((-100vw + 100%) * 0.5)) scaleX(1.42) scaleY(0.32);
     clip-path: polygon(0% 6%, 100% 38%, 100% 62%, 0% 94%);
+  }
+  100% {
+    transform: translateX(0%) scaleX(1) scaleY(1);
+    clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 0% 100%);
   }
 }
 
 .animate-ribbon-sway {
   transform-origin: center center;
   will-change: transform, clip-path;
-  animation: ribbonSway 6.5s linear infinite;
+  animation: ribbonSway 9s linear infinite;
 }
 
 @keyframes signatureDraw {
