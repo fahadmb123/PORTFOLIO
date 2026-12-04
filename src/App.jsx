@@ -513,13 +513,23 @@ export default function App() {
     let isSnapping = false;
     const handleWheel = (e) => {
       if (isSnapping) return;
+      const aboutSection = document.getElementById('about');
+      if (!aboutSection) return;
+      const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY - 40;
+
       if (window.scrollY < 80 && e.deltaY > 10) {
-        const aboutSection = document.getElementById('about');
-        if (!aboutSection) return;
         isSnapping = true;
         lenis.scrollTo(aboutSection, {
           duration: 1.35,
           offset: -40,
+          onComplete: () => {
+            isSnapping = false;
+          },
+        });
+      } else if (window.scrollY > 80 && window.scrollY <= aboutTop + 120 && e.deltaY < -10) {
+        isSnapping = true;
+        lenis.scrollTo(0, {
+          duration: 1.35,
           onComplete: () => {
             isSnapping = false;
           },
