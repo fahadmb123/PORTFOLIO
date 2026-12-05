@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FFE2C2;
+    color: #2A0E00;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Anton', 'Oswald', system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.96;
+  }
+
+  .font-script {
+    font-family: 'Pacifico', cursive;
+  }
+}
+
+@keyframes letterRise {
+  0% {
+    opacity: 1;
+    transform: translateY(105%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-letter-rise {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: letterRise 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes personRise {
+  0% {
+    transform: translateY(72px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-person-rise {
+  will-change: transform;
+  animation: personRise 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes navFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nav-fall {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: navFall 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-25%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeRight 32s linear infinite;
+}
+
+@keyframes ribbonShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(350%) skewX(-20deg);
+  }
+}
+
+.animate-ribbon-shimmer {
+  will-change: transform;
+  animation: ribbonShimmer 2.8s linear infinite;
+}
+
+@keyframes ribbonSway {
+
+  0%,
+  18% {
+    transform-origin: right center;
+    transform: translateX(0%) scaleX(1) scaleY(1);
+    clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  34% {
+    transform-origin: center center;
+    transform: translateX(calc((-100vw + 100%) * 0.5)) scaleX(0.7) scaleY(0.35);
+    clip-path: polygon(0% 24%, 100% 0%, 100% 100%, 0% 76%);
+  }
+
+  50%,
+  68% {
+    transform-origin: left center;
+    transform: translateX(calc(-100vw + 100%)) scaleX(1) scaleY(1);
+    clip-path: polygon(0% 0%, 76% 0%, 100% 100%, 0% 100%);
+  }
+
+  84% {
+    transform-origin: center center;
+    transform: translateX(calc((-100vw + 100%) * 0.5)) scaleX(0.7) scaleY(0.35);
+    clip-path: polygon(0% 0%, 100% 24%, 100% 76%, 0% 100%);
+  }
+
+  100% {
+    transform-origin: right center;
+    transform: translateX(0%) scaleX(1) scaleY(1);
+    clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+.animate-ribbon-sway {
+  will-change: transform, clip-path;
+  animation: ribbonSway 7s linear infinite;
+}
+
+@keyframes ribbonTypeFlow {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ribbon-type-flow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ribbonTypeFlow 18s linear infinite;
+}
+
+.frame-peel-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  will-change: stroke-dashoffset;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.group:hover .frame-peel-stroke {
+  stroke-dashoffset: 1;
+}
+
+@keyframes ribbonTextSoften {
+
+  0%,
+  18%,
+  50%,
+  68%,
+  100% {
+    opacity: 1;
+  }
+
+  34%,
+  84% {
+    opacity: 0.45;
+  }
+}
+
+.animate-ribbon-text {
+  will-change: opacity;
+  animation: ribbonTextSoften 8s ease-in-out infinite;
+}
+
+@keyframes signatureDraw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-signature-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  will-change: stroke-dashoffset;
+  animation: signatureDraw 2.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+@keyframes signatureToNav {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-38vw, -42vh) scale(0.45);
+    opacity: 0.9;
+  }
+}
+
+.animate-signature-to-nav {
+  will-change: transform, opacity;
+  animation: signatureToNav 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards;
+}
+
+@keyframes navRollIn {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navRollOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.animate-nav-roll-in {
+  animation: navRollIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-nav-roll-out {
+  animation: navRollOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
