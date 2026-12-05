@@ -1008,10 +1008,15 @@ export default function App() {
       document.fonts.ready.then(handleResize).catch(() => {});
     }
 
+    const ro = new ResizeObserver(() => handleResize());
+    if (heroAvatarRef.current) ro.observe(heroAvatarRef.current);
+    if (aboutAvatarRef.current) ro.observe(aboutAvatarRef.current);
+
     lenis.on('scroll', updateFahadScroll);
     window.addEventListener('resize', handleResize);
 
     return () => {
+      ro.disconnect();
       window.clearTimeout(remeasureTimer);
       window.removeEventListener('load', handleResize);
       window.removeEventListener('resize', handleResize);
