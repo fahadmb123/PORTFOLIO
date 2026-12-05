@@ -897,8 +897,8 @@ export default function App() {
         const rect = card.getBoundingClientRect();
         const vh = window.innerHeight;
         const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-65, Math.min(65, center * -90));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.25)`;
+        const shift = Math.max(-24, Math.min(24, center * -36));
+        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.06)`;
       });
     };
 
@@ -1263,8 +1263,8 @@ export default function App() {
               GitHub Activity
             </h2>
           </div>
-          <div className={`flex flex-col gap-8 p-8 sm:p-10 ${GLASS_CARD}`}>
-            <div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
+          <div className="flex flex-col gap-6">
+            <div className={`flex flex-col items-center justify-between gap-8 p-6 sm:flex-row sm:p-8 ${GLASS_CARD}`}>
               <div className="flex items-center gap-5">
                 <img
                   src={githubProfile.avatar_url}
@@ -1315,7 +1315,7 @@ export default function App() {
             </div>
 
             {githubContribs.weeks.length > 0 && (
-              <div className="overflow-x-auto pt-4">
+              <div className={`overflow-x-auto p-6 sm:p-8 ${GLASS_CARD}`}>
                 <div className="flex min-w-max justify-between gap-1.5">
                   {githubContribs.weeks.map((week, wIdx) => (
                     <div key={wIdx} className="flex flex-col gap-1.5">
@@ -1533,47 +1533,6 @@ export default function App() {
             ))}
           </div>
 
-          {/* Side & Small Projects */}
-          <div className="mt-12">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Side &amp; Mini Projects
-            </p>
-            <div className="grid gap-5 md:grid-cols-3">
-              {SIDE_PROJECTS.map((project) => (
-                <a
-                  key={project.title}
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`group flex flex-col justify-between p-6 ${GLASS_CARD}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-medium text-[#A63A00]">
-                      <span>{project.category}</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6A00]" />
-                    </div>
-                    <h3 className="mt-3 font-display text-xl font-semibold text-[#2A0E00]">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#5A1F00] sm:text-sm">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-[#A63A00]/20 bg-[#FFB36B]/30 px-2.5 py-1 text-[11px] font-medium text-[#5A1F00]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
           {/* Big Project Image Showcase (FramePeel SVG Scribble Reveal) */}
           <div className="-mx-4 mt-14 sm:-mx-8 lg:-mx-14">
             <p className="mb-5 px-2 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
@@ -1582,69 +1541,238 @@ export default function App() {
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {MAIN_PROJECTS.slice(0, 4).map((project, idx) => {
                 const maskId = `frame-peel-mask-${idx}`;
-                return (
+                const liveUrl =
+                  idx === 0
+                    ? 'https://briosolve.fahadshop.online'
+                    : idx === 1
+                      ? 'https://velocegaming-ecommerse-application.onrender.com/'
+                      : idx === 2
+                        ? 'https://jeevayur-web.vercel.app/'
+                        : 'https://olx-ecommerce-application-78mc.vercel.app/';
+              const repoUrl =
+              idx === 0
+              ? 'https://github.com/fahadmb123/briosolve-platform'
+              : idx === 1
+              ? 'https://github.com/fahadmb123/velocegaming-ecommerse-application'
+              : idx === 2
+              ? 'https://github.com/fahadmb123/jeevayur-web'
+              : 'https://github.com/fahadmb123/olx-ecommerce-application';
+              return (
+              <div
+                key={project.title}
+                role="link"
+                tabIndex={0}
+                onClick={() => window.open(liveUrl, '_blank', 'noopener,noreferrer')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    window.open(liveUrl, '_blank', 'noopener,noreferrer');
+                  }
+                }}
+                className="group relative h-[420px] cursor-pointer overflow-hidden rounded-2xl border border-[#F97316]/30 bg-[#EA580C] transition-colors duration-300 hover:border-[#FB923C] sm:h-[560px] lg:h-[640px]"
+                data-parallax-card
+              >
+                {/* Default Minimal Cover (Revealed on Peel) */}
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-[#EA580C] via-[#F97316] to-[#FB923C] p-6 text-center sm:p-8">
+                  <span
+                    className="pointer-events-none absolute right-6 top-5 text-2xl font-bold italic tracking-tight text-[#B91C1C] sm:text-3xl"
+                    style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+                  >
+                    {project.category}
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#FFEDD5] sm:text-sm">
+                      {idx === 0
+                        ? 'Service Platform'
+                        : idx === 1
+                          ? 'E-Commerce'
+                          : idx === 2
+                            ? 'Ayurveda & Wellness'
+                                : 'Marketplace'}
+                    </p>
+                    <h4 className="mt-2 font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                      {idx === 0
+                        ? 'BRIOSOLVE'
+                        : idx === 1
+                          ? 'VELOCE GAMING'
+                          : idx === 2
+                            ? 'JEEVAYURNIKETAN'
+                                : 'OLX ECOMMERCE'}
+                    </h4>
+                    <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-relaxed text-[#FFF7ED]/95 sm:text-base">
+                      {idx === 0
+                        ? 'Service-based marketplace connecting local customers directly with verified professionals for competitive quotes and fast scheduling.'
+                        : idx === 1
+                          ? 'Full-stack gaming e-commerce platform with product catalog, cart, checkout, and order management.'
+                          : idx === 2
+                            ? 'Ayurveda & psychotherapy wellness platform featuring holistic treatments, consultations, and appointment booking.'
+                                : 'Full-stack OLX-like e-commerce application built with React, TypeScript, Redux Toolkit, Express, MongoDB, and Cloudinary.'}
+                    </p>
+                  </div>
                   <a
-                    key={project.title}
-                    href={project.link}
+                    href={repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group relative h-[420px] overflow-hidden rounded-2xl border border-[#10B981]/30 bg-[#ECFDF5] transition-colors duration-300 hover:border-[#059669] sm:h-[560px] lg:h-[640px]"
-                    data-parallax-card
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`${project.title} GitHub repository`}
+                    className="absolute bottom-5 right-5 z-20 text-white transition-transform duration-300 hover:scale-125 group-hover:scale-110"
                   >
-                    {/* Default Minimal Cover (Revealed on Peel) */}
-                    <div className="absolute inset-0 flex items-end bg-gradient-to-tr from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] p-6 sm:p-8">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#059669]">
-                          {project.category}
-                        </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#064E3B] sm:text-4xl">
-                          {project.title}
-                        </h4>
-                        <p className="mt-2 max-w-md text-xs leading-relaxed text-[#047857] sm:text-sm">
-                          {project.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* SVG Zigzag Scribble Mask Reveal (exact FramePeel effect) */}
                     <svg
-                      viewBox="0 0 400 400"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="h-10 w-10"
+                      aria-hidden="true"
                     >
-                      <defs>
-                        <mask id={maskId}>
-                          <rect width="400" height="400" fill="black" />
-                          <path
-                            pathLength="1"
-                            d="M -40 40 Q 50 -20 140 -40 T -40 220 T 320 -40 T -20 380 T 440 20 T 120 440 T 440 220 T 260 460 T 480 340"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="175"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="frame-peel-stroke"
-                          />
-                        </mask>
-                      </defs>
-                      <image
-                        data-parallax-img
-                        href={[
-                          'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
-                          'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
-                          'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-                          'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-                        ][idx % 4]}
-                        width="400"
-                        height="400"
-                        preserveAspectRatio="xMidYMid slice"
-                        mask={`url(#${maskId})`}
-                        style={{ transformOrigin: 'center center', willChange: 'transform' }}
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
                       />
                     </svg>
                   </a>
-                );
+                </div>
+
+                {/* SVG Diagonal Rounded-Cap Stroke Wipe Mask Reveal */}
+                <svg
+                  viewBox="0 0 400 400"
+                  preserveAspectRatio="xMidYMid slice"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                >
+                  <defs>
+                    <mask id={maskId}>
+                      <rect width="400" height="400" fill="black" />
+                      <path
+                        pathLength="1"
+                        d={
+                          idx % 2 === 0
+                            ? 'M 460 40 L 260 -60 L 460 240 L 60 -60 L 440 440 L -40 -40 L 320 460 L -60 120 L 160 460 L -60 300'
+                            : 'M -60 40 L 140 -60 L -60 240 L 340 -60 L -40 440 L 440 -40 L 80 460 L 460 120 L 240 460 L 460 300'
+                        }
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="175"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="frame-peel-stroke"
+                      />
+                    </mask>
+                  </defs>
+                  <image
+                    data-parallax-img
+                    href={[
+                      '/briosolve.png',
+                      '/VeloceGaming.png',
+                      '/JeevayurmitcianAyurvedicWellness.png',
+                      '/OLX.png',
+                    ][idx % 4]}
+                    width="400"
+                    height="400"
+                    preserveAspectRatio="xMidYMid slice"
+                    mask={`url(#${maskId})`}
+                    style={{ transformOrigin: 'center center', willChange: 'transform' }}
+                  />
+                </svg>
+              </div>
+              );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* Side Projects (Stacked Card + Angled Pill Hover Showcase) */}
+        <section id="side-projects" className="py-14 sm:py-20">
+          <div className="mb-8 flex items-end justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981]">
+                Side Projects
+              </p>
+              <h2 className="mt-2 font-display text-4xl text-[#1A1A1A] sm:text-5xl">
+                Interactive Builds
+              </h2>
+            </div>
+          </div>
+
+          <div className="relative h-[520px] px-6 py-12 sm:h-[600px] sm:px-12 sm:py-16">
+            <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 sm:gap-8">
+              {[
+                {
+                  title: 'DISTRIBUTED EDGE',
+                  image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+                  link: SIDE_PROJECTS[0].link,
+                  pills: [
+                    { label: 'Node.js', pos: '-top-3 left-[6%] -rotate-12' },
+                    { label: 'WebSockets', pos: 'top-1 left-[26%] rotate-6' },
+                    { label: 'Edge Routing', pos: '-bottom-2 left-[16%] rotate-3' },
+                    { label: 'Low Latency', pos: 'top-0 right-[22%] -rotate-6' },
+                    { label: 'State Sync', pos: '-bottom-2 right-[8%] rotate-12' },
+                  ],
+                },
+                {
+                  title: 'NEURAL CANVAS',
+                  image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
+                  link: SIDE_PROJECTS[1].link,
+                  pills: [
+                    { label: 'React', pos: '-top-2 left-[8%] -rotate-6' },
+                    { label: 'Canvas API', pos: 'bottom-0 left-[22%] rotate-6' },
+                    { label: 'Multiplayer', pos: '-top-3 left-[44%] rotate-12' },
+                    { label: 'Cursors', pos: 'bottom-0 right-[24%] -rotate-6' },
+                    { label: 'Visual UI', pos: 'top-1 right-[8%] rotate-12' },
+                  ],
+                },
+                {
+                  title: 'DEVPULSE CLI',
+                  image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+                  link: SIDE_PROJECTS[2].link,
+                  pills: [
+                    { label: 'JavaScript', pos: '-top-2 left-[10%] rotate-6' },
+                    { label: 'Terminal UI', pos: 'bottom-0 left-[26%] -rotate-6' },
+                    { label: 'Build Speed', pos: '-top-3 right-[30%] -rotate-12' },
+                    { label: 'Git Health', pos: 'bottom-0 right-[12%] rotate-6' },
+                  ],
+                },
+              ].map((item, sIdx) => (
+                <a
+                  key={item.title}
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative flex w-full flex-col items-center justify-center py-2 text-center"
+                >
+                  {/* Stacked Fanned 3-Card Preview (smooth grid-row expansion so other titles glide smoothly) */}
+                  <div className="pointer-events-none grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:mb-4 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+                    <div className="overflow-hidden pt-3">
+                      <div className="relative mx-auto h-32 w-52 scale-75 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-100 sm:h-40 sm:w-64">
+                        <div className="absolute inset-0 -translate-x-2 -translate-y-2 -rotate-6 rounded-xl bg-[#FACC15] shadow-lg transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-8" />
+                        <div className="absolute inset-0 translate-x-2 -translate-y-1 rotate-6 rounded-xl bg-[#EF4444] shadow-lg transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-8" />
+                        <div className="relative h-full w-full overflow-hidden rounded-xl border-2 border-[#2563EB] bg-[#111114] shadow-2xl">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bold Uppercase Title + Scattered Angled Pills */}
+                  <div className="relative inline-block">
+                    <h3 className="font-display text-4xl font-black uppercase tracking-tight text-[#EF4444] transition-colors duration-500 ease-out group-hover:text-[#1A1A1A] sm:text-6xl lg:text-7xl">
+                      {item.title}
+                    </h3>
+
+                    {item.pills.map((pill, pIdx) => (
+                      <span
+                        key={pill.label}
+                        className={`pointer-events-none absolute z-10 whitespace-nowrap rounded-full border border-white/70 bg-[#111114] px-3 py-1 text-[11px] font-medium text-white shadow-lg transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] -translate-y-8 scale-75 opacity-0 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 ${pill.pos}`}
+                        style={{ transitionDelay: `${pIdx * 45}ms` }}
+                      >
+                        {pill.label}
+                      </span>
+                    ))}
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </section>
