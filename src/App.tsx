@@ -1478,7 +1478,7 @@ export default function App() {
                 {githubRepos.map((repo) => {
                   const previewUrl = repo.homepage
                     ? `https://api.microlink.io/?url=${encodeURIComponent(repo.homepage)}&screenshot=true&meta=false&embed=screenshot.url`
-                    : null;
+                    : `https://opengraph.githubassets.com/1/fahadmb123/${repo.name}`;
                   const card = (
                     <a
                       href={repo.html_url}
