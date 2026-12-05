@@ -712,9 +712,8 @@ function NavbarSectionIndicator({ hidden }) {
 
   return (
     <div
-      className={`pointer-events-none absolute left-1/2 top-1/2 hidden h-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden sm:flex sm:h-10 ${
-        hidden ? 'opacity-0' : 'animate-nav-fall'
-      }`}
+      className={`pointer-events-none absolute left-1/2 top-1/2 hidden h-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden sm:flex sm:h-10 ${hidden ? 'opacity-0' : 'animate-nav-fall'
+        }`}
       style={!hidden ? { animationDelay: '2800ms' } : undefined}
     >
       <div className="relative flex h-full items-center justify-center">
@@ -1647,131 +1646,131 @@ export default function App() {
                       : idx === 2
                         ? 'https://jeevayur-web.vercel.app/'
                         : 'https://olx-ecommerce-application-78mc.vercel.app/';
-              const repoUrl =
-              idx === 0
-              ? 'https://github.com/fahadmb123/briosolve-platform'
-              : idx === 1
-              ? 'https://github.com/fahadmb123/velocegaming-ecommerse-application'
-              : idx === 2
-              ? 'https://github.com/fahadmb123/jeevayur-web'
-              : 'https://github.com/fahadmb123/olx-ecommerce-application';
-              return (
-              <div
-                key={project.title}
-                role="link"
-                tabIndex={0}
-                onClick={() => window.open(liveUrl, '_blank', 'noopener,noreferrer')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    window.open(liveUrl, '_blank', 'noopener,noreferrer');
-                  }
-                }}
-                className="group relative h-[420px] cursor-pointer overflow-hidden rounded-2xl border border-[#F97316]/30 bg-[#EA580C] transition-colors duration-300 hover:border-[#FB923C] sm:h-[560px] lg:h-[640px]"
-                data-parallax-card
-              >
-                {/* Default Minimal Cover (Revealed on Peel) */}
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-[#EA580C] via-[#F97316] to-[#FB923C] p-6 text-center sm:p-8">
-                  <span
-                    className="pointer-events-none absolute right-6 top-5 text-2xl font-bold italic tracking-tight text-[#B91C1C] sm:text-3xl"
-                    style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+                const repoUrl =
+                  idx === 0
+                    ? 'https://github.com/fahadmb123/briosolve-platform'
+                    : idx === 1
+                      ? 'https://github.com/fahadmb123/velocegaming-ecommerse-application'
+                      : idx === 2
+                        ? 'https://github.com/fahadmb123/jeevayur-web'
+                        : 'https://github.com/fahadmb123/olx-ecommerce-application';
+                return (
+                  <div
+                    key={project.title}
+                    role="link"
+                    tabIndex={0}
+                    onClick={() => window.open(liveUrl, '_blank', 'noopener,noreferrer')}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        window.open(liveUrl, '_blank', 'noopener,noreferrer');
+                      }
+                    }}
+                    className="group relative h-[420px] cursor-pointer overflow-hidden rounded-2xl border border-[#F97316]/30 bg-[#EA580C] transition-colors duration-300 hover:border-[#FB923C] sm:h-[560px] lg:h-[640px]"
+                    data-parallax-card
                   >
-                    {project.category}
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#FFEDD5] sm:text-sm">
-                      {idx === 0
-                        ? 'Service Platform'
-                        : idx === 1
-                          ? 'E-Commerce'
-                          : idx === 2
-                            ? 'Ayurveda & Wellness'
+                    {/* Default Minimal Cover (Revealed on Peel) */}
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-[#EA580C] via-[#F97316] to-[#FB923C] p-6 text-center sm:p-8">
+                      <span
+                        className="pointer-events-none absolute right-6 top-5 text-2xl font-bold italic tracking-tight text-[#B91C1C] sm:text-3xl"
+                        style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+                      >
+                        {project.category}
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-widest text-[#FFEDD5] sm:text-sm">
+                          {idx === 0
+                            ? 'Service Platform'
+                            : idx === 1
+                              ? 'E-Commerce'
+                              : idx === 2
+                                ? 'Ayurveda & Wellness'
                                 : 'Marketplace'}
-                    </p>
-                    <h4 className="mt-2 font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-                      {idx === 0
-                        ? 'BRIOSOLVE'
-                        : idx === 1
-                          ? 'VELOCE GAMING'
-                          : idx === 2
-                            ? 'JEEVAYURNIKETAN'
+                        </p>
+                        <h4 className="mt-2 font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                          {idx === 0
+                            ? 'BRIOSOLVE'
+                            : idx === 1
+                              ? 'VELOCE GAMING'
+                              : idx === 2
+                                ? 'JEEVAYURNIKETAN'
                                 : 'OLX ECOMMERCE'}
-                    </h4>
-                    <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-relaxed text-[#FFF7ED]/95 sm:text-base">
-                      {idx === 0
-                        ? 'Service-based marketplace connecting local customers directly with verified professionals for competitive quotes and fast scheduling.'
-                        : idx === 1
-                          ? 'Full-stack gaming e-commerce platform with product catalog, cart, checkout, and order management.'
-                          : idx === 2
-                            ? 'Ayurveda & psychotherapy wellness platform featuring holistic treatments, consultations, and appointment booking.'
+                        </h4>
+                        <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-relaxed text-[#FFF7ED]/95 sm:text-base">
+                          {idx === 0
+                            ? 'Service-based marketplace connecting local customers directly with verified professionals for competitive quotes and fast scheduling.'
+                            : idx === 1
+                              ? 'Full-stack gaming e-commerce platform with product catalog, cart, checkout, and order management.'
+                              : idx === 2
+                                ? 'Ayurveda & psychotherapy wellness platform featuring holistic treatments, consultations, and appointment booking.'
                                 : 'Full-stack OLX-like e-commerce application built with React, TypeScript, Redux Toolkit, Express, MongoDB, and Cloudinary.'}
-                    </p>
-                  </div>
-                  <a
-                    href={repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label={`${project.title} GitHub repository`}
-                    className="absolute bottom-5 right-5 z-20 text-white transition-transform duration-300 hover:scale-125 group-hover:scale-110"
-                  >
+                        </p>
+                      </div>
+                      <a
+                        href={repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`${project.title} GitHub repository`}
+                        className="absolute bottom-5 right-5 z-20 text-white transition-transform duration-300 hover:scale-125 group-hover:scale-110"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="h-10 w-10"
+                          aria-hidden="true"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            clipRule="evenodd"
+                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+
+                    {/* SVG Diagonal Rounded-Cap Stroke Wipe Mask Reveal */}
                     <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="h-10 w-10"
-                      aria-hidden="true"
+                      viewBox="0 0 400 400"
+                      preserveAspectRatio="xMidYMid slice"
+                      className="pointer-events-none absolute inset-0 h-full w-full"
                     >
-                      <path
-                        fillRule="evenodd"
-                        clipRule="evenodd"
-                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                      <defs>
+                        <mask id={maskId}>
+                          <rect width="400" height="400" fill="black" />
+                          <path
+                            pathLength="1"
+                            d={
+                              idx % 2 === 0
+                                ? 'M 460 40 L 260 -60 L 460 240 L 60 -60 L 440 440 L -40 -40 L 320 460 L -60 120 L 160 460 L -60 300'
+                                : 'M -60 40 L 140 -60 L -60 240 L 340 -60 L -40 440 L 440 -40 L 80 460 L 460 120 L 240 460 L 460 300'
+                            }
+                            fill="none"
+                            stroke="white"
+                            strokeWidth="175"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="frame-peel-stroke"
+                          />
+                        </mask>
+                      </defs>
+                      <image
+                        data-parallax-img
+                        href={[
+                          '/projects/briosolve.png',
+                          '/projects/VeloceGaming.png',
+                          '/projects/JeevayurmitcianAyurvedicWellness.png',
+                          '/projects/OLX.png',
+                        ][idx % 4]}
+                        width="400"
+                        height="400"
+                        preserveAspectRatio="xMidYMid slice"
+                        mask={`url(#${maskId})`}
+                        style={{ transformOrigin: 'center center', willChange: 'transform' }}
                       />
                     </svg>
-                  </a>
-                </div>
-
-                {/* SVG Diagonal Rounded-Cap Stroke Wipe Mask Reveal */}
-                <svg
-                  viewBox="0 0 400 400"
-                  preserveAspectRatio="xMidYMid slice"
-                  className="pointer-events-none absolute inset-0 h-full w-full"
-                >
-                  <defs>
-                    <mask id={maskId}>
-                      <rect width="400" height="400" fill="black" />
-                      <path
-                        pathLength="1"
-                        d={
-                          idx % 2 === 0
-                            ? 'M 460 40 L 260 -60 L 460 240 L 60 -60 L 440 440 L -40 -40 L 320 460 L -60 120 L 160 460 L -60 300'
-                            : 'M -60 40 L 140 -60 L -60 240 L 340 -60 L -40 440 L 440 -40 L 80 460 L 460 120 L 240 460 L 460 300'
-                        }
-                        fill="none"
-                        stroke="white"
-                        strokeWidth="175"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="frame-peel-stroke"
-                      />
-                    </mask>
-                  </defs>
-                  <image
-                    data-parallax-img
-                    href={[
-                      '/projects/briosolve.png',
-                      '/projects/VeloceGaming.png',
-                      '/projects/JeevayurmitcianAyurvedicWellness.png',
-                      '/projects/OLX.png',
-                    ][idx % 4]}
-                    width="400"
-                    height="400"
-                    preserveAspectRatio="xMidYMid slice"
-                    mask={`url(#${maskId})`}
-                    style={{ transformOrigin: 'center center', willChange: 'transform' }}
-                  />
-                </svg>
-              </div>
-              );
+                  </div>
+                );
               })}
             </div>
           </div>
