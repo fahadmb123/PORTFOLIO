@@ -1588,19 +1588,19 @@ export default function App() {
                     href={project.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="group relative h-[420px] overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#2A0E00] transition-colors duration-300 hover:border-[#FF6A00] sm:h-[560px] lg:h-[640px]"
+                    className="group relative h-[420px] overflow-hidden rounded-2xl border border-[#312E81]/30 bg-[#1E1B4B] transition-colors duration-300 hover:border-[#38BDF8] sm:h-[560px] lg:h-[640px]"
                     data-parallax-card
                   >
                     {/* Default Minimal Cover (Revealed on Peel) */}
-                    <div className="absolute inset-0 flex items-end bg-gradient-to-tr from-[#2A0E00] via-[#5A1F00] to-[#A63A00] p-6 sm:p-8">
+                    <div className="absolute inset-0 flex items-end bg-gradient-to-tr from-[#1E1B4B] via-[#312E81] to-[#4338CA] p-6 sm:p-8">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-[#38BDF8]">
                           {project.category}
                         </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#FFE2C2] sm:text-4xl">
+                        <h4 className="mt-1 font-display text-2xl text-[#F8FAFC] sm:text-4xl">
                           {project.title}
                         </h4>
-                        <p className="mt-2 max-w-md text-xs leading-relaxed text-[#FFB36B] sm:text-sm">
+                        <p className="mt-2 max-w-md text-xs leading-relaxed text-[#C7D2FE] sm:text-sm">
                           {project.description}
                         </p>
                       </div>
