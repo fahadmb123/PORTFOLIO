@@ -878,6 +878,7 @@ export default function App() {
       .catch(() => { });
   }, []);
   const navLogoRef = useRef(null);
+  const lenisRef = useRef<Lenis | null>(null);
   const loaderLogoRef = useRef(null);
   const heroFahadRef = useRef(null);
   const aboutFahadRef = useRef(null);
@@ -892,6 +893,7 @@ export default function App() {
       wheelMultiplier: 0.65,
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     let cachedDx = 0;
     let cachedDy = 0;
@@ -1064,7 +1066,8 @@ export default function App() {
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (lenisRef.current) lenisRef.current.scrollTo(0);
+              else window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className={`inline-flex items-center transition-opacity duration-300 ${loading && !fadeOut ? 'opacity-0' : 'opacity-100'
               }`}
@@ -1126,7 +1129,8 @@ export default function App() {
                       onClick={(e) => {
                         if (item.href === '#hero') {
                           e.preventDefault();
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                          if (lenisRef.current) lenisRef.current.scrollTo(0);
+                          else window.scrollTo({ top: 0, behavior: 'smooth' });
                         }
                         setActiveNav(item.label);
                         setMenuOpen(false);
@@ -1143,7 +1147,8 @@ export default function App() {
                       onClick={(e) => {
                         if (item.href === '#hero') {
                           e.preventDefault();
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                          if (lenisRef.current) lenisRef.current.scrollTo(0);
+                          else window.scrollTo({ top: 0, behavior: 'smooth' });
                         }
                         setActiveNav(item.label);
                         setMenuOpen(false);
