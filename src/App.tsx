@@ -1476,11 +1476,33 @@ export default function App() {
             {githubRepos.length > 0 && (
               <div className="grid gap-4 border-t border-[#A63A00]/15 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                 {githubRepos.map((repo) => {
+                  const n = repo.name.toLowerCase();
+                  const localPreview = n.includes('briosolve')
+                    ? '/projects/briosolve-preview.jpg'
+                    : n.includes('veloce')
+                      ? '/projects/veloce-preview.jpg'
+                      : n.includes('jeevayur')
+                        ? '/projects/jeevayur-preview.jpg'
+                        : n.includes('olx')
+                          ? '/projects/olx-preview.jpg'
+                          : n.includes('video') || n.includes('meet')
+                            ? '/side-projects/meetspace-room.png'
+                            : n.includes('chat')
+                              ? '/side-projects/livechat-room.png'
+                              : n.includes('blog')
+                                ? '/side-projects/blog-feed.jpg'
+                                : n.includes('to-do') || n.includes('todo')
+                                  ? '/side-projects/todo-app.png'
+                                  : n.includes('tic')
+                                    ? '/side-projects/tictactoe-win.png'
+                                    : null;
                   const descUrl = repo.description?.match(/https?:\/\/[^\s)]+/i)?.[0];
                   const targetUrl = repo.homepage || descUrl;
-                  const previewUrl = targetUrl
-                    ? `https://api.microlink.io/?url=${encodeURIComponent(targetUrl)}&screenshot=true&meta=false&embed=screenshot.url`
-                    : `https://opengraph.githubassets.com/1/fahadmb123/${repo.name}`;
+                  const previewUrl =
+                    localPreview ||
+                    (targetUrl
+                      ? `https://api.microlink.io/?url=${encodeURIComponent(targetUrl)}&screenshot=true&meta=false&embed=screenshot.url`
+                      : `https://opengraph.githubassets.com/1/fahadmb123/${repo.name}`);
                   const card = (
                     <a
                       href={repo.html_url}
