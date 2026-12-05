@@ -1002,10 +1002,18 @@ export default function App() {
     measureFahadPositions();
     updateFahadScroll();
 
+    const remeasureTimer = window.setTimeout(handleResize, 300);
+    window.addEventListener('load', handleResize);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(handleResize).catch(() => {});
+    }
+
     lenis.on('scroll', updateFahadScroll);
     window.addEventListener('resize', handleResize);
 
     return () => {
+      window.clearTimeout(remeasureTimer);
+      window.removeEventListener('load', handleResize);
       window.removeEventListener('resize', handleResize);
       lenis.destroy();
     };
