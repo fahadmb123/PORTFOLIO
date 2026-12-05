@@ -1588,18 +1588,21 @@ export default function App() {
                     href={project.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="group relative h-[420px] overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 sm:h-[560px] lg:h-[640px]"
+                    className="group relative h-[420px] overflow-hidden rounded-2xl border border-[#A63A00]/20 bg-[#2A0E00] transition-colors duration-300 hover:border-[#FF6A00] sm:h-[560px] lg:h-[640px]"
                     data-parallax-card
                   >
-                    {/* Default Minimal Cover */}
-                    <div className="absolute inset-0 flex items-end p-6">
+                    {/* Default Minimal Cover (Revealed on Peel) */}
+                    <div className="absolute inset-0 flex items-end bg-gradient-to-tr from-[#2A0E00] via-[#5A1F00] to-[#A63A00] p-6 sm:p-8">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
                           {project.category}
                         </p>
-                        <h4 className="mt-1 font-display text-2xl text-[#2A0E00] sm:text-3xl">
+                        <h4 className="mt-1 font-display text-2xl text-[#FFE2C2] sm:text-4xl">
                           {project.title}
                         </h4>
+                        <p className="mt-2 max-w-md text-xs leading-relaxed text-[#FFB36B] sm:text-sm">
+                          {project.description}
+                        </p>
                       </div>
                     </div>
 
