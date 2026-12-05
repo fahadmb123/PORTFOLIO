@@ -246,3 +246,33 @@
   will-change: transform, opacity;
   animation: signatureToNav 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards;
 }
+
+@keyframes navRollIn {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navRollOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.animate-nav-roll-in {
+  animation: navRollIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-nav-roll-out {
+  animation: navRollOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

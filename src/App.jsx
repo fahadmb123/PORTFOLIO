@@ -31,44 +31,49 @@ import {
 
 const MAIN_PROJECTS = [
   {
-    title: 'Full Stack MERN Commerce',
-    category: 'Full Stack MERN',
+    title: 'BRIOSOLVE',
+    category: 'Service Platform',
     description:
-      'End-to-end e-commerce platform with JWT authentication, REST APIs, real-time inventory, and responsive checkout.',
-    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
-    link: 'https://github.com/fahadmb123',
+      'Service-based marketplace connecting local customers directly with verified professionals for competitive quotes and fast scheduling.',
+    tags: ['React', 'Node.js', 'MongoDB', 'Express'],
+    link: 'https://briosolve.fahadshop.online',
+    image: '/projects/briosolve-preview.jpg',
   },
   {
-    title: 'Ethereal Design System',
-    category: 'Design Systems & UI',
+    title: 'VELOCE GAMING',
+    category: 'E-Commerce',
     description:
-      'A zero-runtime token architecture and accessible component library powering multi-brand web applications with fluid motion.',
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Tokens'],
-    link: 'https://github.com/fahadmb123',
+      'Full-stack gaming e-commerce platform with product catalog, cart, checkout, and order management.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB'],
+    link: 'https://velocegaming-ecommerse-application.onrender.com/',
+    image: '/projects/veloce-preview.jpg',
   },
   {
-    title: 'Real-Time Chat & Collab',
-    category: 'WebSockets & Realtime',
+    title: 'JEEVAYURNIKETAN',
+    category: 'Ayurveda & Wellness',
     description:
-      'Instant messaging and collaborative workspace with typing indicators, presence status, and room channels.',
-    tags: ['Socket.io', 'Node.js', 'React', 'Redis'],
-    link: 'https://github.com/fahadmb123',
+      'Ayurveda & psychotherapy wellness platform featuring holistic treatments, consultations, and appointment booking.',
+    tags: ['React', 'Tailwind CSS', 'Vercel'],
+    link: 'https://jeevayur-web.vercel.app/',
+    image: '/projects/jeevayur-preview.jpg',
   },
   {
-    title: 'TaskFlow SaaS Platform',
-    category: 'Productivity App',
+    title: 'OLX ECOMMERCE',
+    category: 'Marketplace',
     description:
-      'Team sprint board and issue tracker with role-based access control, drag-and-drop columns, and analytics.',
-    tags: ['TypeScript', 'PostgreSQL', 'Prisma', 'React'],
-    link: 'https://github.com/fahadmb123',
+      'Full-stack OLX-like e-commerce application built with React, TypeScript, Redux Toolkit, Express, MongoDB, and Cloudinary.',
+    tags: ['React', 'TypeScript', 'Redux', 'MongoDB'],
+    link: 'https://olx-ecommerce-application-78mc.vercel.app/',
+    image: '/projects/olx-preview.jpg',
   },
   {
-    title: 'AI Portfolio & Motion Lab',
-    category: 'Creative Engineering',
+    title: 'LIVE VIDEO CALL',
+    category: 'Side Project',
     description:
-      'Interactive portfolio featuring SVG Bézier morphing, 3D depth cards, scroll-linked transitions, and Lenis physics.',
-    tags: ['React', 'Vite', 'Tailwind CSS', 'Lenis'],
+      'Real-time multi-participant video conferencing room with WebRTC, Socket.io signaling, and instant room joining.',
+    tags: ['WebRTC', 'Socket.io', 'React', 'Node.js'],
     link: 'https://github.com/fahadmb123',
+    image: '/side-projects/meetspace-room.png',
   },
 ];
 
@@ -208,12 +213,12 @@ const SYSTEMS = [
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#hero' },
-  { label: 'Experience', href: '#systems' },
-  { label: 'Skills', href: '#stack' },
-  { label: 'Education', href: '#systems' },
+  { label: 'About', href: '#about' },
+  { label: 'GitHub', href: '#github' },
   { label: 'Projects', href: '#work' },
-  { label: 'Articles', href: '#work' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Side Builds', href: '#side-projects' },
+  { label: 'Tech Stack', href: '#stack' },
+  { label: 'Connect', href: '#socials' },
 ];
 
 const GLASS_CARD =
@@ -668,6 +673,70 @@ function FahadSignature({ className = '', animated = false, svgRef = null, style
   );
 }
 
+function NavbarSectionIndicator({ hidden }) {
+  const [active, setActive] = useState('HOME');
+  const [prev, setPrev] = useState(null);
+  const prevRef = useRef('HOME');
+
+  useEffect(() => {
+    const sections = [
+      { id: 'hero', label: 'HOME' },
+      { id: 'about', label: 'ABOUT' },
+      { id: 'github', label: 'GITHUB' },
+      { id: 'work', label: 'PROJECTS' },
+      { id: 'side-projects', label: 'SIDE BUILDS' },
+      { id: 'stack', label: 'TECH STACK' },
+      { id: 'socials', label: 'CONNECT' },
+    ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const match = sections.find((s) => s.id === entry.target.id);
+            if (match && match.label !== prevRef.current) {
+              setPrev(prevRef.current);
+              prevRef.current = match.label;
+              setActive(match.label);
+            }
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+    sections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      className={`pointer-events-none absolute left-1/2 top-1/2 hidden h-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden sm:flex sm:h-10 ${
+        hidden ? 'opacity-0' : 'animate-nav-fall'
+      }`}
+      style={!hidden ? { animationDelay: '2800ms' } : undefined}
+    >
+      <div className="relative flex h-full items-center justify-center">
+        {prev && prev !== active && (
+          <span
+            key={`out-${prev}-${active}`}
+            className="animate-nav-roll-out absolute whitespace-nowrap font-display text-2xl font-black uppercase tracking-[0.18em] text-[#FF6A00] will-change-transform sm:text-3xl"
+          >
+            {prev}
+          </span>
+        )}
+        <span
+          key={`in-${active}`}
+          className="animate-nav-roll-in whitespace-nowrap font-display text-2xl font-black uppercase tracking-[0.18em] text-[#FF6A00] will-change-transform sm:text-3xl"
+        >
+          {active}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('Home');
@@ -865,7 +934,7 @@ export default function App() {
     const updateFahadScroll = (e) => {
       const scrollY = e && typeof e.scroll === 'number' ? e.scroll : window.scrollY;
       const clamped = Math.min(1, Math.max(0, scrollY / cachedEndScroll));
-      const eased = 1 - Math.pow(1 - clamped, 2.2);
+      const eased = clamped;
       const handoff = clamped >= 0.999 ? 1 : 0;
 
       const heroEl = heroFahadRef.current;
@@ -891,11 +960,17 @@ export default function App() {
         aboutAv.style.opacity = `${handoff}`;
       }
 
-      document.querySelectorAll('[data-parallax-card]').forEach((card) => {
-        const img = card.querySelector('[data-parallax-img]');
-        if (!img) return;
+      const vh = window.innerHeight;
+      if (!updateFahadScroll.parallaxPairs) {
+        updateFahadScroll.parallaxPairs = Array.from(
+          document.querySelectorAll('[data-parallax-card]')
+        )
+          .map((card) => ({ card, img: card.querySelector('[data-parallax-img]') }))
+          .filter((p) => p.img);
+      }
+      updateFahadScroll.parallaxPairs.forEach(({ card, img }) => {
         const rect = card.getBoundingClientRect();
-        const vh = window.innerHeight;
+        if (rect.bottom < -100 || rect.top > vh + 100) return;
         const center = (rect.top + rect.height / 2 - vh / 2) / vh;
         const shift = Math.max(-24, Math.min(24, center * -36));
         img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.06)`;
@@ -968,15 +1043,21 @@ export default function App() {
 
       {/* Full-width Transparent Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full">
-        <nav className="flex w-full items-center justify-between px-6 py-2 sm:px-10 lg:px-16">
+        <nav className="relative flex w-full items-center justify-between px-6 py-2 sm:px-10 lg:px-16">
           <a
             ref={navLogoRef}
             href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             className={`inline-flex items-center transition-opacity duration-300 ${loading && !fadeOut ? 'opacity-0' : 'opacity-100'
               }`}
           >
             <FahadSignature className="h-16 w-auto sm:h-20" />
           </a>
+
+          <NavbarSectionIndicator hidden={loading && !fadeOut} />
 
           <button
             type="button"
@@ -1027,7 +1108,11 @@ export default function App() {
                   >
                     <a
                       href={item.href}
-                      onClick={() => {
+                      onClick={(e) => {
+                        if (item.href === '#hero') {
+                          e.preventDefault();
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
                         setActiveNav(item.label);
                         setMenuOpen(false);
                       }}
@@ -1040,7 +1125,11 @@ export default function App() {
                     {/* Hover Marquee Strip */}
                     <a
                       href={item.href}
-                      onClick={() => {
+                      onClick={(e) => {
+                        if (item.href === '#hero') {
+                          e.preventDefault();
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
                         setActiveNav(item.label);
                         setMenuOpen(false);
                       }}
@@ -1129,7 +1218,7 @@ export default function App() {
                 />
               </div>
               <div className="mt-20 flex w-full justify-end pr-2 sm:mt-28 sm:pr-8 lg:mt-32">
-                <div ref={heroFahadRef} className="relative z-30 will-change-transform">
+                <div ref={heroFahadRef} className="relative z-30 -mt-5 will-change-transform sm:-mt-7">
                   <span
                     className={`font-script text-2xl text-[#C8102E] sm:text-3xl ${fadeOut || !loading ? 'animate-letter-rise' : 'opacity-0'
                       }`}
@@ -1173,8 +1262,9 @@ export default function App() {
                     pinRef={aboutPinRef}
                     range={[0, 0.55]}
                     hoverWords={{
-                      Brototype: { image: heroImg, alt: 'Brototype' },
-                      coding: { image: avatarImg, alt: 'Fahad coding' },
+                      "I'm": { image: avatarImg, alt: 'Fahad' },
+                      Brototype: { image: '/about/brototype.jpg', alt: 'Brototype' },
+                      coding: { image: '/about/coding-at-night-stockcake.jpg', alt: 'Fahad coding' },
                     }}
                   />
                   <ScrollReadText
@@ -1183,7 +1273,7 @@ export default function App() {
                     pinRef={aboutPinRef}
                     range={[0.5, 1]}
                     hoverWords={{
-                      MERN: { image: heroImg, alt: 'MERN Stack' },
+                      MERN: { image: '/about/MERN.png', alt: 'MERN Stack' },
                       projects: { image: avatarImg, alt: 'Real projects' },
                     }}
                   />
@@ -1480,13 +1570,21 @@ export default function App() {
 
         {/* Work */}
         <section id="work" className="py-16">
-          <div className="mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Selected Work
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
-              Featured Projects
-            </h2>
+          <div className="mb-10 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                Selected Work
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
+                Featured Projects
+              </h2>
+            </div>
+            <span
+              className="text-3xl font-bold italic tracking-tight text-[#B91C1C] sm:text-5xl"
+              style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+            >
+              projects
+            </span>
           </div>
 
           {/* Main Big Projects (Full-Bleed Sliding Row + Hover Marquee Style) */}
@@ -1494,7 +1592,7 @@ export default function App() {
             {MAIN_PROJECTS.map((project, idx) => (
               <HoverPreview
                 key={project.title}
-                image={idx % 2 === 0 ? heroImg : avatarImg}
+                image={project.image}
                 alt={project.title}
                 className="block w-full"
               >
@@ -1660,10 +1758,10 @@ export default function App() {
                   <image
                     data-parallax-img
                     href={[
-                      '/briosolve.png',
-                      '/VeloceGaming.png',
-                      '/JeevayurmitcianAyurvedicWellness.png',
-                      '/OLX.png',
+                      '/projects/briosolve.png',
+                      '/projects/VeloceGaming.png',
+                      '/projects/JeevayurmitcianAyurvedicWellness.png',
+                      '/projects/OLX.png',
                     ][idx % 4]}
                     width="400"
                     height="400"
@@ -1681,7 +1779,7 @@ export default function App() {
 
         {/* Side Projects (Stacked Card + Angled Pill Hover Showcase) */}
         <section id="side-projects" className="py-14 sm:py-20">
-          <div className="mb-8 flex items-end justify-between">
+          <div className="mb-8 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981]">
                 Side Projects
@@ -1690,44 +1788,82 @@ export default function App() {
                 Interactive Builds
               </h2>
             </div>
+            <span
+              className="text-3xl font-bold italic tracking-tight text-[#B91C1C] sm:text-5xl"
+              style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+            >
+              side tasks
+            </span>
           </div>
 
-          <div className="relative h-[520px] px-6 py-12 sm:h-[600px] sm:px-12 sm:py-16">
+          <div className="relative h-[720px] px-6 py-12 sm:h-[800px] sm:px-12 sm:py-16">
             <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 sm:gap-8">
               {[
                 {
-                  title: 'DISTRIBUTED EDGE',
-                  image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+                  title: 'LIVE VIDEO CALL',
+                  image: '/side-projects/meetspace-room.png',
+                  backImage1: '/side-projects/meetspace-join.jpg',
+                  backImage2: '/side-projects/meetspace-room.png',
                   link: SIDE_PROJECTS[0].link,
                   pills: [
-                    { label: 'Node.js', pos: '-top-3 left-[6%] -rotate-12' },
-                    { label: 'WebSockets', pos: 'top-1 left-[26%] rotate-6' },
-                    { label: 'Edge Routing', pos: '-bottom-2 left-[16%] rotate-3' },
-                    { label: 'Low Latency', pos: 'top-0 right-[22%] -rotate-6' },
-                    { label: 'State Sync', pos: '-bottom-2 right-[8%] rotate-12' },
+                    { label: 'WebRTC', pos: '-top-3 left-[6%] -rotate-12' },
+                    { label: 'Socket.io', pos: 'top-1 left-[26%] rotate-6' },
+                    { label: 'Room Sync', pos: '-bottom-2 left-[16%] rotate-3' },
+                    { label: 'Video Call', pos: 'top-0 right-[22%] -rotate-6' },
+                    { label: 'MeetSpace', pos: '-bottom-2 right-[8%] rotate-12' },
                   ],
                 },
                 {
-                  title: 'NEURAL CANVAS',
-                  image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
+                  title: 'LIVE CHAT',
+                  image: '/side-projects/livechat-room.png',
+                  backImage1: '/side-projects/livechat-join.png',
+                  backImage2: '/side-projects/livechat-room.png',
                   link: SIDE_PROJECTS[1].link,
                   pills: [
-                    { label: 'React', pos: '-top-2 left-[8%] -rotate-6' },
-                    { label: 'Canvas API', pos: 'bottom-0 left-[22%] rotate-6' },
-                    { label: 'Multiplayer', pos: '-top-3 left-[44%] rotate-12' },
-                    { label: 'Cursors', pos: 'bottom-0 right-[24%] -rotate-6' },
-                    { label: 'Visual UI', pos: 'top-1 right-[8%] rotate-12' },
+                    { label: 'Socket.io', pos: '-top-2 left-[8%] -rotate-6' },
+                    { label: 'Real-Time', pos: 'bottom-0 left-[22%] rotate-6' },
+                    { label: 'Online Users', pos: '-top-3 left-[44%] rotate-12' },
+                    { label: '24h Clear', pos: 'bottom-0 right-[24%] -rotate-6' },
+                    { label: 'Live Chat', pos: 'top-1 right-[8%] rotate-12' },
                   ],
                 },
                 {
-                  title: 'DEVPULSE CLI',
-                  image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+                  title: 'BLOG',
+                  image: '/side-projects/blog-feed.jpg',
+                  backImage1: '/side-projects/blog-login.png',
+                  backImage2: '/side-projects/blog-signup.png',
                   link: SIDE_PROJECTS[2].link,
                   pills: [
-                    { label: 'JavaScript', pos: '-top-2 left-[10%] rotate-6' },
-                    { label: 'Terminal UI', pos: 'bottom-0 left-[26%] -rotate-6' },
-                    { label: 'Build Speed', pos: '-top-3 right-[30%] -rotate-12' },
-                    { label: 'Git Health', pos: 'bottom-0 right-[12%] rotate-6' },
+                    { label: 'React', pos: '-top-2 left-[10%] rotate-6' },
+                    { label: 'Auth', pos: 'bottom-0 left-[26%] -rotate-6' },
+                    { label: 'Articles', pos: '-top-3 right-[30%] -rotate-12' },
+                    { label: 'Pagination', pos: 'bottom-0 right-[12%] rotate-6' },
+                  ],
+                },
+                {
+                  title: 'TODO',
+                  image: '/side-projects/todo-app.png',
+                  backImage1: '/side-projects/todo-app.png',
+                  backImage2: '/side-projects/todo-app.png',
+                  link: 'https://github.com/fahadmb123',
+                  pills: [
+                    { label: 'React', pos: '-top-2 left-[8%] -rotate-6' },
+                    { label: 'CRUD', pos: 'bottom-0 left-[24%] rotate-6' },
+                    { label: 'Task Summary', pos: '-top-3 right-[28%] rotate-12' },
+                    { label: 'Local State', pos: 'bottom-0 right-[10%] -rotate-6' },
+                  ],
+                },
+                {
+                  title: 'TICTACTOE',
+                  image: '/side-projects/tictactoe-win.png',
+                  backImage1: '/side-projects/tictactoe-start.png',
+                  backImage2: '/side-projects/tictactoe-draw.png',
+                  link: 'https://github.com/fahadmb123',
+                  pills: [
+                    { label: 'JavaScript', pos: '-top-2 left-[8%] rotate-6' },
+                    { label: 'Game Logic', pos: 'bottom-0 left-[22%] -rotate-6' },
+                    { label: 'Confetti', pos: '-top-3 right-[26%] -rotate-12' },
+                    { label: '2-Player', pos: 'bottom-0 right-[10%] rotate-6' },
                   ],
                 },
               ].map((item, sIdx) => (
@@ -1738,13 +1874,29 @@ export default function App() {
                   rel="noreferrer"
                   className="group relative flex w-full flex-col items-center justify-center py-2 text-center"
                 >
-                  {/* Stacked Fanned 3-Card Preview (smooth grid-row expansion so other titles glide smoothly) */}
-                  <div className="pointer-events-none grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:mb-4 group-hover:grid-rows-[1fr] group-hover:opacity-100">
-                    <div className="overflow-hidden pt-3">
-                      <div className="relative mx-auto h-32 w-52 scale-75 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-100 sm:h-40 sm:w-64">
-                        <div className="absolute inset-0 -translate-x-2 -translate-y-2 -rotate-6 rounded-xl bg-[#FACC15] shadow-lg transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-8" />
-                        <div className="absolute inset-0 translate-x-2 -translate-y-1 rotate-6 rounded-xl bg-[#EF4444] shadow-lg transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-8" />
-                        <div className="relative h-full w-full overflow-hidden rounded-xl border-2 border-[#2563EB] bg-[#111114] shadow-2xl">
+                  {/* Stacked Fanned 3-Card Preview (ultra-smooth grid-row expansion) */}
+                  <div className="pointer-events-none grid grid-rows-[0fr] opacity-0 will-change-[grid-template-rows,opacity] transition-[grid-template-rows,opacity,margin] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:mb-4 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+                    <div className="overflow-hidden px-16 pt-4 pb-2">
+                      <div className="relative mx-auto h-32 w-52 scale-75 will-change-transform transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 sm:h-40 sm:w-64">
+                        <div className="absolute inset-0 -translate-x-6 -translate-y-2 -rotate-12 overflow-hidden rounded-xl shadow-lg will-change-transform transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-10 group-hover:-rotate-12">
+                          {item.backImage1 && (
+                            <img
+                              src={item.backImage1}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          )}
+                        </div>
+                        <div className="absolute inset-0 translate-x-6 -translate-y-1 rotate-12 overflow-hidden rounded-xl shadow-lg will-change-transform transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-10 group-hover:rotate-12">
+                          {item.backImage2 && (
+                            <img
+                              src={item.backImage2}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          )}
+                        </div>
+                        <div className="relative h-full w-full overflow-hidden rounded-xl shadow-2xl">
                           <img
                             src={item.image}
                             alt={item.title}
@@ -1779,13 +1931,21 @@ export default function App() {
 
         {/* Stack */}
         <section id="stack" className="-mx-6 py-16 sm:-mx-10 lg:-mx-16">
-          <div className="mb-10 px-6 sm:px-10 lg:px-16">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Capabilities
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
-              Technical Stack
-            </h2>
+          <div className="mb-10 flex items-end justify-between gap-4 px-6 sm:px-10 lg:px-16">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                Capabilities
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
+                Technical Stack
+              </h2>
+            </div>
+            <span
+              className="text-3xl font-bold italic tracking-tight text-[#B91C1C] sm:text-5xl"
+              style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+            >
+              Stacks
+            </span>
           </div>
 
           <div
@@ -1836,72 +1996,88 @@ export default function App() {
         </section>
 
         {/* Systems */}
-        <section id="systems" className="py-16">
-          <div className="mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Philosophy
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
-              Engineering Systems
-            </h2>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {SYSTEMS.map(({ icon: Icon, title, description }) => (
-              <div key={title} className={`p-7 ${GLASS_CARD}`}>
-                <div className="inline-flex rounded-xl border border-[#FF6A00]/30 bg-[#FFB36B]/35 p-3 text-[#A63A00]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-[#2A0E00]">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5A1F00]">{description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="py-20">
-          <div className={`${GLASS_CARD} p-10 text-center sm:p-16`}>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              Contact
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
-              Let&apos;s build something remarkable
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-[#5A1F00] sm:text-base">
-              Open to collaborating on ambitious products, design systems, and high-performance web
-              architecture.
-            </p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a
-                href="mailto:hello@fahad.dev"
-                className="inline-flex items-center gap-2 rounded-full bg-[#2A0E00] px-6 py-3 text-sm font-semibold text-[#FFE2C2] transition hover:bg-[#FF6A00]"
-              >
-                <Mail className="h-4 w-4" />
-                Email Me
-              </a>
-              <a
-                href="https://github.com/fahadmb123"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#A63A00]/30 bg-[#FFB36B]/30 px-5 py-3 text-sm font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FFB36B]/55"
-              >
-                <Globe className="h-4 w-4" />
-                GitHub
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#A63A00]/30 bg-[#FFB36B]/30 px-5 py-3 text-sm font-semibold text-[#2A0E00] backdrop-blur-md transition hover:border-[#FF6A00] hover:bg-[#FFB36B]/55"
-              >
-                <ArrowUpRight className="h-4 w-4" />
-                LinkedIn
-              </a>
+        {/* GitHub Showcase Box */}
+        <section id="socials" className="py-10">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                Socials
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-4xl">
+                Connect Me Through
+              </h2>
             </div>
+            <span
+              className="text-3xl font-bold italic tracking-tight text-[#B91C1C] sm:text-5xl"
+              style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+            >
+              connect
+            </span>
+          </div>
+          <a
+            href="https://github.com/fahadmb123"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Visit Fahad's GitHub"
+            className="group flex h-[360px] w-full items-center justify-center rounded-3xl bg-black transition-colors duration-300 hover:bg-[#0A0A0A] sm:h-[460px] lg:h-[520px]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="h-24 w-24 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:h-32 sm:w-32"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+          </a>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <a
+              href="https://www.linkedin.com/in/fahadmb/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Fahad's LinkedIn"
+              className="group flex h-44 items-center justify-center rounded-3xl bg-[#0A66C2] transition-all duration-300 hover:bg-[#004182] sm:h-52"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-16 w-16 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:h-20 sm:w-20"
+                aria-hidden="true"
+              >
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.instagram.com/fahadeyy.y/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Fahad's Instagram"
+              className="group flex h-44 items-center justify-center rounded-3xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] transition-all duration-300 hover:brightness-110 sm:h-52"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-16 w-16 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:h-20 sm:w-20"
+                aria-hidden="true"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
           </div>
         </section>
+
       </main>
 
       <footer className="w-full border-t border-[#A63A00]/15 bg-[#FFE2C2]/70 py-10 text-center backdrop-blur-xl">
@@ -1937,17 +2113,6 @@ export default function App() {
           >
             <svg className="h-8 w-8 fill-current sm:h-9 sm:w-9" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-            </svg>
-          </MagneticButton>
-          <MagneticButton
-            href="https://youtube.com"
-            target="_blank"
-            rel="noreferrer"
-            title="YouTube"
-            className="p-2 text-[#2A0E00] hover:text-[#FF6A00]"
-          >
-            <svg className="h-8 w-8 fill-current sm:h-9 sm:w-9" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
             </svg>
           </MagneticButton>
           <MagneticButton
