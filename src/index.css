@@ -184,7 +184,8 @@
 .frame-peel-stroke {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 2s linear;
+  will-change: stroke-dashoffset;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.37, 0, 0.63, 1);
 }
 
 .group:hover .frame-peel-stroke {
