@@ -696,7 +696,7 @@ export default function App() {
       .then((data) => {
         if (data && data.login) setGithubProfile(data);
       })
-      .catch(() => {});
+      .catch(() => { });
 
     fetch('https://pinned.berrysauce.dev/get/fahadmb123')
       .then((res) => (res.ok ? res.json() : null))
@@ -726,7 +726,7 @@ export default function App() {
           .then((data) => {
             if (Array.isArray(data)) setGithubRepos(data);
           })
-          .catch(() => {});
+          .catch(() => { });
       });
 
     fetch('https://api.github.com/users/fahadmb123/repos?per_page=100')
@@ -756,14 +756,14 @@ export default function App() {
           }))
         );
       })
-      .catch(() => {});
+      .catch(() => { });
 
     fetch('https://api.github.com/users/fahadmb123/events/public?per_page=4')
       .then((res) => (res.ok ? res.json() : null))
       .then((events) => {
         if (Array.isArray(events)) setGithubEvents(events.slice(0, 4));
       })
-      .catch(() => {});
+      .catch(() => { });
 
     fetch('https://github-contributions-api.jogruber.de/v4/fahadmb123?y=last')
       .then((res) => (res.ok ? res.json() : null))
@@ -792,7 +792,7 @@ export default function App() {
           setGithubContribs({ total, streak, longest, weeks: weeks.slice(-52) });
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
   const navLogoRef = useRef(null);
   const loaderLogoRef = useRef(null);
@@ -897,8 +897,8 @@ export default function App() {
         const rect = card.getBoundingClientRect();
         const vh = window.innerHeight;
         const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shift = Math.max(-28, Math.min(28, center * -36));
-        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.14)`;
+        const shift = Math.max(-65, Math.min(65, center * -90));
+        img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.25)`;
       });
     };
 
@@ -981,9 +981,8 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className={`relative z-50 inline-flex items-center gap-2 rounded-xl border border-[#A63A00]/25 bg-[#FF6A00] px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-[#FFE2C2] shadow-md transition-all duration-300 hover:bg-[#2A0E00] sm:px-5 sm:py-3 ${
-              fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
-            }`}
+            className={`relative z-50 inline-flex items-center gap-2 rounded-xl border border-[#A63A00]/25 bg-[#FF6A00] px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-[#FFE2C2] shadow-md transition-all duration-300 hover:bg-[#2A0E00] sm:px-5 sm:py-3 ${fadeOut || !loading ? 'animate-nav-fall' : 'opacity-0'
+              }`}
             style={fadeOut || !loading ? { animationDelay: '2800ms' } : undefined}
             aria-label="Toggle menu"
           >
@@ -993,9 +992,8 @@ export default function App() {
 
         {/* Sliding Stairs Full-Screen Menu Overlay */}
         <div
-          className={`fixed inset-0 z-40 ${
-            menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
-          }`}
+          className={`fixed inset-0 z-40 ${menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
         >
           {/* 5 Staggered Vertical Stair Columns */}
           <div className="pointer-events-none absolute inset-0 grid grid-cols-5">
@@ -1014,9 +1012,8 @@ export default function App() {
 
           {/* Menu Content */}
           <div
-            className={`relative z-10 flex h-full flex-col justify-between px-6 py-24 transition-opacity duration-300 sm:px-12 ${
-              menuOpen ? 'opacity-100 delay-200' : 'opacity-0 delay-0'
-            }`}
+            className={`relative z-10 flex h-full flex-col justify-between px-6 py-24 transition-opacity duration-300 sm:px-12 ${menuOpen ? 'opacity-100 delay-200' : 'opacity-0 delay-0'
+              }`}
           >
             <div />
 
@@ -1034,9 +1031,8 @@ export default function App() {
                         setActiveNav(item.label);
                         setMenuOpen(false);
                       }}
-                      className={`block py-3 text-center font-display text-4xl tracking-wider transition-colors sm:py-4 sm:text-6xl ${
-                        isActive ? 'text-[#FF6A00]' : 'text-[#FFE2C2]'
-                      }`}
+                      className={`block py-3 text-center font-display text-4xl tracking-wider transition-colors sm:py-4 sm:text-6xl ${isActive ? 'text-[#FF6A00]' : 'text-[#FFE2C2]'
+                        }`}
                     >
                       {item.label}
                     </a>
@@ -1124,9 +1120,8 @@ export default function App() {
                 <img
                   src={avatarImg}
                   alt="Fahad — Full Stack Developer"
-                  className={`h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] ${
-                    fadeOut || !loading ? 'animate-person-rise' : ''
-                  }`}
+                  className={`h-auto max-h-[75vh] w-auto object-contain drop-shadow-[0_24px_45px_rgba(42,14,0,0.28)] ${fadeOut || !loading ? 'animate-person-rise' : ''
+                    }`}
                   style={{
                     maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
                     WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
@@ -1154,107 +1149,107 @@ export default function App() {
         <section id="about" ref={aboutPinRef} className="relative min-h-[200vh] pt-6 pb-16">
           <div className="sticky top-32 sm:top-36">
             <div className="mb-8">
-            <div ref={aboutFahadRef} className="inline-block font-script text-2xl text-[#C8102E] opacity-0 sm:text-3xl">
-              Hi, I&apos;m Fahad
-            </div>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-              About Me
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
-              My Developer Journey
-            </h2>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-12">
-            {/* Main Story */}
-            <div className="flex flex-col justify-between py-2 lg:col-span-7">
-              <div>
-                <p className="font-display text-lg tracking-wide text-[#FF6A00] sm:text-xl">
-                  Full Stack Developer • MERN Stack
-                </p>
-                <ScrollReadText
-                  text="I'm a self-learner with a strong passion for technology and continuous growth. I'm currently a student at Brototype, where I'm building and strengthening my skills in programming and web development. I completed my Plus Two in Biology, but my curiosity and love for technology inspired me to shift toward coding."
-                  className="mt-6 text-2xl font-medium leading-[1.5] text-[#2A0E00] sm:text-3xl"
-                  pinRef={aboutPinRef}
-                  range={[0, 0.55]}
-                  hoverWords={{
-                    Brototype: { image: heroImg, alt: 'Brototype' },
-                    coding: { image: avatarImg, alt: 'Fahad coding' },
-                  }}
-                />
-                <ScrollReadText
-                  text="I'm currently focusing on becoming a Full Stack Developer, especially mastering the MERN stack. I love learning new technologies, exploring creative ideas, and researching how things work. I'm also passionate about solving problems and turning ideas into real projects that make an impact."
-                  className="mt-6 text-xl font-medium leading-[1.55] text-[#5A1F00] sm:text-2xl"
-                  pinRef={aboutPinRef}
-                  range={[0.5, 1]}
-                  hoverWords={{
-                    MERN: { image: heroImg, alt: 'MERN Stack' },
-                    projects: { image: avatarImg, alt: 'Real projects' },
-                  }}
-                />
+              <div ref={aboutFahadRef} className="inline-block font-script text-2xl text-[#C8102E] opacity-0 sm:text-3xl">
+                Hi, I&apos;m Fahad
               </div>
-
-              <div className="mt-8 flex flex-wrap gap-2.5">
-                {['Frontend Systems', 'Backend & APIs', 'Cloud & DevOps', 'UI Motion'].map(
-                  (focus) => (
-                    <span
-                      key={focus}
-                      className="rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 px-3.5 py-1.5 text-xs font-semibold text-[#2A0E00]"
-                    >
-                      {focus}
-                    </span>
-                  )
-                )}
-              </div>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                About Me
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
+                My Developer Journey
+              </h2>
             </div>
 
-            {/* Right Bento Column with Avatar */}
-            <div className="grid gap-6 lg:col-span-5">
-              <div className="relative flex items-end justify-center px-6 pt-2">
-                <div className="pointer-events-none absolute inset-0 m-auto h-56 w-56 rounded-full bg-[#FF6A00]/20 blur-3xl" />
-                <img
-                  ref={aboutAvatarRef}
-                  src={avatarImg}
-                  alt="Fahad — Full Stack Developer"
-                  className="relative z-10 h-80 w-auto object-contain opacity-0 drop-shadow-[0_18px_32px_rgba(42,14,0,0.22)] sm:h-96 lg:h-[430px]"
-                  style={{
-                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  }}
-                />
-              </div>
-
-              <div className={`grid grid-cols-3 gap-4 p-7 text-center ${GLASS_CARD}`}>
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Main Story */}
+              <div className="flex flex-col justify-between py-2 lg:col-span-7">
                 <div>
-                  <p className="font-display text-3xl text-[#FF6A00] sm:text-4xl">57+</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
-                    Skills
+                  <p className="font-display text-lg tracking-wide text-[#FF6A00] sm:text-xl">
+                    Full Stack Developer • MERN Stack
                   </p>
+                  <ScrollReadText
+                    text="I'm a self-learner with a strong passion for technology and continuous growth. I'm currently a student at Brototype, where I'm building and strengthening my skills in programming and web development. I completed my Plus Two in Biology, but my curiosity and love for technology inspired me to shift toward coding."
+                    className="mt-6 text-2xl font-medium leading-[1.5] text-[#2A0E00] sm:text-3xl"
+                    pinRef={aboutPinRef}
+                    range={[0, 0.55]}
+                    hoverWords={{
+                      Brototype: { image: heroImg, alt: 'Brototype' },
+                      coding: { image: avatarImg, alt: 'Fahad coding' },
+                    }}
+                  />
+                  <ScrollReadText
+                    text="I'm currently focusing on becoming a Full Stack Developer, especially mastering the MERN stack. I love learning new technologies, exploring creative ideas, and researching how things work. I'm also passionate about solving problems and turning ideas into real projects that make an impact."
+                    className="mt-6 text-xl font-medium leading-[1.55] text-[#5A1F00] sm:text-2xl"
+                    pinRef={aboutPinRef}
+                    range={[0.5, 1]}
+                    hoverWords={{
+                      MERN: { image: heroImg, alt: 'MERN Stack' },
+                      projects: { image: avatarImg, alt: 'Real projects' },
+                    }}
+                  />
                 </div>
-                <div className="border-x border-[#A63A00]/15">
-                  <p className="font-display text-3xl text-[#2A0E00] sm:text-4xl">7</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
-                    Domains
-                  </p>
-                </div>
-                <div>
-                  <p className="font-display text-3xl text-[#C8102E] sm:text-4xl">100%</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
-                    Craft
-                  </p>
+
+                <div className="mt-8 flex flex-wrap gap-2.5">
+                  {['Frontend Systems', 'Backend & APIs', 'Cloud & DevOps', 'UI Motion'].map(
+                    (focus) => (
+                      <span
+                        key={focus}
+                        className="rounded-xl border border-[#A63A00]/20 bg-[#FFE2C2]/80 px-3.5 py-1.5 text-xs font-semibold text-[#2A0E00]"
+                      >
+                        {focus}
+                      </span>
+                    )
+                  )}
                 </div>
               </div>
 
-              <div className={`flex flex-col justify-between p-7 ${GLASS_CARD}`}>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
-                  Philosophy
-                </p>
-                <p className="mt-3 font-display text-2xl leading-tight text-[#2A0E00] sm:text-3xl">
-                  Simple on the surface. Engineered underneath.
-                </p>
+              {/* Right Bento Column with Avatar */}
+              <div className="grid gap-6 lg:col-span-5">
+                <div className="relative flex items-end justify-center px-6 pt-2">
+                  <div className="pointer-events-none absolute inset-0 m-auto h-56 w-56 rounded-full bg-[#FF6A00]/20 blur-3xl" />
+                  <img
+                    ref={aboutAvatarRef}
+                    src={avatarImg}
+                    alt="Fahad — Full Stack Developer"
+                    className="relative z-10 h-80 w-auto object-contain opacity-0 drop-shadow-[0_18px_32px_rgba(42,14,0,0.22)] sm:h-96 lg:h-[430px]"
+                    style={{
+                      maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                    }}
+                  />
+                </div>
+
+                <div className={`grid grid-cols-3 gap-4 p-7 text-center ${GLASS_CARD}`}>
+                  <div>
+                    <p className="font-display text-3xl text-[#FF6A00] sm:text-4xl">57+</p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                      Skills
+                    </p>
+                  </div>
+                  <div className="border-x border-[#A63A00]/15">
+                    <p className="font-display text-3xl text-[#2A0E00] sm:text-4xl">7</p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                      Domains
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-3xl text-[#C8102E] sm:text-4xl">100%</p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5A1F00]">
+                      Craft
+                    </p>
+                  </div>
+                </div>
+
+                <div className={`flex flex-col justify-between p-7 ${GLASS_CARD}`}>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#A63A00]">
+                    Philosophy
+                  </p>
+                  <p className="mt-3 font-display text-2xl leading-tight text-[#2A0E00] sm:text-3xl">
+                    Simple on the surface. Engineered underneath.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
           </div>
         </section>
 
@@ -1509,31 +1504,31 @@ export default function App() {
                   rel="noreferrer"
                   className="group relative block w-full overflow-hidden border-b border-[#A63A00]/20 px-6 py-8 transition-colors sm:px-10 sm:py-10 lg:px-16"
                 >
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div>
-                    <h3 className="font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
-                      {project.title}
-                    </h3>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="hidden text-sm font-medium text-[#5A1F00] md:inline">
-                      {project.tags.join(' • ')}
-                    </span>
-                    <ArrowUpRight className="h-6 w-6 shrink-0 text-[#2A0E00]" />
-                  </div>
-                </div>
-
-                {/* Hover Marquee Strip */}
-                <div className="pointer-events-none absolute inset-0 flex items-center overflow-hidden bg-[#FF6A00] text-[#2A0E00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:scaleY(0)] group-hover:[transform:scaleY(1)]">
-                  <div className="animate-marquee-left flex whitespace-nowrap font-display text-3xl tracking-wider sm:text-5xl">
-                    {Array.from({ length: 6 }, (_, i) => (
-                      <span key={i} className="mx-8">
-                        {project.title} • {project.tags.join(' • ')} •
+                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div>
+                      <h3 className="font-display text-3xl font-bold text-[#2A0E00] sm:text-5xl">
+                        {project.title}
+                      </h3>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="hidden text-sm font-medium text-[#5A1F00] md:inline">
+                        {project.tags.join(' • ')}
                       </span>
-                    ))}
+                      <ArrowUpRight className="h-6 w-6 shrink-0 text-[#2A0E00]" />
+                    </div>
                   </div>
-                </div>
-              </a>
+
+                  {/* Hover Marquee Strip */}
+                  <div className="pointer-events-none absolute inset-0 flex items-center overflow-hidden bg-[#FF6A00] text-[#2A0E00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:scaleY(0)] group-hover:[transform:scaleY(1)]">
+                    <div className="animate-marquee-left flex whitespace-nowrap font-display text-3xl tracking-wider sm:text-5xl">
+                      {Array.from({ length: 6 }, (_, i) => (
+                        <span key={i} className="mx-8">
+                          {project.title} • {project.tags.join(' • ')} •
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </a>
               </HoverPreview>
             ))}
           </div>
@@ -1619,9 +1614,11 @@ export default function App() {
                           <rect width="400" height="400" fill="black" />
                           <path
                             pathLength="1"
+                            d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 460 440"
                             d="M -40 40 L 140 -40 L -40 220 L 320 -40 L -20 380 L 440 20 L 120 440 L 440 220 L 260 460 L 480 340"
                             fill="none"
                             stroke="white"
+                            strokeWidth="155"
                             strokeWidth="175"
                             strokeLinecap="round"
                             strokeLinejoin="round"
