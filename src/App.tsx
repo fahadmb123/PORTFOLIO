@@ -73,7 +73,7 @@ const MAIN_PROJECTS = [
       'Real-time multi-participant video conferencing room with WebRTC, Socket.io signaling, and instant room joining.',
     tags: ['WebRTC', 'Socket.io', 'React', 'Node.js'],
     link: 'https://github.com/fahadmb123',
-    image: '/side-projects/meetspace-room.png',
+    image: '/side-projects/meetspace/meetspace-room.png',
   },
 ];
 
@@ -1821,9 +1821,9 @@ export default function App() {
               {[
                 {
                   title: 'LIVE VIDEO CALL',
-                  image: '/side-projects/meetspace-room.png',
-                  backImage1: '/side-projects/meetspace-join.jpg',
-                  backImage2: '/side-projects/meetspace-room.png',
+                  image: '/side-projects/meetspace/meetspace-room.png',
+                  backImage1: '/side-projects/meetspace/meetspace-join.jpg',
+                  backImage2: '/side-projects/meetspace/meetspace-room.png',
                   link: SIDE_PROJECTS[0].link,
                   pills: [
                     { label: 'WebRTC', pos: '-top-3 left-[6%] -rotate-12' },
@@ -1835,9 +1835,9 @@ export default function App() {
                 },
                 {
                   title: 'LIVE CHAT',
-                  image: '/side-projects/livechat-room.png',
-                  backImage1: '/side-projects/livechat-join.png',
-                  backImage2: '/side-projects/livechat-room.png',
+                  image: '/side-projects/livechat/livechat-room.png',
+                  backImage1: '/side-projects/livechat/livechat-join.png',
+                  backImage2: '/side-projects/livechat/livechat-room.png',
                   link: SIDE_PROJECTS[1].link,
                   pills: [
                     { label: 'Socket.io', pos: '-top-2 left-[8%] -rotate-6' },
@@ -1849,9 +1849,9 @@ export default function App() {
                 },
                 {
                   title: 'BLOG',
-                  image: '/side-projects/blog-feed.jpg',
-                  backImage1: '/side-projects/blog-login.png',
-                  backImage2: '/side-projects/blog-signup.png',
+                  image: '/side-projects/blog/blog-feed.jpg',
+                  backImage1: '/side-projects/blog/blog-login.png',
+                  backImage2: '/side-projects/blog/blog-signup.png',
                   link: SIDE_PROJECTS[2].link,
                   pills: [
                     { label: 'React', pos: '-top-2 left-[10%] rotate-6' },
@@ -1862,9 +1862,9 @@ export default function App() {
                 },
                 {
                   title: 'TODO',
-                  image: '/side-projects/todo-app.png',
-                  backImage1: '/side-projects/todo-app.png',
-                  backImage2: '/side-projects/todo-app.png',
+                  image: '/side-projects/todo/todo-app.png',
+                  backImage1: '/side-projects/todo/todo-app.png',
+                  backImage2: '/side-projects/todo/todo-app.png',
                   link: 'https://github.com/fahadmb123',
                   pills: [
                     { label: 'React', pos: '-top-2 left-[8%] -rotate-6' },
@@ -1875,9 +1875,9 @@ export default function App() {
                 },
                 {
                   title: 'TICTACTOE',
-                  image: '/side-projects/tictactoe-win.png',
-                  backImage1: '/side-projects/tictactoe-start.png',
-                  backImage2: '/side-projects/tictactoe-draw.png',
+                  image: '/side-projects/tictactoe/tictactoe-win.png',
+                  backImage1: '/side-projects/tictactoe/tictactoe-start.png',
+                  backImage2: '/side-projects/tictactoe/tictactoe-draw.png',
                   link: 'https://github.com/fahadmb123',
                   pills: [
                     { label: 'JavaScript', pos: '-top-2 left-[8%] rotate-6' },

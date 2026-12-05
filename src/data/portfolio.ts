@@ -69,7 +69,7 @@ export const MAIN_PROJECTS = [
       'Real-time multi-participant video conferencing room with WebRTC, Socket.io signaling, and instant room joining.',
     tags: ['WebRTC', 'Socket.io', 'React', 'Node.js'],
     link: 'https://github.com/fahadmb123',
-    image: '/side-projects/meetspace-room.png',
+    image: '/side-projects/meetspace/meetspace-room.png',
   },
 ];
 
