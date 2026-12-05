@@ -1476,8 +1476,10 @@ export default function App() {
             {githubRepos.length > 0 && (
               <div className="grid gap-4 border-t border-[#A63A00]/15 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                 {githubRepos.map((repo) => {
-                  const previewUrl = repo.homepage
-                    ? `https://api.microlink.io/?url=${encodeURIComponent(repo.homepage)}&screenshot=true&meta=false&embed=screenshot.url`
+                  const descUrl = repo.description?.match(/https?:\/\/[^\s)]+/i)?.[0];
+                  const targetUrl = repo.homepage || descUrl;
+                  const previewUrl = targetUrl
+                    ? `https://api.microlink.io/?url=${encodeURIComponent(targetUrl)}&screenshot=true&meta=false&embed=screenshot.url`
                     : `https://opengraph.githubassets.com/1/fahadmb123/${repo.name}`;
                   const card = (
                     <a
